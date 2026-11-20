@@ -93,25 +93,31 @@ void DM_Motor_CAN_TxMessage(FDCAN_TxFrame_TypeDef *FDCAN_TxFrame,DM_Motor_Info_T
 			DM_Motor_Command(&FDCAN2_TxFrame, &DM_Yaw_Motor, Motor_Enable);
 		}
 
-
 	 DM_Motor_CAN_TxMessage(&FDCAN2_TxFrame, &DM_Yaw_Motor, 0, 0, 0, 0, Control_Gimbal_Info.SendValue_yaw); // Yaw÷·  Control_Gimbal_Info.SendValue_yaw
 
+		FDCAN3_TxFrame.Header.Identifier=0x1FF;
+		FDCAN3_TxFrame.Data[0]=(uint8_t)(Control_Gimbal_Info.SendValue_pitch>>8);//Pitch÷·
+		FDCAN3_TxFrame.Data[1]=(uint8_t)(Control_Gimbal_Info.SendValue_pitch);
+		FDCAN3_TxFrame.Data[2]=(0);
+		FDCAN3_TxFrame.Data[3]=(0);
+		FDCAN3_TxFrame.Data[4]=(0);
+		FDCAN3_TxFrame.Data[5]=(0);
+		FDCAN3_TxFrame.Data[6]=(0);
+		FDCAN3_TxFrame.Data[7]=(0);
+		
+		USER_CAN_TxMessage(&FDCAN3_TxFrame,&Pich_Motor,FDCAN3_TxFrame.Data); 
+		
 		FDCAN3_TxFrame.Header.Identifier=0x200;
-	  FDCAN3_TxFrame.Data[0]=(uint8_t)(Control_Magazine_Info.SendValue[2]>>8);//ƒ¶≤¡¬÷
-		FDCAN3_TxFrame.Data[1]=(uint8_t)(Control_Magazine_Info.SendValue[2]);
-		FDCAN3_TxFrame.Data[2]=(uint8_t)(Control_Magazine_Info.SendValue[3]>>8);
-		FDCAN3_TxFrame.Data[3]=(uint8_t)(Control_Magazine_Info.SendValue[3]);
-		FDCAN3_TxFrame.Data[4]=(uint8_t)(0);
-		FDCAN3_TxFrame.Data[5]=(uint8_t)(0);
-		FDCAN3_TxFrame.Data[6]=(uint8_t)(0);
-		FDCAN3_TxFrame.Data[7]=(uint8_t)(0);
+
+		FDCAN3_TxFrame.Data[2]=(uint8_t)(0);
+		FDCAN3_TxFrame.Data[3]=(uint8_t)(0);
+		FDCAN3_TxFrame.Data[4]=(uint8_t)(Control_Magazine_Info.SendValue[2]>>8);//ƒ¶≤¡¬÷
+		FDCAN3_TxFrame.Data[5]=(uint8_t)(Control_Magazine_Info.SendValue[2]);
+		FDCAN3_TxFrame.Data[6]=(uint8_t)(Control_Magazine_Info.SendValue[3]>>8);
+		FDCAN3_TxFrame.Data[7]=(uint8_t)(Control_Magazine_Info.SendValue[3]);
 		USER_CAN_TxMessage(&FDCAN3_TxFrame,&Shoot_Motor[0],FDCAN3_TxFrame.Data); 
 		
-		FDCAN3_TxFrame.Header.Identifier=0x1FF;
-		FDCAN3_TxFrame.Data[4]=(uint8_t)(Control_Gimbal_Info.SendValue_pitch>>8);//Pitch÷·
-		FDCAN3_TxFrame.Data[5]=(uint8_t)(Control_Gimbal_Info.SendValue_pitch);
-			
-		USER_CAN_TxMessage(&FDCAN3_TxFrame,&Pich_Motor,FDCAN3_TxFrame.Data); 
+
 			
 		
 		osDelay(1);

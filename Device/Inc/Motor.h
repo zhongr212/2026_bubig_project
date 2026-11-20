@@ -13,7 +13,7 @@
  */
 typedef enum
 {
-  DJI_TxFrame_HIGH = 0x1feU,
+  DJI_TxFrame_HIGH = 0x1ffU,
   DJI_TxFrame_LOW = 0x200U,
   DJI_RxFrame_MIDDLE = 0x204U,
   DJI_MotorFrameId_NUM,

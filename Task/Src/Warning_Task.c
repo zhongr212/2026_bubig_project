@@ -42,11 +42,11 @@ static void System_SelfCheck();
   /* Infinite loop */
   for(;;)
   {
-		systick = osKernelSysTick();
-		Remote_Message_Moniter(&remote_ctrl);
-		updateMusicPlayer(&music_player);
-    UpdateVoltageMonitor(&Voltage_Monitor);
-    System_SelfCheck();
+//		systick = osKernelSysTick();
+//		Remote_Message_Moniter(&remote_ctrl);
+//		updateMusicPlayer(&music_player);
+//    UpdateVoltageMonitor(&Voltage_Monitor);
+//    System_SelfCheck();
 	
     osDelay(1);
   }

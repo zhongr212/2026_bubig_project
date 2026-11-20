@@ -48,6 +48,9 @@ cod_h7_template/warning_task.o: ..\Task\Src\Warning_Task.c \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_tim_ex.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_uart.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_uart_ex.h \
+  ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd.h \
+  ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_ll_usb.h \
+  ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd_ex.h \
   ..\Device\Inc\Motor.h ..\Task\Inc\config.h ..\Algorithm\Inc\pid.h \
   ..\Algorithm\Inc\lpf.h ..\Task\Inc\Warning_Task.h \
   ..\BSP\Inc\bsp_buzzer.h ..\Core\Inc\tim.h

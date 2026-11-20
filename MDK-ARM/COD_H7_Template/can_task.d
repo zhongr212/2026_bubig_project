@@ -54,6 +54,9 @@ cod_h7_template/can_task.o: ..\Task\Src\CAN_Task.c \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_tim_ex.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_uart.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_uart_ex.h \
+  ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd.h \
+  ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_ll_usb.h \
+  ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd_ex.h \
   ..\Device\Inc\Motor.h ..\Task\Inc\INS_Task.h ..\Algorithm\Inc\CRC.h \
   ..\BSP\Inc\bsp_uart.h ..\Device\Inc\Remote_Control.h \
   ..\Task\Inc\Magazine_task.h ..\Task\Inc\Control_Gaimbal_task.h \

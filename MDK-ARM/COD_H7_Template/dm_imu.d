@@ -33,6 +33,9 @@ cod_h7_template/dm_imu.o: ..\Device\Src\DM_imu.c ..\Core\Inc\fdcan.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_tim_ex.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_uart.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_uart_ex.h \
+  ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd.h \
+  ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_ll_usb.h \
+  ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd_ex.h \
   ..\Device\Inc\DM_IMU.h ..\Task\Inc\config.h ..\BSP\Inc\bsp_can.h \
   ..\Device\Inc\Motor.h ..\Algorithm\Inc\pid.h ..\Algorithm\Inc\lpf.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS\cmsis_os.h \

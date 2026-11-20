@@ -24,7 +24,6 @@
 #include "stdbool.h"
 
 typedef enum{
-		SHOOT_ENABLE,
     SHOOT_SLEEP,
     SHOOT_SINGLE,
 		SHOOT_SINGLE_WAIT,

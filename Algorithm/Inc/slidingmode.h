@@ -16,8 +16,22 @@ typedef struct
 	float ang_vel;
 	float epsilon;
 
+	
+	float err;
 	float u;
+	
+	float error;
+	float error_last;
+	float target_dot;
+	float target_ddot;
+	float target_last;
+	float error_all;
 
+
+float s;
+float ds;
+	
+	
 }SMC;
 
 extern void YawSMC(SMC* SMC_control,float c1,float c2,float k,float target,float error_eps,float q,float p,float u_max,float J,float epsilon );

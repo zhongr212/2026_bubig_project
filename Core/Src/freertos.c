@@ -155,7 +155,7 @@ void MX_FREERTOS_Init(void) {
 	osThreadStaticDef(StartMagazine_Task, Magazine_Task, osPriorityNormal, 0, 1024, StartMagazine_TaskBuffer, &StartMagazine_TaskControlBlock);
   StartMagazine_TaskHandle = osThreadCreate(osThread(StartMagazine_Task), NULL);
 	
-	osThreadStaticDef(StartDetect_Task, Detect_Task, osPriorityBelowNormal, 0, 1024, StartDetect_TaskBuffer, &StartDetect_TaskControlBlock);
+	osThreadStaticDef(StartDetect_Task, Detect_Task, osPriorityNormal, 0, 1024, StartDetect_TaskBuffer, &StartDetect_TaskControlBlock);
   StartDetect_TaskHandle = osThreadCreate(osThread(StartDetect_Task), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */

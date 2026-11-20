@@ -8,14 +8,7 @@ SMC SMC_control_yaw;
 SMC SMC_control_pitch;
 
 
-float error;
-float error_last;
-float target_dot;
-float target_ddot;
-float target_last;
 
-float s;
-float ds;
 
 float Signal(float y)
 	{
@@ -54,9 +47,9 @@ void YawSMC(SMC* SMC_control,float c1,float c2,float k,float target,float error_
 	SMC_control->u_max = u_max;
 	SMC_control->J = J;
 	SMC_control->epsilon = epsilon;
-	target_dot = 0.0f;
-  target_ddot = 0.0f;
-  error_last = 0.0f;
+	SMC_control->target_dot = 0.0f;
+  SMC_control->target_ddot = 0.0f;
+  SMC_control->error_last = 0.0f;
   SMC_control->u = 0.0f;
 
 }
@@ -84,33 +77,35 @@ void SMC_task(SMC* SMC_control,float angle_now,float angle_vel)
 
 	
 	
-	error = SMC_control->angle - SMC_control->target;
-	err_tran(&error);
-	float error_dot = SMC_control->ang_vel - target_dot;
-	target_ddot = err_tt(SMC_control->target,target_last) - target_dot;//(SMC_control.target - target_last) - target_dot;
-	target_dot = (SMC_control->target - target_last);
-	err_tran(&target_dot);
-	if (fabs(error) < SMC_control->error_eps)
+	SMC_control->error = SMC_control->angle - SMC_control->target;
+	SMC_control->err = SMC_control->error;
+	SMC_control->error_all += SMC_control->error;
+	err_tran(&(SMC_control->error));
+	float error_dot = SMC_control->ang_vel - SMC_control->target_dot;
+	SMC_control->target_ddot = err_tt(SMC_control->target,SMC_control->target_last) - SMC_control->target_dot;//(SMC_control.target - target_last) - target_dot;
+	SMC_control->target_dot = (SMC_control->target - SMC_control->target_last);
+	err_tran(&SMC_control->target_dot);
+	if (fabs(SMC_control->error) < SMC_control->error_eps)
 	{
 		SMC_control->u = 0;
 		return;
 	}
 
-	if (error < 0)
-		e_qp = -pow(fabs(error), qp);
+	if (SMC_control->error < 0)
+		e_qp = -pow(fabs(SMC_control->error), qp);
 	else
-		e_qp = pow(fabs(error), qp);
+		e_qp = pow(fabs(SMC_control->error), qp);
 
-	s = error_dot + SMC_control->C1 * e_qp;
-	ds = -SMC_control->epsilon * Sat(s) - SMC_control->K * s;
-	SMC_control->u = SMC_control->J * (target_ddot + ds - SMC_control->C2 *error  - SMC_control->C1 * qp * error_dot * e_qp / (error) );
+	SMC_control->s = error_dot + SMC_control->C1 * e_qp + SMC_control->C2*SMC_control->error_all;
+	SMC_control->ds = -SMC_control->epsilon * Sat(SMC_control->s) - SMC_control->K * SMC_control->s;
+	SMC_control->u = SMC_control->J * (SMC_control->target_ddot + SMC_control->ds - SMC_control->C2 *SMC_control->error  - SMC_control->C1 * qp * error_dot * e_qp / (SMC_control->error) );
 
-	if (fabs(error) < 1)
+	if (fabs(SMC_control->error) < 0.1)
 	{
-		error = SMC_control->angle  - SMC_control->target;
-		err_tran(&error);
-		s = SMC_control->C1 * error + error_dot;//smc surface
-		SMC_control->u = SMC_control->J * (target_ddot - SMC_control->C2 *error  - SMC_control->C1 * error_dot - SMC_control->epsilon * Sat(s) - SMC_control->K * s);
+		SMC_control->error = SMC_control->angle  - SMC_control->target;
+		err_tran(&SMC_control->error);
+		SMC_control->s = SMC_control->C1 * SMC_control->error + error_dot + SMC_control->C2*SMC_control->error_all;//smc surface
+		SMC_control->u = SMC_control->J * (SMC_control->target_ddot - SMC_control->C2 *SMC_control->error  - SMC_control->C1 * error_dot - SMC_control->epsilon * Sat(SMC_control->s) - SMC_control->K * SMC_control->s);
 	}
 
 	if (SMC_control->u > SMC_control->u_max)
@@ -118,7 +113,7 @@ void SMC_task(SMC* SMC_control,float angle_now,float angle_vel)
 	if (SMC_control->u < -SMC_control->u_max)
 		SMC_control->u = -SMC_control->u_max;
 
-	target_last = SMC_control->target;
+	SMC_control->target_last = SMC_control->target;
 
 
 

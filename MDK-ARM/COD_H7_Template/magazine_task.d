@@ -50,5 +50,9 @@ cod_h7_template/magazine_task.o: ..\Task\Src\Magazine_task.c \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_tim_ex.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_uart.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_uart_ex.h \
+  ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd.h \
+  ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_ll_usb.h \
+  ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd_ex.h \
   ..\BSP\Inc\bsp_uart.h ..\Device\Inc\Referee_System.h \
-  ..\Device\Inc\rc_vtm_control.h
+  ..\Device\Inc\rc_vtm_control.h ..\Algorithm\Inc\arm_math.h \
+  ..\Drivers\CMSIS\Include\cmsis_compiler.h

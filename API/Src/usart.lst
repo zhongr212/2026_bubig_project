@@ -827,7 +827,7 @@ MX_USART10_UART_Init:
 	movw	r1, #7168
 	movt	r1, #16385
 	str	r1, [r0]
-	mov.w	r1, #115200
+	mov.w	r1, #921600
 	.loc	6 320 25                        @ ../Core/Src/usart.c:320:25
 	str	r1, [r0, #4]
 	movs	r1, #0
@@ -1914,8 +1914,9 @@ HAL_UART_MspInit:
 	str	r1, [r0, #20]
 	.loc	6 658 42                        @ ../Core/Src/usart.c:658:42
 	str	r1, [r0, #24]
+	mov.w	r2, #256
 	.loc	6 659 30                        @ ../Core/Src/usart.c:659:30
-	str	r1, [r0, #28]
+	str	r2, [r0, #28]
 	mov.w	r2, #196608
 	.loc	6 660 34                        @ ../Core/Src/usart.c:660:34
 	str	r2, [r0, #32]
@@ -1973,8 +1974,9 @@ HAL_UART_MspInit:
 	str	r1, [r0, #20]
 	.loc	6 676 42                        @ ../Core/Src/usart.c:676:42
 	str	r1, [r0, #24]
+	mov.w	r2, #256
 	.loc	6 677 30                        @ ../Core/Src/usart.c:677:30
-	str	r1, [r0, #28]
+	str	r2, [r0, #28]
 	.loc	6 678 34                        @ ../Core/Src/usart.c:678:34
 	str	r1, [r0, #32]
 	.loc	6 679 34                        @ ../Core/Src/usart.c:679:34

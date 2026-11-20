@@ -44,17 +44,17 @@ MX_GPIO_Init:
 	.cfi_def_cfa_offset 8
 	.cfi_offset lr, -4
 	.cfi_offset r7, -8
-	.pad	#88
-	sub	sp, #88
-	.cfi_def_cfa_offset 96
+	.pad	#96
+	sub	sp, #96
+	.cfi_def_cfa_offset 104
 	movs	r0, #0
 .Ltmp0:
 	.loc	4 48 20 prologue_end            @ ../Core/Src/gpio.c:48:20
+	str	r0, [sp, #92]
+	str	r0, [sp, #88]
 	str	r0, [sp, #84]
 	str	r0, [sp, #80]
 	str	r0, [sp, #76]
-	str	r0, [sp, #72]
-	str	r0, [sp, #68]
 	.loc	4 51 3                          @ ../Core/Src/gpio.c:51:3
 	b	.LBB0_1
 .LBB0_1:
@@ -68,8 +68,8 @@ MX_GPIO_Init:
 	str	r1, [r0]
 	ldr	r0, [r0]
 	and	r0, r0, #16
-	str	r0, [sp, #64]
-	ldr	r0, [sp, #64]
+	str	r0, [sp, #72]
+	ldr	r0, [sp, #72]
 	b	.LBB0_2
 .Ltmp2:
 .LBB0_2:
@@ -86,8 +86,8 @@ MX_GPIO_Init:
 	str	r1, [r0]
 	ldr	r0, [r0]
 	and	r0, r0, #4
-	str	r0, [sp, #60]
-	ldr	r0, [sp, #60]
+	str	r0, [sp, #68]
+	ldr	r0, [sp, #68]
 	b	.LBB0_4
 .Ltmp4:
 .LBB0_4:
@@ -104,8 +104,8 @@ MX_GPIO_Init:
 	str	r1, [r0]
 	ldr	r0, [r0]
 	and	r0, r0, #128
-	str	r0, [sp, #56]
-	ldr	r0, [sp, #56]
+	str	r0, [sp, #64]
+	ldr	r0, [sp, #64]
 	b	.LBB0_6
 .Ltmp6:
 .LBB0_6:
@@ -122,8 +122,8 @@ MX_GPIO_Init:
 	str	r1, [r0]
 	ldr	r0, [r0]
 	and	r0, r0, #1
-	str	r0, [sp, #52]
-	ldr	r0, [sp, #52]
+	str	r0, [sp, #60]
+	ldr	r0, [sp, #60]
 	b	.LBB0_8
 .Ltmp8:
 .LBB0_8:
@@ -140,8 +140,8 @@ MX_GPIO_Init:
 	str	r1, [r0]
 	ldr	r0, [r0]
 	and	r0, r0, #2
-	str	r0, [sp, #48]
-	ldr	r0, [sp, #48]
+	str	r0, [sp, #56]
+	ldr	r0, [sp, #56]
 	b	.LBB0_10
 .Ltmp10:
 .LBB0_10:
@@ -158,8 +158,8 @@ MX_GPIO_Init:
 	str	r1, [r0]
 	ldr	r0, [r0]
 	and	r0, r0, #8
-	str	r0, [sp, #44]
-	ldr	r0, [sp, #44]
+	str	r0, [sp, #52]
+	ldr	r0, [sp, #52]
 	b	.LBB0_12
 .Ltmp12:
 .LBB0_12:
@@ -170,7 +170,7 @@ MX_GPIO_Init:
 	mov.w	r1, #24576
 	movs	r2, #0
 	.loc	4 59 3 is_stmt 1                @ ../Core/Src/gpio.c:59:3
-	str	r2, [sp, #36]                   @ 4-byte Spill
+	str	r2, [sp, #44]                   @ 4-byte Spill
 	bl	HAL_GPIO_WritePin
 	ldr	r0, [sp, #4]                    @ 4-byte Reload
 	movw	r1, #32777
@@ -180,140 +180,161 @@ MX_GPIO_Init:
 	bl	HAL_GPIO_WritePin
 	ldr	r2, [sp]                        @ 4-byte Reload
 	ldr	r0, [sp, #4]                    @ 4-byte Reload
-	ldr	r1, [sp, #36]                   @ 4-byte Reload
+	ldr	r1, [sp, #44]                   @ 4-byte Reload
 	mov.w	r3, #57344
 	.loc	4 65 23                         @ ../Core/Src/gpio.c:65:23
-	str	r3, [sp, #68]
+	str	r3, [sp, #76]
 	.loc	4 66 24                         @ ../Core/Src/gpio.c:66:24
-	str	r2, [sp, #72]
+	str	r2, [sp, #80]
 	.loc	4 67 24                         @ ../Core/Src/gpio.c:67:24
-	str	r1, [sp, #76]
+	str	r1, [sp, #84]
 	.loc	4 68 25                         @ ../Core/Src/gpio.c:68:25
-	str	r1, [sp, #80]
-	add	r1, sp, #68
+	str	r1, [sp, #88]
+	add	r1, sp, #76
 	.loc	4 69 3                          @ ../Core/Src/gpio.c:69:3
-	str	r1, [sp, #16]                   @ 4-byte Spill
+	str	r1, [sp, #24]                   @ 4-byte Spill
 	bl	HAL_GPIO_Init
 	ldr	r2, [sp]                        @ 4-byte Reload
 	ldr	r0, [sp, #4]                    @ 4-byte Reload
-	ldr	r1, [sp, #16]                   @ 4-byte Reload
-	ldr	r3, [sp, #36]                   @ 4-byte Reload
+	ldr	r1, [sp, #24]                   @ 4-byte Reload
+	ldr	r3, [sp, #44]                   @ 4-byte Reload
 	mov.w	r12, #9
 	.loc	4 72 23                         @ ../Core/Src/gpio.c:72:23
-	str.w	r12, [sp, #68]
+	str.w	r12, [sp, #76]
 	.loc	4 73 24                         @ ../Core/Src/gpio.c:73:24
-	str	r2, [sp, #72]
-	.loc	4 74 24                         @ ../Core/Src/gpio.c:74:24
-	str	r3, [sp, #76]
-	.loc	4 75 25                         @ ../Core/Src/gpio.c:75:25
 	str	r2, [sp, #80]
+	.loc	4 74 24                         @ ../Core/Src/gpio.c:74:24
+	str	r3, [sp, #84]
+	.loc	4 75 25                         @ ../Core/Src/gpio.c:75:25
+	str	r2, [sp, #88]
 	.loc	4 76 3                          @ ../Core/Src/gpio.c:76:3
 	bl	HAL_GPIO_Init
-	ldr	r1, [sp, #16]                   @ 4-byte Reload
-	ldr	r0, [sp, #36]                   @ 4-byte Reload
-	movs	r2, #5
+	ldr	r1, [sp, #24]                   @ 4-byte Reload
+	ldr	r0, [sp, #44]                   @ 4-byte Reload
+	mov.w	r2, #6144
 	.loc	4 79 23                         @ ../Core/Src/gpio.c:79:23
-	str	r2, [sp, #32]                   @ 4-byte Spill
-	str	r2, [sp, #68]
-	mov.w	r2, #3211264
+	str	r2, [sp, #76]
+	movs	r2, #2
 	.loc	4 80 24                         @ ../Core/Src/gpio.c:80:24
-	str	r2, [sp, #8]                    @ 4-byte Spill
-	str	r2, [sp, #72]
+	str	r2, [sp, #20]                   @ 4-byte Spill
+	str	r2, [sp, #80]
 	.loc	4 81 24                         @ ../Core/Src/gpio.c:81:24
-	str	r0, [sp, #76]
+	str	r0, [sp, #84]
+	movs	r0, #3
+	.loc	4 82 25                         @ ../Core/Src/gpio.c:82:25
+	str	r0, [sp, #88]
+	movs	r0, #10
+	.loc	4 83 29                         @ ../Core/Src/gpio.c:83:29
+	str	r0, [sp, #92]
 	movs	r0, #0
 	movt	r0, #22530
-	.loc	4 82 3                          @ ../Core/Src/gpio.c:82:3
+	.loc	4 84 3                          @ ../Core/Src/gpio.c:84:3
+	str	r0, [sp, #8]                    @ 4-byte Spill
 	bl	HAL_GPIO_Init
-	ldr	r2, [sp, #8]                    @ 4-byte Reload
-	ldr	r1, [sp, #16]                   @ 4-byte Reload
-	ldr	r0, [sp, #36]                   @ 4-byte Reload
+	ldr	r0, [sp, #8]                    @ 4-byte Reload
+	ldr	r1, [sp, #24]                   @ 4-byte Reload
+	ldr	r2, [sp, #44]                   @ 4-byte Reload
+	movs	r3, #5
+	.loc	4 87 23                         @ ../Core/Src/gpio.c:87:23
+	str	r3, [sp, #40]                   @ 4-byte Spill
+	str	r3, [sp, #76]
+	mov.w	r3, #3211264
+	.loc	4 88 24                         @ ../Core/Src/gpio.c:88:24
+	str	r3, [sp, #12]                   @ 4-byte Spill
+	str	r3, [sp, #80]
+	.loc	4 89 24                         @ ../Core/Src/gpio.c:89:24
+	str	r2, [sp, #84]
+	.loc	4 90 3                          @ ../Core/Src/gpio.c:90:3
+	bl	HAL_GPIO_Init
+	ldr	r2, [sp, #12]                   @ 4-byte Reload
+	ldr	r1, [sp, #24]                   @ 4-byte Reload
+	ldr	r0, [sp, #44]                   @ 4-byte Reload
 	mov.w	r3, #8704
-	.loc	4 85 23                         @ ../Core/Src/gpio.c:85:23
-	str	r3, [sp, #68]
-	.loc	4 86 24                         @ ../Core/Src/gpio.c:86:24
-	str	r2, [sp, #72]
-	.loc	4 87 24                         @ ../Core/Src/gpio.c:87:24
-	str	r0, [sp, #76]
+	.loc	4 93 23                         @ ../Core/Src/gpio.c:93:23
+	str	r3, [sp, #76]
+	.loc	4 94 24                         @ ../Core/Src/gpio.c:94:24
+	str	r2, [sp, #80]
+	.loc	4 95 24                         @ ../Core/Src/gpio.c:95:24
+	str	r0, [sp, #84]
 	movw	r0, #4096
 	movt	r0, #22530
-	.loc	4 88 3                          @ ../Core/Src/gpio.c:88:3
-	str	r0, [sp, #12]                   @ 4-byte Spill
+	.loc	4 96 3                          @ ../Core/Src/gpio.c:96:3
+	str	r0, [sp, #16]                   @ 4-byte Spill
 	bl	HAL_GPIO_Init
-	ldr	r0, [sp, #12]                   @ 4-byte Reload
-	ldr	r1, [sp, #16]                   @ 4-byte Reload
-	ldr	r2, [sp, #36]                   @ 4-byte Reload
+	ldr	r0, [sp, #16]                   @ 4-byte Reload
+	ldr	r1, [sp, #24]                   @ 4-byte Reload
+	ldr	r2, [sp, #44]                   @ 4-byte Reload
 	mov.w	r3, #5120
-	.loc	4 91 23                         @ ../Core/Src/gpio.c:91:23
-	str	r3, [sp, #68]
+	.loc	4 99 23                         @ ../Core/Src/gpio.c:99:23
+	str	r3, [sp, #76]
 	mov.w	r3, #1114112
-	.loc	4 92 24                         @ ../Core/Src/gpio.c:92:24
-	str	r3, [sp, #72]
-	.loc	4 93 24                         @ ../Core/Src/gpio.c:93:24
-	str	r2, [sp, #76]
-	.loc	4 94 3                          @ ../Core/Src/gpio.c:94:3
-	bl	HAL_GPIO_Init
-	ldr	r1, [sp, #16]                   @ 4-byte Reload
-	ldr	r0, [sp, #36]                   @ 4-byte Reload
-	movs	r2, #112
-	.loc	4 97 23                         @ ../Core/Src/gpio.c:97:23
-	str	r2, [sp, #68]
-	movs	r2, #2
-	.loc	4 98 24                         @ ../Core/Src/gpio.c:98:24
-	str	r2, [sp, #72]
-	.loc	4 99 24                         @ ../Core/Src/gpio.c:99:24
-	str	r0, [sp, #76]
-	.loc	4 100 25                        @ ../Core/Src/gpio.c:100:25
-	str	r0, [sp, #80]
-	movs	r0, #7
-	.loc	4 101 29                        @ ../Core/Src/gpio.c:101:29
-	str	r0, [sp, #84]
-	movw	r0, #3072
-	movt	r0, #22530
+	.loc	4 100 24                        @ ../Core/Src/gpio.c:100:24
+	str	r3, [sp, #80]
+	.loc	4 101 24                        @ ../Core/Src/gpio.c:101:24
+	str	r2, [sp, #84]
 	.loc	4 102 3                         @ ../Core/Src/gpio.c:102:3
 	bl	HAL_GPIO_Init
-	ldr	r1, [sp, #36]                   @ 4-byte Reload
+	ldr	r2, [sp, #20]                   @ 4-byte Reload
+	ldr	r1, [sp, #24]                   @ 4-byte Reload
+	ldr	r0, [sp, #44]                   @ 4-byte Reload
+	movs	r3, #112
+	.loc	4 105 23                        @ ../Core/Src/gpio.c:105:23
+	str	r3, [sp, #76]
+	.loc	4 106 24                        @ ../Core/Src/gpio.c:106:24
+	str	r2, [sp, #80]
+	.loc	4 107 24                        @ ../Core/Src/gpio.c:107:24
+	str	r0, [sp, #84]
+	.loc	4 108 25                        @ ../Core/Src/gpio.c:108:25
+	str	r0, [sp, #88]
+	movs	r0, #7
+	.loc	4 109 29                        @ ../Core/Src/gpio.c:109:29
+	str	r0, [sp, #92]
+	movw	r0, #3072
+	movt	r0, #22530
+	.loc	4 110 3                         @ ../Core/Src/gpio.c:110:3
+	bl	HAL_GPIO_Init
+	ldr	r1, [sp, #44]                   @ 4-byte Reload
 	mov.w	r0, #134217728
-	.loc	4 105 3                         @ ../Core/Src/gpio.c:105:3
+	.loc	4 113 3                         @ ../Core/Src/gpio.c:113:3
 	bl	HAL_SYSCFG_AnalogSwitchConfig
-	ldr	r1, [sp, #32]                   @ 4-byte Reload
-	ldr	r2, [sp, #36]                   @ 4-byte Reload
+	ldr	r1, [sp, #40]                   @ 4-byte Reload
+	ldr	r2, [sp, #44]                   @ 4-byte Reload
 	movs	r0, #6
-	.loc	4 108 3                         @ ../Core/Src/gpio.c:108:3
-	str	r0, [sp, #20]                   @ 4-byte Spill
-	bl	HAL_NVIC_SetPriority
-	ldr	r0, [sp, #20]                   @ 4-byte Reload
-	.loc	4 109 3                         @ ../Core/Src/gpio.c:109:3
-	bl	HAL_NVIC_EnableIRQ
-	ldr	r1, [sp, #32]                   @ 4-byte Reload
-	ldr	r2, [sp, #36]                   @ 4-byte Reload
-	movs	r0, #8
-	.loc	4 111 3                         @ ../Core/Src/gpio.c:111:3
-	str	r0, [sp, #24]                   @ 4-byte Spill
-	bl	HAL_NVIC_SetPriority
-	ldr	r0, [sp, #24]                   @ 4-byte Reload
-	.loc	4 112 3                         @ ../Core/Src/gpio.c:112:3
-	bl	HAL_NVIC_EnableIRQ
-	ldr	r1, [sp, #32]                   @ 4-byte Reload
-	ldr	r2, [sp, #36]                   @ 4-byte Reload
-	movs	r0, #23
-	.loc	4 114 3                         @ ../Core/Src/gpio.c:114:3
+	.loc	4 116 3                         @ ../Core/Src/gpio.c:116:3
 	str	r0, [sp, #28]                   @ 4-byte Spill
 	bl	HAL_NVIC_SetPriority
 	ldr	r0, [sp, #28]                   @ 4-byte Reload
-	.loc	4 115 3                         @ ../Core/Src/gpio.c:115:3
-	bl	HAL_NVIC_EnableIRQ
-	ldr	r1, [sp, #32]                   @ 4-byte Reload
-	ldr	r2, [sp, #36]                   @ 4-byte Reload
-	movs	r0, #40
 	.loc	4 117 3                         @ ../Core/Src/gpio.c:117:3
-	str	r0, [sp, #40]                   @ 4-byte Spill
-	bl	HAL_NVIC_SetPriority
-	ldr	r0, [sp, #40]                   @ 4-byte Reload
-	.loc	4 118 3                         @ ../Core/Src/gpio.c:118:3
 	bl	HAL_NVIC_EnableIRQ
-	.loc	4 120 1 epilogue_begin          @ ../Core/Src/gpio.c:120:1
-	add	sp, #88
+	ldr	r1, [sp, #40]                   @ 4-byte Reload
+	ldr	r2, [sp, #44]                   @ 4-byte Reload
+	movs	r0, #8
+	.loc	4 119 3                         @ ../Core/Src/gpio.c:119:3
+	str	r0, [sp, #32]                   @ 4-byte Spill
+	bl	HAL_NVIC_SetPriority
+	ldr	r0, [sp, #32]                   @ 4-byte Reload
+	.loc	4 120 3                         @ ../Core/Src/gpio.c:120:3
+	bl	HAL_NVIC_EnableIRQ
+	ldr	r1, [sp, #40]                   @ 4-byte Reload
+	ldr	r2, [sp, #44]                   @ 4-byte Reload
+	movs	r0, #23
+	.loc	4 122 3                         @ ../Core/Src/gpio.c:122:3
+	str	r0, [sp, #36]                   @ 4-byte Spill
+	bl	HAL_NVIC_SetPriority
+	ldr	r0, [sp, #36]                   @ 4-byte Reload
+	.loc	4 123 3                         @ ../Core/Src/gpio.c:123:3
+	bl	HAL_NVIC_EnableIRQ
+	ldr	r1, [sp, #40]                   @ 4-byte Reload
+	ldr	r2, [sp, #44]                   @ 4-byte Reload
+	movs	r0, #40
+	.loc	4 125 3                         @ ../Core/Src/gpio.c:125:3
+	str	r0, [sp, #48]                   @ 4-byte Spill
+	bl	HAL_NVIC_SetPriority
+	ldr	r0, [sp, #48]                   @ 4-byte Reload
+	.loc	4 126 3                         @ ../Core/Src/gpio.c:126:3
+	bl	HAL_NVIC_EnableIRQ
+	.loc	4 128 1 epilogue_begin          @ ../Core/Src/gpio.c:128:1
+	add	sp, #96
 	pop	{r7, pc}
 .Ltmp13:
 .Lfunc_end0:
@@ -582,7 +603,7 @@ MX_GPIO_Init:
 	.short	4                               @ DWARF version number
 	.long	.debug_abbrev                   @ Offset Into Abbrev. Section
 	.byte	4                               @ Address Size (in bytes)
-	.byte	1                               @ Abbrev [1] 0xb:0x955 DW_TAG_compile_unit
+	.byte	1                               @ Abbrev [1] 0xb:0x957 DW_TAG_compile_unit
 	.long	.Linfo_string0                  @ DW_AT_producer
 	.short	12                              @ DW_AT_language
 	.long	.Linfo_string1                  @ DW_AT_name
@@ -1569,7 +1590,7 @@ MX_GPIO_Init:
 	.long	.Linfo_string234                @ DW_AT_name
 	.byte	3                               @ DW_AT_decl_file
 	.byte	62                              @ DW_AT_decl_line
-	.byte	17                              @ Abbrev [17] 0x861:0xb2 DW_TAG_subprogram
+	.byte	17                              @ Abbrev [17] 0x861:0xb4 DW_TAG_subprogram
 	.long	.Lfunc_begin0                   @ DW_AT_low_pc
 	.long	.Lfunc_end0-.Lfunc_begin0       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
@@ -1582,118 +1603,118 @@ MX_GPIO_Init:
 	.byte	18                              @ Abbrev [18] 0x872:0xf DW_TAG_variable
 	.byte	3                               @ DW_AT_location
 	.byte	145
-	.asciz	"\304"
+	.asciz	"\314"
 	.long	.Linfo_string236                @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	48                              @ DW_AT_decl_line
-	.long	2323                            @ DW_AT_type
+	.long	2325                            @ DW_AT_type
 	.byte	19                              @ Abbrev [19] 0x881:0x19 DW_TAG_lexical_block
 	.long	.Ltmp1                          @ DW_AT_low_pc
 	.long	.Ltmp2-.Ltmp1                   @ DW_AT_high_pc
 	.byte	18                              @ Abbrev [18] 0x88a:0xf DW_TAG_variable
 	.byte	3                               @ DW_AT_location
 	.byte	145
-	.asciz	"\300"
+	.asciz	"\310"
 	.long	.Linfo_string243                @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	51                              @ DW_AT_decl_line
 	.long	1910                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	19                              @ Abbrev [19] 0x89a:0x18 DW_TAG_lexical_block
+	.byte	19                              @ Abbrev [19] 0x89a:0x19 DW_TAG_lexical_block
 	.long	.Ltmp3                          @ DW_AT_low_pc
 	.long	.Ltmp4-.Ltmp3                   @ DW_AT_high_pc
-	.byte	18                              @ Abbrev [18] 0x8a3:0xe DW_TAG_variable
-	.byte	2                               @ DW_AT_location
+	.byte	18                              @ Abbrev [18] 0x8a3:0xf DW_TAG_variable
+	.byte	3                               @ DW_AT_location
 	.byte	145
-	.byte	60
+	.asciz	"\304"
 	.long	.Linfo_string243                @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	52                              @ DW_AT_decl_line
 	.long	1910                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	19                              @ Abbrev [19] 0x8b2:0x18 DW_TAG_lexical_block
+	.byte	19                              @ Abbrev [19] 0x8b3:0x19 DW_TAG_lexical_block
 	.long	.Ltmp5                          @ DW_AT_low_pc
 	.long	.Ltmp6-.Ltmp5                   @ DW_AT_high_pc
-	.byte	18                              @ Abbrev [18] 0x8bb:0xe DW_TAG_variable
-	.byte	2                               @ DW_AT_location
+	.byte	18                              @ Abbrev [18] 0x8bc:0xf DW_TAG_variable
+	.byte	3                               @ DW_AT_location
 	.byte	145
-	.byte	56
+	.asciz	"\300"
 	.long	.Linfo_string243                @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	53                              @ DW_AT_decl_line
 	.long	1910                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	19                              @ Abbrev [19] 0x8ca:0x18 DW_TAG_lexical_block
+	.byte	19                              @ Abbrev [19] 0x8cc:0x18 DW_TAG_lexical_block
 	.long	.Ltmp7                          @ DW_AT_low_pc
 	.long	.Ltmp8-.Ltmp7                   @ DW_AT_high_pc
-	.byte	18                              @ Abbrev [18] 0x8d3:0xe DW_TAG_variable
+	.byte	18                              @ Abbrev [18] 0x8d5:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
-	.byte	52
+	.byte	60
 	.long	.Linfo_string243                @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	54                              @ DW_AT_decl_line
 	.long	1910                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	19                              @ Abbrev [19] 0x8e2:0x18 DW_TAG_lexical_block
+	.byte	19                              @ Abbrev [19] 0x8e4:0x18 DW_TAG_lexical_block
 	.long	.Ltmp9                          @ DW_AT_low_pc
 	.long	.Ltmp10-.Ltmp9                  @ DW_AT_high_pc
-	.byte	18                              @ Abbrev [18] 0x8eb:0xe DW_TAG_variable
+	.byte	18                              @ Abbrev [18] 0x8ed:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
-	.byte	48
+	.byte	56
 	.long	.Linfo_string243                @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	55                              @ DW_AT_decl_line
 	.long	1910                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	19                              @ Abbrev [19] 0x8fa:0x18 DW_TAG_lexical_block
+	.byte	19                              @ Abbrev [19] 0x8fc:0x18 DW_TAG_lexical_block
 	.long	.Ltmp11                         @ DW_AT_low_pc
 	.long	.Ltmp12-.Ltmp11                 @ DW_AT_high_pc
-	.byte	18                              @ Abbrev [18] 0x903:0xe DW_TAG_variable
+	.byte	18                              @ Abbrev [18] 0x905:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
-	.byte	44
+	.byte	52
 	.long	.Linfo_string243                @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	56                              @ DW_AT_decl_line
 	.long	1910                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
 	.byte	0                               @ End Of Children Mark
-	.byte	12                              @ Abbrev [12] 0x913:0xb DW_TAG_typedef
-	.long	2334                            @ DW_AT_type
+	.byte	12                              @ Abbrev [12] 0x915:0xb DW_TAG_typedef
+	.long	2336                            @ DW_AT_type
 	.long	.Linfo_string242                @ DW_AT_name
 	.byte	1                               @ DW_AT_decl_file
 	.byte	62                              @ DW_AT_decl_line
-	.byte	20                              @ Abbrev [20] 0x91e:0x41 DW_TAG_structure_type
+	.byte	20                              @ Abbrev [20] 0x920:0x41 DW_TAG_structure_type
 	.byte	20                              @ DW_AT_byte_size
 	.byte	1                               @ DW_AT_decl_file
 	.byte	46                              @ DW_AT_decl_line
-	.byte	21                              @ Abbrev [21] 0x922:0xc DW_TAG_member
+	.byte	21                              @ Abbrev [21] 0x924:0xc DW_TAG_member
 	.long	.Linfo_string237                @ DW_AT_name
 	.long	1915                            @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
 	.byte	48                              @ DW_AT_decl_line
 	.byte	0                               @ DW_AT_data_member_location
-	.byte	21                              @ Abbrev [21] 0x92e:0xc DW_TAG_member
+	.byte	21                              @ Abbrev [21] 0x930:0xc DW_TAG_member
 	.long	.Linfo_string238                @ DW_AT_name
 	.long	1915                            @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
 	.byte	51                              @ DW_AT_decl_line
 	.byte	4                               @ DW_AT_data_member_location
-	.byte	21                              @ Abbrev [21] 0x93a:0xc DW_TAG_member
+	.byte	21                              @ Abbrev [21] 0x93c:0xc DW_TAG_member
 	.long	.Linfo_string239                @ DW_AT_name
 	.long	1915                            @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
 	.byte	54                              @ DW_AT_decl_line
 	.byte	8                               @ DW_AT_data_member_location
-	.byte	21                              @ Abbrev [21] 0x946:0xc DW_TAG_member
+	.byte	21                              @ Abbrev [21] 0x948:0xc DW_TAG_member
 	.long	.Linfo_string240                @ DW_AT_name
 	.long	1915                            @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
 	.byte	57                              @ DW_AT_decl_line
 	.byte	12                              @ DW_AT_data_member_location
-	.byte	21                              @ Abbrev [21] 0x952:0xc DW_TAG_member
+	.byte	21                              @ Abbrev [21] 0x954:0xc DW_TAG_member
 	.long	.Linfo_string241                @ DW_AT_name
 	.long	1915                            @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file

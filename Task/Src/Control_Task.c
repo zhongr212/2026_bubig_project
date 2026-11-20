@@ -60,7 +60,7 @@ static float Chassis_Follow_PID_Param[7] = {20.f, 0.0f, 10.0f, 0.f, 0.f, 0.f, 12
 TickType_t Control_Task_SysTick = 0;
 
 
-float Set_x,Set_y;//设定的速度	
+
 
 
 void Control_Task(void const *argument)
@@ -75,7 +75,6 @@ void Control_Task(void const *argument)
 	/* Infinite loop */
 	for (;;)
 	{
-
 
 		manager.powerBuff = Super_C_Msg.capEnergy;//超电能量
 		energy_control(&manager,10.0,0.000001);//能量环控制（得到功率阈值）
@@ -124,11 +123,11 @@ static void Control_Mode(Chassis_Info_Typedef *Chassis_Info){
 		case 1: // 第一位为1的情况
 			{Chassis_Info->Type = chassis_follow_gimbal;}
 			break;
-		case 3: // 第一位为2的情况
+		case 3: // 第一位为3的情况
 			{Chassis_Info->Type = chassis_mode;}
 			break;
 
-		case 2: // 第一位为3的情况
+		case 2: // 第一位为2的情况
 			{Chassis_Info->Type = sleep;}
 			break;
 		}
@@ -199,8 +198,7 @@ static void Control_Target_Update(Chassis_Info_Typedef *Chassis_Info){      //以
     if(vtm_rc_data.key& KEY_PRESSED_OFFSET_D) Set_velX += current_key_speed;
     //************************************************************************************************
 
-			Set_x = Set_velX;
-			Set_y = Set_velY;
+
 			Set_velX = Utils_Math_clamp(Set_velX,-KEY_SHIFT_SPEED_MAX_MAX,KEY_SHIFT_SPEED_MAX_MAX);//限幅
 			Set_velY = Utils_Math_clamp(Set_velY,-KEY_SHIFT_SPEED_MAX_MAX,KEY_SHIFT_SPEED_MAX_MAX);
 			if (Chassis_Info->Type == chassis_follow_gimbal){
@@ -224,16 +222,16 @@ static void Control_Target_Update(Chassis_Info_Typedef *Chassis_Info){      //以
 			{
 						Chassis_Info->Target.velTheta = chassis_spin_speed;
 			}
-			if(Chassis_Info->Target.velTheta<=1)
-			{
+//			if(Chassis_Info->Target.velTheta>=1)
+//			{
 			Target_velX=Set_velX ;
 			Target_velY=Set_velY ;
-			}
-			else 
-			{
-			Target_velX = PID_Calculate(&Target_Velocity_PID[0], Set_velX,world_vx);
-			Target_velY = PID_Calculate(&Target_Velocity_PID[1], Set_velY,world_vy);	
-			}
+//			}
+//			else 
+//			{
+//			Target_velX = PID_Calculate(&Target_Velocity_PID[0], Set_velX,world_vx);
+//			Target_velY = PID_Calculate(&Target_Velocity_PID[1], Set_velY,world_vy);	
+//			}
 
         // Calculate rotation matrix components for chassis-gimbal coordination
         float Chassis_Gimbal_sin = arm_sin_f32(-*Chassis_Info->Chassis_Follow_Gimbal_Angle_TM);
@@ -244,11 +242,11 @@ static void Control_Target_Update(Chassis_Info_Typedef *Chassis_Info){      //以
         Chassis_Info->Target.velY = -Chassis_Gimbal_sin * Target_velX + Chassis_Gimbal_cos * Target_velY;
         
         // Set rotation behavior based on mode
-     if ((fabs(Set_velX) > (0.3*Chassis_RC_Max_Speed) || 
-          fabs(Set_velY) > (0.3*Chassis_RC_Max_Speed))&&
-					(Chassis_Info->Type == chassis_spin)) {
-                Chassis_Info->Target.velTheta = 0;
-            }  
+//     if ((fabs(Set_velX) > (0.3*Chassis_RC_Max_Speed) || 
+//          fabs(Set_velY) > (0.3*Chassis_RC_Max_Speed))&&
+//					(Chassis_Info->Type == chassis_spin)) {
+//                Chassis_Info->Target.velTheta = 0;
+//            }  
 
         
 

@@ -66,11 +66,11 @@ DJI_Motor_Info_Typedef Magazine_Motor={
 
 DJI_Motor_Info_Typedef Shoot_Motor[2] =
 {
- [0] = {.CANFrame.RxStdId=0x201,
+ [0] = {.CANFrame.RxStdId=0x203,
 	      .CANFrame.TxStdId=0x200,
 	      .Type=DJI_AGV3508,
 },
- [1] = {.CANFrame.RxStdId=0x202,
+ [1] = {.CANFrame.RxStdId=0x204,
 	      .CANFrame.TxStdId=0x200,
 	      .Type=DJI_AGV3508,
 },
