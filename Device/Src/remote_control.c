@@ -18,7 +18,7 @@
 //uint8_t  SBUS_MultiRx_Buf[2][RC_FRAME_LENGTH] __attribute__((section(".ARM.__at_0x24000000")));
 
 
-__attribute__((section (".RAM_D1"))) uint8_t SBUS_MultiRx_Buf[2][RC_FRAME_LENGTH];
+__attribute__((section (".RAM_D1"))) uint8_t SBUS_MultiRx_Buf[2][SBUS_RX_BUF_NUM];
 
 /* Private variables ---------------------------------------------------------*/
 /**

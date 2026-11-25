@@ -32,8 +32,8 @@
 typedef enum{
 		GIMBAL_REMOTE_IMU = 1,      //遥控imu模式         
     GIMBAL_SLEEP,               //休眠模式 
-		GIMBAL_REMOTE_JIXIE,        //遥控机械模式
-		          
+//		GIMBAL_REMOTE_JIXIE,        //遥控机械模式
+		GIMBAL_REMOTE_UPPER,          
 
 	
 }Control_Gimbal_Mode_Type_e;
@@ -60,9 +60,11 @@ typedef struct
 	struct{
 		float Yaw_Velocity;
 		float Yaw_Angle;
-
+		float Yaw_Acceleration;   // Reference angular acceleration (rad/s^2)
+		
     float Pitch_Velocity;
     float Pitch_Angle;
+		float Pitch_Acceleration; 
 	}Target;	
 	struct{
     float Yaw_IMU_Angle;

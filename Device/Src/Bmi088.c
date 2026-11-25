@@ -1,4 +1,5 @@
 #include "Bmi088.h"
+#include "config.h"
 #include "bsp_gpio.h"
 #include "bsp_spi.h"
 #include "bsp_tick.h"
@@ -217,22 +218,21 @@ static BMI088_Status_e BMI088_Gyro_Init(void)
     return BMI088_NO_ERROR;
 }
 
-#define IMU_Calibration_ENABLE 0U
-
 static void BMI088_Offset_Update(BMI088_Info_Typedef *BMI088_Info)
 {
 #if IMU_Calibration_ENABLE /* ENABLE the BMI088 Calibration */
-	
+	const uint16_t calibration_samples = 5000U;
 	uint8_t buf[8] = {0,};
+	uint32_t valid_samples = 0U;
+	float gyro_sum[3] = {0.0f, 0.0f, 0.0f};
 
-  for(uint16_t i = 0; i < 5000; i++)
+	/* Do not retain a previous calibration when recalibrating. */
+	BMI088_Info->Offsets_Gyro_X = 0.0f;
+	BMI088_Info->Offsets_Gyro_Y = 0.0f;
+	BMI088_Info->Offsets_Gyro_Z = 0.0f;
+
+  for(uint16_t i = 0; i < calibration_samples; i++)
   {
-    /* read the accelerator multi data */
-    BMI088_Accel_Read_Multi_Reg(BMI088_ACCEL_XOUT_L, buf, 6);
-    BMI088_Info->MPU_Info.Accel_X = (int16_t)((buf[1]) << 8) | buf[0];
-    BMI088_Info->MPU_Info.Accel_Y = (int16_t)((buf[3]) << 8) | buf[2];
-    BMI088_Info->MPU_Info.Accel_Z = (int16_t)((buf[5]) << 8) | buf[4];
-
     /* read the gyro multi data */
     BMI088_Gyro_Read_Multi_Reg(BMI088_GYRO_CHIP_ID, buf, 8);
     /* check the ID */
@@ -243,17 +243,21 @@ static void BMI088_Offset_Update(BMI088_Info_Typedef *BMI088_Info)
       BMI088_Info->MPU_Info.Gyro_Z = (int16_t)((buf[7]) << 8) | buf[6];
 
       /* update the gyro offsets */
-      BMI088_Info->Offsets_Gyro_X += BMI088_GYRO_SEN * BMI088_Info->MPU_Info.Gyro_X;
-      BMI088_Info->Offsets_Gyro_Y += BMI088_GYRO_SEN * BMI088_Info->MPU_Info.Gyro_Y;
-      BMI088_Info->Offsets_Gyro_Z += BMI088_GYRO_SEN * BMI088_Info->MPU_Info.Gyro_Z;
+      gyro_sum[0] += BMI088_GYRO_SEN * BMI088_Info->MPU_Info.Gyro_X;
+      gyro_sum[1] += BMI088_GYRO_SEN * BMI088_Info->MPU_Info.Gyro_Y;
+      gyro_sum[2] += BMI088_GYRO_SEN * BMI088_Info->MPU_Info.Gyro_Z;
+      valid_samples++;
     }
     /* waiting 1ms */
     Delay_ms(1);
   }
 
-  BMI088_Info->Offsets_Gyro_X = BMI088_Info->Offsets_Gyro_X / 5000.f;
-  BMI088_Info->Offsets_Gyro_Y = BMI088_Info->Offsets_Gyro_Y / 5000.f; 
-  BMI088_Info->Offsets_Gyro_Z = BMI088_Info->Offsets_Gyro_Z / 5000.f;
+	if (valid_samples > 0U)
+	{
+		BMI088_Info->Offsets_Gyro_X = gyro_sum[0] / (float)valid_samples;
+		BMI088_Info->Offsets_Gyro_Y = gyro_sum[1] / (float)valid_samples;
+		BMI088_Info->Offsets_Gyro_Z = gyro_sum[2] / (float)valid_samples;
+	}
 	
 #else /* DISABLE the BMI088 Calibration */
 	/* store the previous offsets */

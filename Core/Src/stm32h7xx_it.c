@@ -87,6 +87,28 @@ extern DMA_HandleTypeDef hdma_uart7_tx;
 extern UART_HandleTypeDef huart7;
 extern TIM_HandleTypeDef htim2;
 extern PCD_HandleTypeDef hpcd_USB_OTG_HS;
+extern volatile uint32_t usb_irq_count;
+extern volatile uint32_t usb_irq_gintsts_last;
+extern volatile uint32_t usb_irq_gintmsk_last;
+extern volatile uint32_t usb_irq_active_last;
+extern volatile uint32_t usb_irq_gusbcfg_last;
+extern volatile uint32_t usb_irq_gahbcfg_last;
+extern volatile uint32_t usb_irq_dctl_last;
+extern volatile uint32_t usb_irq_dsts_last;
+extern volatile uint32_t usb_irq_daint_last;
+extern volatile uint32_t usb_irq_daintmsk_last;
+extern volatile uint32_t usb_irq_doepmsk_last;
+extern volatile uint32_t usb_irq_ep0_doepctl_last;
+extern volatile uint32_t usb_irq_ep0_doepint_last;
+extern volatile uint32_t usb_irq_pcgctl_last;
+extern volatile uint32_t usb_usbrst_irq_count;
+extern volatile uint32_t usb_enumdne_irq_count;
+extern volatile uint32_t usb_rxflvl_irq_count;
+extern volatile uint32_t usb_oepint_irq_count;
+extern volatile uint32_t usb_usbsusp_irq_count;
+extern volatile uint32_t usb_wkuint_irq_count;
+extern volatile uint32_t usb_sof_irq_count;
+extern volatile uint32_t usb_ep0_stup_irq_count;
 
 /* USER CODE BEGIN EV */
 
@@ -644,6 +666,44 @@ void DMA2_Stream6_IRQHandler(void)
   */
 void OTG_HS_IRQHandler(void)
 {
+  USB_OTG_GlobalTypeDef *usb = hpcd_USB_OTG_HS.Instance;
+  USB_OTG_DeviceTypeDef *device = (USB_OTG_DeviceTypeDef *)
+      ((uint32_t)hpcd_USB_OTG_HS.Instance + USB_OTG_DEVICE_BASE);
+  USB_OTG_OUTEndpointTypeDef *ep0_out = (USB_OTG_OUTEndpointTypeDef *)
+      ((uint32_t)hpcd_USB_OTG_HS.Instance + USB_OTG_OUT_ENDPOINT_BASE);
+  uint32_t gintsts = usb->GINTSTS;
+  uint32_t gintmsk = usb->GINTMSK;
+  uint32_t active = gintsts & gintmsk;
+  uint32_t ep0_doepint = ep0_out->DOEPINT;
+
+  usb_irq_count++;
+
+  /* Snapshot before HAL clears the interrupt flags. Do not read GRXSTSP here:
+   * that register pops an entry from the receive-status FIFO. */
+  usb_irq_gintsts_last = gintsts;
+  usb_irq_gintmsk_last = gintmsk;
+  usb_irq_active_last = active;
+  usb_irq_gusbcfg_last = usb->GUSBCFG;
+  usb_irq_gahbcfg_last = usb->GAHBCFG;
+  usb_irq_dctl_last = device->DCTL;
+  usb_irq_dsts_last = device->DSTS;
+  usb_irq_daint_last = device->DAINT;
+  usb_irq_daintmsk_last = device->DAINTMSK;
+  usb_irq_doepmsk_last = device->DOEPMSK;
+  usb_irq_ep0_doepctl_last = ep0_out->DOEPCTL;
+  usb_irq_ep0_doepint_last = ep0_doepint;
+  usb_irq_pcgctl_last = *(__IO uint32_t *)
+      ((uint32_t)hpcd_USB_OTG_HS.Instance + USB_OTG_PCGCCTL_BASE);
+
+  if ((active & USB_OTG_GINTSTS_USBRST) != 0U) usb_usbrst_irq_count++;
+  if ((active & USB_OTG_GINTSTS_ENUMDNE) != 0U) usb_enumdne_irq_count++;
+  if ((active & USB_OTG_GINTSTS_RXFLVL) != 0U) usb_rxflvl_irq_count++;
+  if ((active & USB_OTG_GINTSTS_OEPINT) != 0U) usb_oepint_irq_count++;
+  if ((active & USB_OTG_GINTSTS_USBSUSP) != 0U) usb_usbsusp_irq_count++;
+  if ((active & USB_OTG_GINTSTS_WKUINT) != 0U) usb_wkuint_irq_count++;
+  if ((active & USB_OTG_GINTSTS_SOF) != 0U) usb_sof_irq_count++;
+  if ((ep0_doepint & USB_OTG_DOEPINT_STUP) != 0U) usb_ep0_stup_irq_count++;
+
   HAL_PCD_IRQHandler(&hpcd_USB_OTG_HS);
 }
 

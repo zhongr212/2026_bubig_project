@@ -13,7 +13,7 @@
 
 #define SEND_DATA_NUM   19u   /* MCU -> vision: infantry feedback. */
 #define REC_DATA_NUM    28u   /* Vision -> MCU: infantry command. */
-#define REC_DATA_NUM_USART 56u   
+
 
 
 #define AVP_DOWN_RX_CAP       128u  /* Accumulates fragmented CDC data. */
@@ -59,8 +59,10 @@ int crc_check(const uint8_t *frame, size_t len);
 
 
 extern uint8_t PC_TRAN_MultiRx_Buf[2][REC_DATA_NUM];
-/* Called with each received CDC byte chunk; chunks need not align to frames. */
-void rec_data(uint8_t* chunk,uint16_t leng);
+/* Initialize before USB starts; the CDC interrupt only queues received bytes. */
+uint8_t Detect_RxQueueInit(void);
+void Detect_RxEnqueueFromISR(const uint8_t *chunk, uint32_t length);
+extern volatile uint32_t cdc_rx_queue_drop_count;
 /* FreeRTOS task periodically sends the infantry feedback frame. */
 void Detect_Task(void const *argument);
 #endif

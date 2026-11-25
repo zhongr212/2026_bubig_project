@@ -5,7 +5,7 @@
 #include "CRC.h"
 vtm_rc vtm_rc_data;
 
-__attribute__((section (".RAM_D1"))) uint8_t VTM_SBUS_MultiRx_Buf[2][RC_CH_VALUE_LENGTH];
+__attribute__((section (".RAM_D1"))) uint8_t VTM_SBUS_MultiRx_Buf[2][RC_CH_SBUS_BUF_NUM];
 
 //// ------------------- CRC 校验部分 (来自示例代码) 鉴定为DJ特定 -------------------
 //static uint16_t crc16_init = 0xffff;

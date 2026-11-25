@@ -22,9 +22,11 @@
 #include "task.h"
 #include "main.h"
 #include "cmsis_os.h"
+#include "usb_device.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "Detect.h"
 
 /* USER CODE END Includes */
 
@@ -74,6 +76,10 @@ osStaticThreadDef_t StartMagazine_TaskControlBlock;
 osThreadId StartDetect_TaskHandle;
 uint32_t StartDetect_TaskBuffer[ 1024 ];
 osStaticThreadDef_t StartDetect_TaskControlBlock;
+
+osThreadId StartUSB_TaskHandle;
+uint32_t StartUSB_TaskBuffer[ 256 ];
+osStaticThreadDef_t StartUSB_TaskControlBlock;
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
 
@@ -86,6 +92,7 @@ void Control_GIMBAL_Task(void const * argument);
 void Warning_Task(void const * argument);
 void Magazine_Task(void const * argument);
 void Detect_Task(void const * argument);
+void USB_Task(void const * argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -128,7 +135,12 @@ void MX_FREERTOS_Init(void) {
   /* USER CODE END RTOS_TIMERS */
 
   /* USER CODE BEGIN RTOS_QUEUES */
-  /* add queues, ... */
+  /* Create the receive queue after peripheral setup, before either USB or
+   * Detect_Task can run.  No HAL delays follow before the scheduler starts. */
+  if (Detect_RxQueueInit() == 0U)
+  {
+    Error_Handler();
+  }
   /* USER CODE END RTOS_QUEUES */
 
   /* Create the thread(s) */
@@ -157,6 +169,9 @@ void MX_FREERTOS_Init(void) {
 	
 	osThreadStaticDef(StartDetect_Task, Detect_Task, osPriorityNormal, 0, 1024, StartDetect_TaskBuffer, &StartDetect_TaskControlBlock);
   StartDetect_TaskHandle = osThreadCreate(osThread(StartDetect_Task), NULL);
+
+  osThreadStaticDef(StartUSB_Task, USB_Task, osPriorityLow, 0, 256, StartUSB_TaskBuffer, &StartUSB_TaskControlBlock);
+  StartUSB_TaskHandle = osThreadCreate(osThread(StartUSB_Task), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -292,4 +307,19 @@ __weak void Detect_Task(void const * argument)
   /* USER CODE END INS_Task */
 }
 /* USER CODE END Application */
+
+void USB_Task(void const * argument)
+{
+  (void)argument;
+
+  /* Starting USB here keeps its HAL delays and IRQs outside the
+   * interrupt-masked, pre-scheduler RTOS initialization phase. */
+  MX_USB_DEVICE_Init();
+
+  for (;;)
+  {
+    USB_Device_Process();
+    osDelay(20);
+  }
+}
 

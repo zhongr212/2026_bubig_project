@@ -87,7 +87,7 @@
  *        0: DISABLE
  *        1: ENABLE
  */
-#define IMU_Calibration_ENABLE  0U
+#define IMU_Calibration_ENABLE  1U
 
 /**
  * @brief the index of pitch angle update

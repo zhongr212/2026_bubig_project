@@ -77,6 +77,16 @@
 /** USB Device initialization function. */
 void MX_USB_DEVICE_Init(void);
 
+/**
+  * Service USB enumeration recovery from a thread context.  If the host has
+  * not sent a setup packet for a while while the device is still in the
+  * DEFAULT state, the USB pull-up is briefly removed and asserted again.
+  */
+void USB_Device_Process(void);
+
+/** Number of automatic detach/attach recovery attempts. */
+extern volatile uint32_t usb_recovery_count;
+
 /*
  * -- Insert functions declaration here --
  */

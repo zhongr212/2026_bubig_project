@@ -23,142 +23,6 @@
 	.file	"slidingmode.c"
 	.file	1 "D:\\stm32_project\\daily_work\\new_bubing\\cod_update_2.0 - git_n\\COD_H7_Template\\MDK-ARM" "../Algorithm/Inc\\slidingmode.h"
 	.file	2 "D:\\stm32_project\\daily_work\\new_bubing\\cod_update_2.0 - git_n\\COD_H7_Template\\MDK-ARM" "../Algorithm/Src/slidingmode.c"
-	.section	.text.Signal,"ax",%progbits
-	.hidden	Signal                          @ -- Begin function Signal
-	.globl	Signal
-	.p2align	3
-	.type	Signal,%function
-	.code	16                              @ @Signal
-	.thumb_func
-Signal:
-.Lfunc_begin0:
-	.loc	2 14 0                          @ ../Algorithm/Src/slidingmode.c:14:0
-	.fnstart
-	.cfi_sections .debug_frame
-	.cfi_startproc
-@ %bb.0:
-	.pad	#8
-	sub	sp, #8
-	.cfi_def_cfa_offset 8
-	vstr	s0, [sp]
-.Ltmp0:
-	.loc	2 15 7 prologue_end             @ ../Algorithm/Src/slidingmode.c:15:7
-	vldr	s0, [sp]
-.Ltmp1:
-	.loc	2 15 7 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:15:7
-	vcmp.f32	s0, #0
-	vmrs	APSR_nzcv, fpscr
-	ble	.LBB0_2
-	b	.LBB0_1
-.LBB0_1:
-	.loc	2 0 7                           @ ../Algorithm/Src/slidingmode.c:0:7
-	mov.w	r0, #1065353216
-.Ltmp2:
-	.loc	2 16 4 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:16:4
-	str	r0, [sp, #4]
-	b	.LBB0_5
-.LBB0_2:
-.Ltmp3:
-	.loc	2 17 12                         @ ../Algorithm/Src/slidingmode.c:17:12
-	vldr	s0, [sp]
-.Ltmp4:
-	.loc	2 17 12 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:17:12
-	vcmp.f32	s0, #0
-	vmrs	APSR_nzcv, fpscr
-	bne	.LBB0_4
-	b	.LBB0_3
-.LBB0_3:
-	.loc	2 0 12                          @ ../Algorithm/Src/slidingmode.c:0:12
-	movs	r0, #0
-.Ltmp5:
-	.loc	2 18 4 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:18:4
-	str	r0, [sp, #4]
-	b	.LBB0_5
-.LBB0_4:
-	.loc	2 0 4 is_stmt 0                 @ ../Algorithm/Src/slidingmode.c:0:4
-	movs	r0, #0
-	movt	r0, #49024
-	.loc	2 20 4 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:20:4
-	str	r0, [sp, #4]
-	b	.LBB0_5
-.Ltmp6:
-.LBB0_5:
-	.loc	2 21 2                          @ ../Algorithm/Src/slidingmode.c:21:2
-	vldr	s0, [sp, #4]
-	.loc	2 21 2 epilogue_begin is_stmt 0 @ ../Algorithm/Src/slidingmode.c:21:2
-	add	sp, #8
-	bx	lr
-.Ltmp7:
-.Lfunc_end0:
-	.size	Signal, .Lfunc_end0-Signal
-	.cfi_endproc
-	.cantunwind
-	.fnend
-                                        @ -- End function
-	.section	.text.Sat,"ax",%progbits
-	.hidden	Sat                             @ -- Begin function Sat
-	.globl	Sat
-	.p2align	3
-	.type	Sat,%function
-	.code	16                              @ @Sat
-	.thumb_func
-Sat:
-.Lfunc_begin1:
-	.loc	2 24 0 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:24:0
-	.fnstart
-	.cfi_startproc
-@ %bb.0:
-	.save	{r7, lr}
-	push	{r7, lr}
-	.cfi_def_cfa_offset 8
-	.cfi_offset lr, -4
-	.cfi_offset r7, -8
-	.pad	#8
-	sub	sp, #8
-	.cfi_def_cfa_offset 16
-	vstr	s0, [sp]
-.Ltmp8:
-	.loc	2 25 12 prologue_end            @ ../Algorithm/Src/slidingmode.c:25:12
-	vldr	s0, [sp]
-	vcvt.f64.f32	d0, s0
-	.loc	2 25 7 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:25:7
-	vabs.f64	d0, d0
-	vmov.f64	d1, #1.000000e+00
-.Ltmp9:
-	.loc	2 25 7                          @ ../Algorithm/Src/slidingmode.c:25:7
-	vcmp.f64	d0, d1
-	vmrs	APSR_nzcv, fpscr
-	bgt	.LBB1_2
-	b	.LBB1_1
-.LBB1_1:
-.Ltmp10:
-	.loc	2 26 11 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:26:11
-	ldr	r0, [sp]
-	.loc	2 26 4 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:26:4
-	str	r0, [sp, #4]
-	b	.LBB1_3
-.LBB1_2:
-	.loc	2 28 18 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:28:18
-	vldr	s0, [sp]
-	.loc	2 28 11 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:28:11
-	bl	Signal
-	.loc	2 28 4                          @ ../Algorithm/Src/slidingmode.c:28:4
-	vstr	s0, [sp, #4]
-	b	.LBB1_3
-.Ltmp11:
-.LBB1_3:
-	.loc	2 29 2 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:29:2
-	vldr	s0, [sp, #4]
-	.loc	2 29 2 epilogue_begin is_stmt 0 @ ../Algorithm/Src/slidingmode.c:29:2
-	add	sp, #8
-	pop	{r7, pc}
-.Ltmp12:
-.Lfunc_end1:
-	.size	Sat, .Lfunc_end1-Sat
-	.cfi_endproc
-	.cantunwind
-	.fnend
-                                        @ -- End function
 	.section	.text.YawSMC,"ax",%progbits
 	.hidden	YawSMC                          @ -- Begin function YawSMC
 	.globl	YawSMC
@@ -167,9 +31,10 @@ Sat:
 	.code	16                              @ @YawSMC
 	.thumb_func
 YawSMC:
-.Lfunc_begin2:
-	.loc	2 39 0 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:39:0
+.Lfunc_begin0:
+	.loc	2 40 0                          @ ../Algorithm/Src/slidingmode.c:40:0
 	.fnstart
+	.cfi_sections .debug_frame
 	.cfi_startproc
 @ %bb.0:
 	.pad	#44
@@ -186,90 +51,576 @@ YawSMC:
 	vstr	s7, [sp, #8]
 	vstr	s8, [sp, #4]
 	vstr	s9, [sp]
-.Ltmp13:
-	.loc	2 40 20 prologue_end            @ ../Algorithm/Src/slidingmode.c:40:20
+.Ltmp0:
+	.loc	2 41 23 prologue_end            @ ../Algorithm/Src/slidingmode.c:41:23
 	ldr	r0, [sp, #36]
-	.loc	2 40 2 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:40:2
+	.loc	2 41 5 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:41:5
 	ldr	r1, [sp, #40]
-	.loc	2 40 18                         @ ../Algorithm/Src/slidingmode.c:40:18
+	.loc	2 41 21                         @ ../Algorithm/Src/slidingmode.c:41:21
 	str	r0, [r1]
-	.loc	2 41 20 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:41:20
+	.loc	2 42 23 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:42:23
 	ldr	r0, [sp, #32]
-	.loc	2 41 2 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:41:2
+	.loc	2 42 5 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:42:5
 	ldr	r1, [sp, #40]
-	.loc	2 41 18                         @ ../Algorithm/Src/slidingmode.c:41:18
+	.loc	2 42 21                         @ ../Algorithm/Src/slidingmode.c:42:21
 	str	r0, [r1, #4]
-	.loc	2 42 19 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:42:19
+	.loc	2 43 22 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:43:22
 	ldr	r0, [sp, #28]
-	.loc	2 42 2 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:42:2
+	.loc	2 43 5 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:43:5
 	ldr	r1, [sp, #40]
-	.loc	2 42 17                         @ ../Algorithm/Src/slidingmode.c:42:17
+	.loc	2 43 20                         @ ../Algorithm/Src/slidingmode.c:43:20
 	str	r0, [r1, #8]
-	.loc	2 43 24 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:43:24
+	.loc	2 44 27 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:44:27
 	ldr	r0, [sp, #24]
-	.loc	2 43 2 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:43:2
+	.loc	2 44 5 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:44:5
 	ldr	r1, [sp, #40]
-	.loc	2 43 22                         @ ../Algorithm/Src/slidingmode.c:43:22
+	.loc	2 44 25                         @ ../Algorithm/Src/slidingmode.c:44:25
 	str	r0, [r1, #12]
-	.loc	2 44 28 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:44:28
+	.loc	2 45 30 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:45:30
 	ldr	r0, [sp, #20]
-	.loc	2 44 3 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:44:3
+	.loc	2 45 5 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:45:5
 	ldr	r1, [sp, #40]
-	.loc	2 44 26                         @ ../Algorithm/Src/slidingmode.c:44:26
+	.loc	2 45 28                         @ ../Algorithm/Src/slidingmode.c:45:28
 	str	r0, [r1, #16]
-	.loc	2 45 19 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:45:19
+	.loc	2 46 22 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:46:22
 	ldr	r0, [sp, #16]
-	.loc	2 45 2 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:45:2
+	.loc	2 46 5 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:46:5
 	ldr	r1, [sp, #40]
-	.loc	2 45 17                         @ ../Algorithm/Src/slidingmode.c:45:17
+	.loc	2 46 20                         @ ../Algorithm/Src/slidingmode.c:46:20
 	str	r0, [r1, #20]
-	.loc	2 46 19 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:46:19
+	.loc	2 47 22 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:47:22
 	ldr	r0, [sp, #12]
-	.loc	2 46 2 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:46:2
+	.loc	2 47 5 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:47:5
 	ldr	r1, [sp, #40]
-	.loc	2 46 17                         @ ../Algorithm/Src/slidingmode.c:46:17
+	.loc	2 47 20                         @ ../Algorithm/Src/slidingmode.c:47:20
 	str	r0, [r1, #24]
-	.loc	2 47 23 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:47:23
+	.loc	2 48 26 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:48:26
 	ldr	r0, [sp, #8]
-	.loc	2 47 2 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:47:2
+	.loc	2 48 5 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:48:5
 	ldr	r1, [sp, #40]
-	.loc	2 47 21                         @ ../Algorithm/Src/slidingmode.c:47:21
+	.loc	2 48 24                         @ ../Algorithm/Src/slidingmode.c:48:24
 	str	r0, [r1, #28]
-	.loc	2 48 19 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:48:19
+	.loc	2 49 22 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:49:22
 	ldr	r0, [sp, #4]
-	.loc	2 48 2 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:48:2
+	.loc	2 49 5 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:49:5
 	ldr	r1, [sp, #40]
-	.loc	2 48 17                         @ ../Algorithm/Src/slidingmode.c:48:17
+	.loc	2 49 20                         @ ../Algorithm/Src/slidingmode.c:49:20
 	str	r0, [r1, #32]
-	.loc	2 49 25 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:49:25
+	.loc	2 50 28 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:50:28
 	ldr	r0, [sp]
-	.loc	2 49 2 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:49:2
+	.loc	2 50 5 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:50:5
 	ldr	r1, [sp, #40]
-	.loc	2 49 23                         @ ../Algorithm/Src/slidingmode.c:49:23
+	.loc	2 50 26                         @ ../Algorithm/Src/slidingmode.c:50:26
 	str	r0, [r1, #44]
-	.loc	2 50 2 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:50:2
+	.loc	2 51 5 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:51:5
 	ldr	r1, [sp, #40]
 	movs	r0, #0
-	.loc	2 50 26 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:50:26
-	str	r0, [r1, #64]
-	.loc	2 51 3 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:51:3
+	.loc	2 51 24 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:51:24
+	str	r0, [r1, #36]
+	.loc	2 52 5 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:52:5
 	ldr	r1, [sp, #40]
-	.loc	2 51 28 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:51:28
-	str	r0, [r1, #68]
-	.loc	2 52 3 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:52:3
+	.loc	2 52 26 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:52:26
+	str	r0, [r1, #40]
+	.loc	2 53 5 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:53:5
 	ldr	r1, [sp, #40]
-	.loc	2 52 27 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:52:27
-	str	r0, [r1, #60]
-	.loc	2 53 3 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:53:3
-	ldr	r1, [sp, #40]
-	.loc	2 53 18 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:53:18
+	.loc	2 53 20 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:53:20
 	str	r0, [r1, #52]
-	.loc	2 55 1 epilogue_begin is_stmt 1 @ ../Algorithm/Src/slidingmode.c:55:1
+	.loc	2 54 1 epilogue_begin is_stmt 1 @ ../Algorithm/Src/slidingmode.c:54:1
 	add	sp, #44
 	bx	lr
+.Ltmp1:
+.Lfunc_end0:
+	.size	YawSMC, .Lfunc_end0-YawSMC
+	.cfi_endproc
+	.cantunwind
+	.fnend
+                                        @ -- End function
+	.section	.text.SMC_task_t,"ax",%progbits
+	.hidden	SMC_task_t                      @ -- Begin function SMC_task_t
+	.globl	SMC_task_t
+	.p2align	3
+	.type	SMC_task_t,%function
+	.code	16                              @ @SMC_task_t
+	.thumb_func
+SMC_task_t:
+.Lfunc_begin1:
+	.loc	2 61 0                          @ ../Algorithm/Src/slidingmode.c:61:0
+	.fnstart
+	.cfi_startproc
+@ %bb.0:
+	.save	{r7, lr}
+	push	{r7, lr}
+	.cfi_def_cfa_offset 8
+	.cfi_offset lr, -4
+	.cfi_offset r7, -8
+	.pad	#72
+	sub	sp, #72
+	.cfi_def_cfa_offset 80
+	str	r0, [sp, #68]
+	vstr	s0, [sp, #64]
+	vstr	s1, [sp, #60]
+	vstr	s2, [sp, #56]
+	vstr	s3, [sp, #52]
+.Ltmp2:
+	.loc	2 69 26 prologue_end            @ ../Algorithm/Src/slidingmode.c:69:26
+	ldr	r0, [sp, #64]
+	.loc	2 69 5 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:69:5
+	ldr	r1, [sp, #68]
+	.loc	2 69 24                         @ ../Algorithm/Src/slidingmode.c:69:24
+	str	r0, [r1, #36]
+	.loc	2 70 28 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:70:28
+	ldr	r0, [sp, #60]
+	.loc	2 70 5 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:70:5
+	ldr	r1, [sp, #68]
+	.loc	2 70 26                         @ ../Algorithm/Src/slidingmode.c:70:26
+	str	r0, [r1, #40]
+	.loc	2 72 24 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:72:24
+	vldr	s0, [sp, #64]
+	.loc	2 72 36 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:72:36
+	ldr	r0, [sp, #68]
+	.loc	2 72 49                         @ ../Algorithm/Src/slidingmode.c:72:49
+	vldr	s2, [r0, #12]
+	.loc	2 72 34                         @ ../Algorithm/Src/slidingmode.c:72:34
+	vsub.f32	s0, s0, s2
+	.loc	2 72 13                         @ ../Algorithm/Src/slidingmode.c:72:13
+	bl	Wrap_Angle
+	.loc	2 72 11                         @ ../Algorithm/Src/slidingmode.c:72:11
+	vstr	s0, [sp, #48]
+	.loc	2 73 17 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:73:17
+	vldr	s0, [sp, #60]
+	.loc	2 73 29 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:73:29
+	vldr	s2, [sp, #56]
+	.loc	2 73 27                         @ ../Algorithm/Src/slidingmode.c:73:27
+	vsub.f32	s0, s0, s2
+	.loc	2 73 15                         @ ../Algorithm/Src/slidingmode.c:73:15
+	vstr	s0, [sp, #44]
+	.loc	2 74 16 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:74:16
+	ldr	r0, [sp, #68]
+	.loc	2 74 29 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:74:29
+	vldr	s0, [r0, #20]
+	.loc	2 74 46                         @ ../Algorithm/Src/slidingmode.c:74:46
+	vldr	s2, [r0, #24]
+	.loc	2 74 31                         @ ../Algorithm/Src/slidingmode.c:74:31
+	vdiv.f32	s0, s0, s2
+	.loc	2 74 14                         @ ../Algorithm/Src/slidingmode.c:74:14
+	vstr	s0, [sp, #32]
+.Ltmp3:
+	.loc	2 76 15 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:76:15
+	vldr	s0, [sp, #48]
+	.loc	2 76 9 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:76:9
+	vabs.f32	s0, s0
+	.loc	2 76 24                         @ ../Algorithm/Src/slidingmode.c:76:24
+	ldr	r0, [sp, #68]
+	.loc	2 76 37                         @ ../Algorithm/Src/slidingmode.c:76:37
+	vldr	s2, [r0, #16]
+.Ltmp4:
+	.loc	2 76 9                          @ ../Algorithm/Src/slidingmode.c:76:9
+	vcmp.f32	s0, s2
+	vmrs	APSR_nzcv, fpscr
+	bge	.LBB1_2
+	b	.LBB1_1
+.LBB1_1:
+.Ltmp5:
+	.loc	2 77 9 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:77:9
+	ldr	r1, [sp, #68]
+	movs	r0, #0
+	.loc	2 77 24 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:77:24
+	str	r0, [r1, #52]
+	.loc	2 78 9 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:78:9
+	b	.LBB1_12
+.Ltmp6:
+.LBB1_2:
+	.loc	2 81 15                         @ ../Algorithm/Src/slidingmode.c:81:15
+	vldr	s0, [sp, #48]
+	.loc	2 81 9 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:81:9
+	vabs.f32	s0, s0
+	vldr	s2, .LCPI1_0
+.Ltmp7:
+	.loc	2 81 9                          @ ../Algorithm/Src/slidingmode.c:81:9
+	vcmp.f32	s0, s2
+	vmrs	APSR_nzcv, fpscr
+	bge	.LBB1_4
+	b	.LBB1_3
+.LBB1_3:
+.Ltmp8:
+	.loc	2 82 19 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:82:19
+	ldr	r0, [sp, #68]
+	.loc	2 82 32 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:82:32
+	vldr	s2, [r0]
+	.loc	2 82 37                         @ ../Algorithm/Src/slidingmode.c:82:37
+	vldr	s4, [sp, #48]
+	.loc	2 82 45                         @ ../Algorithm/Src/slidingmode.c:82:45
+	vldr	s0, [sp, #44]
+	.loc	2 82 43                         @ ../Algorithm/Src/slidingmode.c:82:43
+	vfma.f32	s0, s2, s4
+	.loc	2 82 17                         @ ../Algorithm/Src/slidingmode.c:82:17
+	vstr	s0, [sp, #36]
+	.loc	2 83 18 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:83:18
+	ldr	r0, [sp, #68]
+	.loc	2 84 19                         @ ../Algorithm/Src/slidingmode.c:84:19
+	vldr	s0, [sp, #52]
+	.loc	2 85 39                         @ ../Algorithm/Src/slidingmode.c:85:39
+	vldr	s6, [sp, #44]
+	.loc	2 85 34 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:85:34
+	vldr	s4, [r0]
+	.loc	2 86 34 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:86:34
+	vldr	s2, [r0, #4]
+	.loc	2 83 31                         @ ../Algorithm/Src/slidingmode.c:83:31
+	vldr	s8, [r0, #32]
+	vstr	s8, [sp, #24]                   @ 4-byte Spill
+	.loc	2 87 34                         @ ../Algorithm/Src/slidingmode.c:87:34
+	vldr	s8, [r0, #44]
+	vstr	s8, [sp, #20]                   @ 4-byte Spill
+	.loc	2 85 19                         @ ../Algorithm/Src/slidingmode.c:85:19
+	vfms.f32	s0, s4, s6
+	.loc	2 86 39                         @ ../Algorithm/Src/slidingmode.c:86:39
+	vldr	s4, [sp, #48]
+	.loc	2 86 19 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:86:19
+	vfms.f32	s0, s2, s4
+	vstr	s0, [sp, #16]                   @ 4-byte Spill
+	.loc	2 87 48 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:87:48
+	vldr	s0, [sp, #36]
+	.loc	2 87 44 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:87:44
+	bl	Sat
+	vldr	s2, [sp, #16]                   @ 4-byte Reload
+	vldr	s4, [sp, #20]                   @ 4-byte Reload
+	vmov.f32	s6, s0
+	.loc	2 87 19                         @ ../Algorithm/Src/slidingmode.c:87:19
+	vldr	s0, [sp, #24]                   @ 4-byte Reload
+	vfms.f32	s2, s4, s6
+	.loc	2 88 21 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:88:21
+	ldr	r0, [sp, #68]
+	.loc	2 88 34 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:88:34
+	vldr	s4, [r0, #8]
+	.loc	2 88 38                         @ ../Algorithm/Src/slidingmode.c:88:38
+	vldr	s6, [sp, #36]
+	.loc	2 88 19                         @ ../Algorithm/Src/slidingmode.c:88:19
+	vfms.f32	s2, s4, s6
+	.loc	2 83 33 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:83:33
+	vmul.f32	s0, s0, s2
+	.loc	2 83 16 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:83:16
+	vstr	s0, [sp, #28]
+	.loc	2 89 5 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:89:5
+	b	.LBB1_7
+.Ltmp9:
+.LBB1_4:
+	.loc	2 90 34                         @ ../Algorithm/Src/slidingmode.c:90:34
+	vldr	s0, [sp, #48]
+	.loc	2 90 28 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:90:28
+	vabs.f32	s0, s0
+	.loc	2 90 42                         @ ../Algorithm/Src/slidingmode.c:90:42
+	vldr	s1, [sp, #32]
+	.loc	2 90 23                         @ ../Algorithm/Src/slidingmode.c:90:23
+	bl	__hardfp_powf
+	.loc	2 90 21                         @ ../Algorithm/Src/slidingmode.c:90:21
+	vstr	s0, [sp, #40]
+.Ltmp10:
+	.loc	2 91 13 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:91:13
+	vldr	s0, [sp, #48]
+.Ltmp11:
+	.loc	2 91 13 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:91:13
+	vcmp.f32	s0, #0
+	vmrs	APSR_nzcv, fpscr
+	bge	.LBB1_6
+	b	.LBB1_5
+.LBB1_5:
+.Ltmp12:
+	.loc	2 91 42                         @ ../Algorithm/Src/slidingmode.c:91:42
+	vldr	s0, [sp, #40]
+	.loc	2 91 41                         @ ../Algorithm/Src/slidingmode.c:91:41
+	vneg.f32	s0, s0
+	.loc	2 91 39                         @ ../Algorithm/Src/slidingmode.c:91:39
+	vstr	s0, [sp, #40]
+	.loc	2 91 27                         @ ../Algorithm/Src/slidingmode.c:91:27
+	b	.LBB1_6
+.Ltmp13:
+.LBB1_6:
+	.loc	2 93 19 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:93:19
+	vldr	s0, [sp, #44]
+	.loc	2 93 31 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:93:31
+	ldr	r0, [sp, #68]
+	.loc	2 93 44                         @ ../Algorithm/Src/slidingmode.c:93:44
+	vldr	s2, [r0]
+	.loc	2 93 49                         @ ../Algorithm/Src/slidingmode.c:93:49
+	vldr	s4, [sp, #40]
+	.loc	2 93 29                         @ ../Algorithm/Src/slidingmode.c:93:29
+	vfma.f32	s0, s2, s4
+	.loc	2 93 17                         @ ../Algorithm/Src/slidingmode.c:93:17
+	vstr	s0, [sp, #36]
+	.loc	2 94 18 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:94:18
+	ldr	r0, [sp, #68]
+	.loc	2 95 19                         @ ../Algorithm/Src/slidingmode.c:95:19
+	vldr	s0, [sp, #52]
+	vstr	s0, [sp, #4]                    @ 4-byte Spill
+	.loc	2 94 31                         @ ../Algorithm/Src/slidingmode.c:94:31
+	vldr	s0, [r0, #32]
+	vstr	s0, [sp, #12]                   @ 4-byte Spill
+	.loc	2 96 34                         @ ../Algorithm/Src/slidingmode.c:96:34
+	vldr	s0, [r0, #44]
+	vstr	s0, [sp, #8]                    @ 4-byte Spill
+	.loc	2 96 48 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:96:48
+	vldr	s0, [sp, #36]
+	.loc	2 96 44                         @ ../Algorithm/Src/slidingmode.c:96:44
+	bl	Sat
+	vldr	s2, [sp, #4]                    @ 4-byte Reload
+	vldr	s4, [sp, #8]                    @ 4-byte Reload
+	vmov.f32	s6, s0
+	.loc	2 96 19                         @ ../Algorithm/Src/slidingmode.c:96:19
+	vldr	s0, [sp, #12]                   @ 4-byte Reload
+	vfms.f32	s2, s4, s6
+	.loc	2 97 21 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:97:21
+	ldr	r0, [sp, #68]
+	.loc	2 99 34                         @ ../Algorithm/Src/slidingmode.c:99:34
+	vldr	s4, [r0]
+	.loc	2 98 34                         @ ../Algorithm/Src/slidingmode.c:98:34
+	vldr	s8, [r0, #4]
+	.loc	2 97 34                         @ ../Algorithm/Src/slidingmode.c:97:34
+	vldr	s6, [r0, #8]
+	.loc	2 97 38 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:97:38
+	vldr	s10, [sp, #36]
+	.loc	2 97 19                         @ ../Algorithm/Src/slidingmode.c:97:19
+	vfms.f32	s2, s6, s10
+	.loc	2 98 39 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:98:39
+	vldr	s6, [sp, #48]
+	.loc	2 98 19 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:98:19
+	vfms.f32	s2, s8, s6
+	.loc	2 99 39 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:99:39
+	vldr	s8, [sp, #32]
+	.loc	2 99 37 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:99:37
+	vmul.f32	s4, s4, s8
+	.loc	2 99 50                         @ ../Algorithm/Src/slidingmode.c:99:50
+	vldr	s8, [sp, #44]
+	.loc	2 99 48                         @ ../Algorithm/Src/slidingmode.c:99:48
+	vmul.f32	s4, s4, s8
+	.loc	2 100 23 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:100:23
+	vldr	s8, [sp, #40]
+	.loc	2 100 21 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:100:21
+	vmul.f32	s4, s4, s8
+	.loc	2 100 35                        @ ../Algorithm/Src/slidingmode.c:100:35
+	vdiv.f32	s4, s4, s6
+	.loc	2 99 19 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:99:19
+	vsub.f32	s2, s2, s4
+	.loc	2 94 33                         @ ../Algorithm/Src/slidingmode.c:94:33
+	vmul.f32	s0, s0, s2
+	.loc	2 94 16 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:94:16
+	vstr	s0, [sp, #28]
+	b	.LBB1_7
 .Ltmp14:
+.LBB1_7:
+	.loc	2 103 9 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:103:9
+	vldr	s0, [sp, #28]
+	.loc	2 103 18 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:103:18
+	ldr	r0, [sp, #68]
+	.loc	2 103 31                        @ ../Algorithm/Src/slidingmode.c:103:31
+	vldr	s2, [r0, #28]
+.Ltmp15:
+	.loc	2 103 9                         @ ../Algorithm/Src/slidingmode.c:103:9
+	vcmp.f32	s0, s2
+	vmrs	APSR_nzcv, fpscr
+	ble	.LBB1_9
+	b	.LBB1_8
+.LBB1_8:
+.Ltmp16:
+	.loc	2 103 47                        @ ../Algorithm/Src/slidingmode.c:103:47
+	ldr	r0, [sp, #68]
+	.loc	2 103 60                        @ ../Algorithm/Src/slidingmode.c:103:60
+	ldr	r0, [r0, #28]
+	.loc	2 103 45                        @ ../Algorithm/Src/slidingmode.c:103:45
+	str	r0, [sp, #28]
+	.loc	2 103 38                        @ ../Algorithm/Src/slidingmode.c:103:38
+	b	.LBB1_9
+.Ltmp17:
+.LBB1_9:
+	.loc	2 104 9 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:104:9
+	vldr	s0, [sp, #28]
+	.loc	2 104 19 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:104:19
+	ldr	r0, [sp, #68]
+	.loc	2 104 32                        @ ../Algorithm/Src/slidingmode.c:104:32
+	vldr	s2, [r0, #28]
+	.loc	2 104 18                        @ ../Algorithm/Src/slidingmode.c:104:18
+	vneg.f32	s2, s2
+.Ltmp18:
+	.loc	2 104 9                         @ ../Algorithm/Src/slidingmode.c:104:9
+	vcmp.f32	s0, s2
+	vmrs	APSR_nzcv, fpscr
+	bge	.LBB1_11
+	b	.LBB1_10
+.LBB1_10:
+.Ltmp19:
+	.loc	2 104 49                        @ ../Algorithm/Src/slidingmode.c:104:49
+	ldr	r0, [sp, #68]
+	.loc	2 104 62                        @ ../Algorithm/Src/slidingmode.c:104:62
+	vldr	s0, [r0, #28]
+	.loc	2 104 48                        @ ../Algorithm/Src/slidingmode.c:104:48
+	vneg.f32	s0, s0
+	.loc	2 104 46                        @ ../Algorithm/Src/slidingmode.c:104:46
+	vstr	s0, [sp, #28]
+	.loc	2 104 39                        @ ../Algorithm/Src/slidingmode.c:104:39
+	b	.LBB1_11
+.Ltmp20:
+.LBB1_11:
+	.loc	2 105 22 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:105:22
+	ldr	r0, [sp, #28]
+	.loc	2 105 5 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:105:5
+	ldr	r1, [sp, #68]
+	.loc	2 105 20                        @ ../Algorithm/Src/slidingmode.c:105:20
+	str	r0, [r1, #52]
+	.loc	2 106 1 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:106:1
+	b	.LBB1_12
+.LBB1_12:
+	.loc	2 106 1 epilogue_begin is_stmt 0 @ ../Algorithm/Src/slidingmode.c:106:1
+	add	sp, #72
+	pop	{r7, pc}
+.Ltmp21:
+	.loc	2 0 1                           @ :0:1
+.Ltmp22:
+	.p2align	2
+@ %bb.13:
+.LCPI1_0:
+	.long	0x3dcccccd                      @ float 0.100000001
+.Lfunc_end1:
+	.size	SMC_task_t, .Lfunc_end1-SMC_task_t
+	.cfi_endproc
+	.cantunwind
+	.fnend
+                                        @ -- End function
+	.section	.text.Wrap_Angle,"ax",%progbits
+	.p2align	3                               @ -- Begin function Wrap_Angle
+	.type	Wrap_Angle,%function
+	.code	16                              @ @Wrap_Angle
+	.thumb_func
+Wrap_Angle:
+.Lfunc_begin2:
+	.loc	2 23 0 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:23:0
+	.fnstart
+	.cfi_startproc
+@ %bb.0:
+	.pad	#4
+	sub	sp, #4
+	.cfi_def_cfa_offset 4
+	vstr	s0, [sp]
+.Ltmp23:
+	.loc	2 24 5 prologue_end             @ ../Algorithm/Src/slidingmode.c:24:5
+	b	.LBB2_1
+.LBB2_1:                                @ =>This Inner Loop Header: Depth=1
+	.loc	2 24 12 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:24:12
+	vldr	s0, [sp]
+	vldr	s2, .LCPI2_0
+	.loc	2 24 5                          @ ../Algorithm/Src/slidingmode.c:24:5
+	vcmp.f32	s0, s2
+	vmrs	APSR_nzcv, fpscr
+	ble	.LBB2_3
+	b	.LBB2_2
+.LBB2_2:                                @   in Loop: Header=BB2_1 Depth=1
+	.loc	2 24 30                         @ ../Algorithm/Src/slidingmode.c:24:30
+	vldr	s0, [sp]
+	vldr	s2, .LCPI2_3
+	vadd.f32	s0, s0, s2
+	vstr	s0, [sp]
+	.loc	2 24 5                          @ ../Algorithm/Src/slidingmode.c:24:5
+	b	.LBB2_1
+.LBB2_3:
+	.loc	2 25 5 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:25:5
+	b	.LBB2_4
+.LBB2_4:                                @ =>This Inner Loop Header: Depth=1
+	.loc	2 25 12 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:25:12
+	vldr	s0, [sp]
+	vldr	s2, .LCPI2_1
+	.loc	2 25 5                          @ ../Algorithm/Src/slidingmode.c:25:5
+	vcmp.f32	s0, s2
+	vmrs	APSR_nzcv, fpscr
+	bge	.LBB2_6
+	b	.LBB2_5
+.LBB2_5:                                @   in Loop: Header=BB2_4 Depth=1
+	.loc	2 25 31                         @ ../Algorithm/Src/slidingmode.c:25:31
+	vldr	s0, [sp]
+	vldr	s2, .LCPI2_2
+	vadd.f32	s0, s0, s2
+	vstr	s0, [sp]
+	.loc	2 25 5                          @ ../Algorithm/Src/slidingmode.c:25:5
+	b	.LBB2_4
+.LBB2_6:
+	.loc	2 26 12 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:26:12
+	vldr	s0, [sp]
+	.loc	2 26 5 epilogue_begin is_stmt 0 @ ../Algorithm/Src/slidingmode.c:26:5
+	add	sp, #4
+	bx	lr
+.Ltmp24:
+	.loc	2 0 5                           @ :0:5
+.Ltmp25:
+	.p2align	2
+@ %bb.7:
+.LCPI2_0:
+	.long	0x40490fdb                      @ float 3.14159274
+.LCPI2_1:
+	.long	0xc0490fdb                      @ float -3.14159274
+.LCPI2_2:
+	.long	0x40c90fdb                      @ float 6.28318548
+.LCPI2_3:
+	.long	0xc0c90fdb                      @ float -6.28318548
 .Lfunc_end2:
-	.size	YawSMC, .Lfunc_end2-YawSMC
+	.size	Wrap_Angle, .Lfunc_end2-Wrap_Angle
+	.cfi_endproc
+	.cantunwind
+	.fnend
+                                        @ -- End function
+	.section	.text.Sat,"ax",%progbits
+	.p2align	3                               @ -- Begin function Sat
+	.type	Sat,%function
+	.code	16                              @ @Sat
+	.thumb_func
+Sat:
+.Lfunc_begin3:
+	.loc	2 17 0 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:17:0
+	.fnstart
+	.cfi_startproc
+@ %bb.0:
+	.save	{r7, lr}
+	push	{r7, lr}
+	.cfi_def_cfa_offset 8
+	.cfi_offset lr, -4
+	.cfi_offset r7, -8
+	.pad	#8
+	sub	sp, #8
+	.cfi_def_cfa_offset 16
+	vstr	s0, [sp]
+.Ltmp26:
+	.loc	2 18 15 prologue_end            @ ../Algorithm/Src/slidingmode.c:18:15
+	vldr	s0, [sp]
+	.loc	2 18 9 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:18:9
+	vabs.f32	s0, s0
+	vmov.f32	s2, #1.000000e+00
+.Ltmp27:
+	.loc	2 18 9                          @ ../Algorithm/Src/slidingmode.c:18:9
+	vcmp.f32	s0, s2
+	vmrs	APSR_nzcv, fpscr
+	bgt	.LBB3_2
+	b	.LBB3_1
+.LBB3_1:
+.Ltmp28:
+	.loc	2 18 38                         @ ../Algorithm/Src/slidingmode.c:18:38
+	ldr	r0, [sp]
+	.loc	2 18 31                         @ ../Algorithm/Src/slidingmode.c:18:31
+	str	r0, [sp, #4]
+	b	.LBB3_3
+.Ltmp29:
+.LBB3_2:
+	.loc	2 19 17 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:19:17
+	vldr	s0, [sp]
+	.loc	2 19 12 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:19:12
+	bl	Sign
+	.loc	2 19 5                          @ ../Algorithm/Src/slidingmode.c:19:5
+	vstr	s0, [sp, #4]
+	b	.LBB3_3
+.LBB3_3:
+	.loc	2 20 1 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:20:1
+	vldr	s0, [sp, #4]
+	.loc	2 20 1 epilogue_begin is_stmt 0 @ ../Algorithm/Src/slidingmode.c:20:1
+	add	sp, #8
+	pop	{r7, pc}
+.Ltmp30:
+.Lfunc_end3:
+	.size	Sat, .Lfunc_end3-Sat
 	.cfi_endproc
 	.cantunwind
 	.fnend
@@ -282,8 +633,8 @@ YawSMC:
 	.code	16                              @ @err_tran
 	.thumb_func
 err_tran:
-.Lfunc_begin3:
-	.loc	2 59 0                          @ ../Algorithm/Src/slidingmode.c:59:0
+.Lfunc_begin4:
+	.loc	2 109 0 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:109:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
@@ -291,73 +642,73 @@ err_tran:
 	sub	sp, #4
 	.cfi_def_cfa_offset 4
 	str	r0, [sp]
-.Ltmp15:
-	.loc	2 60 3 prologue_end             @ ../Algorithm/Src/slidingmode.c:60:3
-	b	.LBB3_1
-.LBB3_1:                                @ =>This Inner Loop Header: Depth=1
-	.loc	2 60 11 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:60:11
+.Ltmp31:
+	.loc	2 110 3 prologue_end            @ ../Algorithm/Src/slidingmode.c:110:3
+	b	.LBB4_1
+.LBB4_1:                                @ =>This Inner Loop Header: Depth=1
+	.loc	2 110 11 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:110:11
 	ldr	r0, [sp]
-	.loc	2 60 10                         @ ../Algorithm/Src/slidingmode.c:60:10
+	.loc	2 110 10                        @ ../Algorithm/Src/slidingmode.c:110:10
 	vldr	s0, [r0]
-	vldr	s2, .LCPI3_0
-	.loc	2 60 3                          @ ../Algorithm/Src/slidingmode.c:60:3
+	vldr	s2, .LCPI4_0
+	.loc	2 110 3                         @ ../Algorithm/Src/slidingmode.c:110:3
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
-	ble	.LBB3_3
-	b	.LBB3_2
-.LBB3_2:                                @   in Loop: Header=BB3_1 Depth=1
-	.loc	2 60 24                         @ ../Algorithm/Src/slidingmode.c:60:24
+	ble	.LBB4_3
+	b	.LBB4_2
+.LBB4_2:                                @   in Loop: Header=BB4_1 Depth=1
+	.loc	2 110 24                        @ ../Algorithm/Src/slidingmode.c:110:24
 	ldr	r0, [sp]
-	.loc	2 60 30                         @ ../Algorithm/Src/slidingmode.c:60:30
+	.loc	2 110 30                        @ ../Algorithm/Src/slidingmode.c:110:30
 	vldr	s0, [r0]
-	vldr	s2, .LCPI3_3
+	vldr	s2, .LCPI4_3
 	vadd.f32	s0, s0, s2
 	vstr	s0, [r0]
-	.loc	2 60 3                          @ ../Algorithm/Src/slidingmode.c:60:3
-	b	.LBB3_1
-.LBB3_3:
-	.loc	2 61 3 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:61:3
-	b	.LBB3_4
-.LBB3_4:                                @ =>This Inner Loop Header: Depth=1
-	.loc	2 61 11 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:61:11
+	.loc	2 110 3                         @ ../Algorithm/Src/slidingmode.c:110:3
+	b	.LBB4_1
+.LBB4_3:
+	.loc	2 111 3 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:111:3
+	b	.LBB4_4
+.LBB4_4:                                @ =>This Inner Loop Header: Depth=1
+	.loc	2 111 11 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:111:11
 	ldr	r0, [sp]
-	.loc	2 61 10                         @ ../Algorithm/Src/slidingmode.c:61:10
+	.loc	2 111 10                        @ ../Algorithm/Src/slidingmode.c:111:10
 	vldr	s0, [r0]
-	vldr	s2, .LCPI3_1
-	.loc	2 61 3                          @ ../Algorithm/Src/slidingmode.c:61:3
+	vldr	s2, .LCPI4_1
+	.loc	2 111 3                         @ ../Algorithm/Src/slidingmode.c:111:3
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
-	bge	.LBB3_6
-	b	.LBB3_5
-.LBB3_5:                                @   in Loop: Header=BB3_4 Depth=1
-	.loc	2 61 25                         @ ../Algorithm/Src/slidingmode.c:61:25
+	bge	.LBB4_6
+	b	.LBB4_5
+.LBB4_5:                                @   in Loop: Header=BB4_4 Depth=1
+	.loc	2 111 25                        @ ../Algorithm/Src/slidingmode.c:111:25
 	ldr	r0, [sp]
-	.loc	2 61 31                         @ ../Algorithm/Src/slidingmode.c:61:31
+	.loc	2 111 31                        @ ../Algorithm/Src/slidingmode.c:111:31
 	vldr	s0, [r0]
-	vldr	s2, .LCPI3_2
+	vldr	s2, .LCPI4_2
 	vadd.f32	s0, s0, s2
 	vstr	s0, [r0]
-	.loc	2 61 3                          @ ../Algorithm/Src/slidingmode.c:61:3
-	b	.LBB3_4
-.LBB3_6:
-	.loc	2 62 1 epilogue_begin is_stmt 1 @ ../Algorithm/Src/slidingmode.c:62:1
+	.loc	2 111 3                         @ ../Algorithm/Src/slidingmode.c:111:3
+	b	.LBB4_4
+.LBB4_6:
+	.loc	2 112 1 epilogue_begin is_stmt 1 @ ../Algorithm/Src/slidingmode.c:112:1
 	add	sp, #4
 	bx	lr
-.Ltmp16:
+.Ltmp32:
 	.loc	2 0 1 is_stmt 0                 @ :0:1
-.Ltmp17:
+.Ltmp33:
 	.p2align	2
 @ %bb.7:
-.LCPI3_0:
+.LCPI4_0:
 	.long	0x40490fdb                      @ float 3.14159274
-.LCPI3_1:
+.LCPI4_1:
 	.long	0xc0490fdb                      @ float -3.14159274
-.LCPI3_2:
+.LCPI4_2:
 	.long	0x40c90fdb                      @ float 6.28318548
-.LCPI3_3:
+.LCPI4_3:
 	.long	0xc0c90fdb                      @ float -6.28318548
-.Lfunc_end3:
-	.size	err_tran, .Lfunc_end3-err_tran
+.Lfunc_end4:
+	.size	err_tran, .Lfunc_end4-err_tran
 	.cfi_endproc
 	.cantunwind
 	.fnend
@@ -370,8 +721,8 @@ err_tran:
 	.code	16                              @ @err_tt
 	.thumb_func
 err_tt:
-.Lfunc_begin4:
-	.loc	2 64 0 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:64:0
+.Lfunc_begin5:
+	.loc	2 114 0 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:114:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
@@ -380,75 +731,75 @@ err_tt:
 	.cfi_def_cfa_offset 12
 	vstr	s0, [sp, #8]
 	vstr	s1, [sp, #4]
-.Ltmp18:
-	.loc	2 65 14 prologue_end            @ ../Algorithm/Src/slidingmode.c:65:14
+.Ltmp34:
+	.loc	2 115 14 prologue_end           @ ../Algorithm/Src/slidingmode.c:115:14
 	vldr	s0, [sp, #8]
-	.loc	2 65 16 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:65:16
+	.loc	2 115 16 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:115:16
 	vldr	s2, [sp, #4]
-	.loc	2 65 15                         @ ../Algorithm/Src/slidingmode.c:65:15
+	.loc	2 115 15                        @ ../Algorithm/Src/slidingmode.c:115:15
 	vsub.f32	s0, s0, s2
-	.loc	2 65 7                          @ ../Algorithm/Src/slidingmode.c:65:7
+	.loc	2 115 7                         @ ../Algorithm/Src/slidingmode.c:115:7
 	vstr	s0, [sp]
-	.loc	2 66 2 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:66:2
-	b	.LBB4_1
-.LBB4_1:                                @ =>This Inner Loop Header: Depth=1
-	.loc	2 66 9 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:66:9
+	.loc	2 116 2 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:116:2
+	b	.LBB5_1
+.LBB5_1:                                @ =>This Inner Loop Header: Depth=1
+	.loc	2 116 9 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:116:9
 	vldr	s0, [sp]
-	vldr	s2, .LCPI4_0
-	.loc	2 66 2                          @ ../Algorithm/Src/slidingmode.c:66:2
+	vldr	s2, .LCPI5_0
+	.loc	2 116 2                         @ ../Algorithm/Src/slidingmode.c:116:2
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
-	ble	.LBB4_3
-	b	.LBB4_2
-.LBB4_2:                                @   in Loop: Header=BB4_1 Depth=1
-	.loc	2 66 25                         @ ../Algorithm/Src/slidingmode.c:66:25
+	ble	.LBB5_3
+	b	.LBB5_2
+.LBB5_2:                                @   in Loop: Header=BB5_1 Depth=1
+	.loc	2 116 25                        @ ../Algorithm/Src/slidingmode.c:116:25
 	vldr	s0, [sp]
-	vldr	s2, .LCPI4_3
+	vldr	s2, .LCPI5_3
 	vadd.f32	s0, s0, s2
 	vstr	s0, [sp]
-	.loc	2 66 2                          @ ../Algorithm/Src/slidingmode.c:66:2
-	b	.LBB4_1
-.LBB4_3:
-	.loc	2 67 3 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:67:3
-	b	.LBB4_4
-.LBB4_4:                                @ =>This Inner Loop Header: Depth=1
-	.loc	2 67 10 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:67:10
+	.loc	2 116 2                         @ ../Algorithm/Src/slidingmode.c:116:2
+	b	.LBB5_1
+.LBB5_3:
+	.loc	2 117 3 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:117:3
+	b	.LBB5_4
+.LBB5_4:                                @ =>This Inner Loop Header: Depth=1
+	.loc	2 117 10 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:117:10
 	vldr	s0, [sp]
-	vldr	s2, .LCPI4_1
-	.loc	2 67 3                          @ ../Algorithm/Src/slidingmode.c:67:3
+	vldr	s2, .LCPI5_1
+	.loc	2 117 3                         @ ../Algorithm/Src/slidingmode.c:117:3
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
-	bge	.LBB4_6
-	b	.LBB4_5
-.LBB4_5:                                @   in Loop: Header=BB4_4 Depth=1
-	.loc	2 67 27                         @ ../Algorithm/Src/slidingmode.c:67:27
+	bge	.LBB5_6
+	b	.LBB5_5
+.LBB5_5:                                @   in Loop: Header=BB5_4 Depth=1
+	.loc	2 117 27                        @ ../Algorithm/Src/slidingmode.c:117:27
 	vldr	s0, [sp]
-	vldr	s2, .LCPI4_2
+	vldr	s2, .LCPI5_2
 	vadd.f32	s0, s0, s2
 	vstr	s0, [sp]
-	.loc	2 67 3                          @ ../Algorithm/Src/slidingmode.c:67:3
-	b	.LBB4_4
-.LBB4_6:
-	.loc	2 68 9 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:68:9
+	.loc	2 117 3                         @ ../Algorithm/Src/slidingmode.c:117:3
+	b	.LBB5_4
+.LBB5_6:
+	.loc	2 118 9 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:118:9
 	vldr	s0, [sp]
-	.loc	2 68 2 epilogue_begin is_stmt 0 @ ../Algorithm/Src/slidingmode.c:68:2
+	.loc	2 118 2 epilogue_begin is_stmt 0 @ ../Algorithm/Src/slidingmode.c:118:2
 	add	sp, #12
 	bx	lr
-.Ltmp19:
+.Ltmp35:
 	.loc	2 0 2                           @ :0:2
-.Ltmp20:
+.Ltmp36:
 	.p2align	2
 @ %bb.7:
-.LCPI4_0:
+.LCPI5_0:
 	.long	0x40490fdb                      @ float 3.14159274
-.LCPI4_1:
+.LCPI5_1:
 	.long	0xc0490fdb                      @ float -3.14159274
-.LCPI4_2:
+.LCPI5_2:
 	.long	0x40c90fdb                      @ float 6.28318548
-.LCPI4_3:
+.LCPI5_3:
 	.long	0xc0c90fdb                      @ float -6.28318548
-.Lfunc_end4:
-	.size	err_tt, .Lfunc_end4-err_tt
+.Lfunc_end5:
+	.size	err_tt, .Lfunc_end5-err_tt
 	.cfi_endproc
 	.cantunwind
 	.fnend
@@ -461,8 +812,8 @@ err_tt:
 	.code	16                              @ @SMC_task
 	.thumb_func
 SMC_task:
-.Lfunc_begin5:
-	.loc	2 71 0 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:71:0
+.Lfunc_begin6:
+	.loc	2 121 0 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:121:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
@@ -477,437 +828,506 @@ SMC_task:
 	str	r0, [sp, #36]
 	vstr	s0, [sp, #32]
 	vstr	s1, [sp, #28]
-.Ltmp21:
-	.loc	2 73 23 prologue_end            @ ../Algorithm/Src/slidingmode.c:73:23
+.Ltmp37:
+	.loc	2 123 23 prologue_end           @ ../Algorithm/Src/slidingmode.c:123:23
 	ldr	r0, [sp, #32]
-	.loc	2 73 2 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:73:2
+	.loc	2 123 2 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:123:2
 	ldr	r1, [sp, #36]
-	.loc	2 73 21                         @ ../Algorithm/Src/slidingmode.c:73:21
+	.loc	2 123 21                        @ ../Algorithm/Src/slidingmode.c:123:21
 	str	r0, [r1, #36]
-	.loc	2 74 25 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:74:25
+	.loc	2 124 25 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:124:25
 	ldr	r0, [sp, #28]
-	.loc	2 74 2 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:74:2
+	.loc	2 124 2 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:124:2
 	ldr	r1, [sp, #36]
-	.loc	2 74 23                         @ ../Algorithm/Src/slidingmode.c:74:23
+	.loc	2 124 23                        @ ../Algorithm/Src/slidingmode.c:124:23
 	str	r0, [r1, #40]
-	.loc	2 76 13 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:76:13
+	.loc	2 126 13 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:126:13
 	ldr	r0, [sp, #36]
-	.loc	2 76 26 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:76:26
+	.loc	2 126 26 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:126:26
 	vldr	s0, [r0, #20]
-	.loc	2 76 41                         @ ../Algorithm/Src/slidingmode.c:76:41
+	.loc	2 126 41                        @ ../Algorithm/Src/slidingmode.c:126:41
 	vldr	s2, [r0, #24]
-	.loc	2 76 27                         @ ../Algorithm/Src/slidingmode.c:76:27
+	.loc	2 126 27                        @ ../Algorithm/Src/slidingmode.c:126:27
 	vdiv.f32	s0, s0, s2
-	.loc	2 76 8                          @ ../Algorithm/Src/slidingmode.c:76:8
+	.loc	2 126 8                         @ ../Algorithm/Src/slidingmode.c:126:8
 	vstr	s0, [sp, #20]
-	.loc	2 80 23 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:80:23
+	.loc	2 130 23 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:130:23
 	ldr	r0, [sp, #36]
-	.loc	2 80 57 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:80:57
+	.loc	2 130 57 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:130:57
 	vldr	s2, [r0, #12]
-	.loc	2 80 36                         @ ../Algorithm/Src/slidingmode.c:80:36
+	.loc	2 130 36                        @ ../Algorithm/Src/slidingmode.c:130:36
 	vldr	s0, [r0, #36]
-	.loc	2 80 42                         @ ../Algorithm/Src/slidingmode.c:80:42
+	.loc	2 130 42                        @ ../Algorithm/Src/slidingmode.c:130:42
 	vsub.f32	s0, s0, s2
-	.loc	2 80 21                         @ ../Algorithm/Src/slidingmode.c:80:21
+	.loc	2 130 21                        @ ../Algorithm/Src/slidingmode.c:130:21
 	vstr	s0, [r0, #56]
-	.loc	2 81 21 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:81:21
+	.loc	2 131 21 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:131:21
 	ldr	r1, [sp, #36]
-	.loc	2 81 34 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:81:34
+	.loc	2 131 34 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:131:34
 	ldr	r0, [r1, #56]
-	.loc	2 81 19                         @ ../Algorithm/Src/slidingmode.c:81:19
+	.loc	2 131 19                        @ ../Algorithm/Src/slidingmode.c:131:19
 	str	r0, [r1, #48]
-	.loc	2 82 28 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:82:28
+	.loc	2 132 28 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:132:28
 	ldr	r0, [sp, #36]
-	.loc	2 82 41 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:82:41
+	.loc	2 132 41 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:132:41
 	vldr	s2, [r0, #56]
-	.loc	2 82 25                         @ ../Algorithm/Src/slidingmode.c:82:25
+	.loc	2 132 25                        @ ../Algorithm/Src/slidingmode.c:132:25
 	vldr	s0, [r0, #76]
 	vadd.f32	s0, s0, s2
 	vstr	s0, [r0, #76]
-	.loc	2 83 13 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:83:13
+	.loc	2 133 13 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:133:13
 	ldr	r0, [sp, #36]
-	.loc	2 83 26 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:83:26
+	.loc	2 133 26 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:133:26
 	adds	r0, #56
-	.loc	2 83 2                          @ ../Algorithm/Src/slidingmode.c:83:2
+	.loc	2 133 2                         @ ../Algorithm/Src/slidingmode.c:133:2
 	bl	err_tran
-	.loc	2 84 20 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:84:20
+	.loc	2 134 20 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:134:20
 	ldr	r0, [sp, #36]
-	.loc	2 84 33 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:84:33
+	.loc	2 134 33 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:134:33
 	vldr	s0, [r0, #40]
-	.loc	2 84 56                         @ ../Algorithm/Src/slidingmode.c:84:56
+	.loc	2 134 56                        @ ../Algorithm/Src/slidingmode.c:134:56
 	vldr	s2, [r0, #64]
-	.loc	2 84 41                         @ ../Algorithm/Src/slidingmode.c:84:41
+	.loc	2 134 41                        @ ../Algorithm/Src/slidingmode.c:134:41
 	vsub.f32	s0, s0, s2
-	.loc	2 84 8                          @ ../Algorithm/Src/slidingmode.c:84:8
+	.loc	2 134 8                         @ ../Algorithm/Src/slidingmode.c:134:8
 	vstr	s0, [sp, #16]
-	.loc	2 85 36 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:85:36
+	.loc	2 135 36 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:135:36
 	ldr	r0, [sp, #36]
-	.loc	2 85 49 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:85:49
+	.loc	2 135 49 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:135:49
 	vldr	s0, [r0, #12]
-	.loc	2 85 69                         @ ../Algorithm/Src/slidingmode.c:85:69
+	.loc	2 135 69                        @ ../Algorithm/Src/slidingmode.c:135:69
 	vldr	s1, [r0, #72]
-	.loc	2 85 29                         @ ../Algorithm/Src/slidingmode.c:85:29
+	.loc	2 135 29                        @ ../Algorithm/Src/slidingmode.c:135:29
 	bl	err_tt
-	.loc	2 85 84                         @ ../Algorithm/Src/slidingmode.c:85:84
+	.loc	2 135 84                        @ ../Algorithm/Src/slidingmode.c:135:84
 	ldr	r0, [sp, #36]
-	.loc	2 85 97                         @ ../Algorithm/Src/slidingmode.c:85:97
+	.loc	2 135 97                        @ ../Algorithm/Src/slidingmode.c:135:97
 	vldr	s2, [r0, #64]
-	.loc	2 85 82                         @ ../Algorithm/Src/slidingmode.c:85:82
+	.loc	2 135 82                        @ ../Algorithm/Src/slidingmode.c:135:82
 	vsub.f32	s0, s0, s2
-	.loc	2 85 27                         @ ../Algorithm/Src/slidingmode.c:85:27
+	.loc	2 135 27                        @ ../Algorithm/Src/slidingmode.c:135:27
 	vstr	s0, [r0, #68]
-	.loc	2 86 29 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:86:29
+	.loc	2 136 29 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:136:29
 	ldr	r0, [sp, #36]
-	.loc	2 86 42 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:86:42
+	.loc	2 136 42 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:136:42
 	vldr	s0, [r0, #12]
-	.loc	2 86 64                         @ ../Algorithm/Src/slidingmode.c:86:64
+	.loc	2 136 64                        @ ../Algorithm/Src/slidingmode.c:136:64
 	vldr	s2, [r0, #72]
-	.loc	2 86 49                         @ ../Algorithm/Src/slidingmode.c:86:49
+	.loc	2 136 49                        @ ../Algorithm/Src/slidingmode.c:136:49
 	vsub.f32	s0, s0, s2
-	.loc	2 86 26                         @ ../Algorithm/Src/slidingmode.c:86:26
+	.loc	2 136 26                        @ ../Algorithm/Src/slidingmode.c:136:26
 	vstr	s0, [r0, #64]
-	.loc	2 87 12 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:87:12
+	.loc	2 137 12 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:137:12
 	ldr	r0, [sp, #36]
-	.loc	2 87 25 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:87:25
+	.loc	2 137 25 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:137:25
 	adds	r0, #64
-	.loc	2 87 2                          @ ../Algorithm/Src/slidingmode.c:87:2
+	.loc	2 137 2                         @ ../Algorithm/Src/slidingmode.c:137:2
 	bl	err_tran
-.Ltmp22:
-	.loc	2 88 11 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:88:11
+.Ltmp38:
+	.loc	2 138 11 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:138:11
 	ldr	r0, [sp, #36]
-	.loc	2 88 46 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:88:46
+	.loc	2 138 46 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:138:46
 	vldr	s2, [r0, #16]
-	.loc	2 88 24                         @ ../Algorithm/Src/slidingmode.c:88:24
+	.loc	2 138 24                        @ ../Algorithm/Src/slidingmode.c:138:24
 	vldr	s0, [r0, #56]
-	.loc	2 88 11                         @ ../Algorithm/Src/slidingmode.c:88:11
+	.loc	2 138 11                        @ ../Algorithm/Src/slidingmode.c:138:11
 	vcvt.f64.f32	d0, s0
-	.loc	2 88 6                          @ ../Algorithm/Src/slidingmode.c:88:6
+	.loc	2 138 6                         @ ../Algorithm/Src/slidingmode.c:138:6
 	vabs.f64	d0, d0
-	.loc	2 88 33                         @ ../Algorithm/Src/slidingmode.c:88:33
+	.loc	2 138 33                        @ ../Algorithm/Src/slidingmode.c:138:33
 	vcvt.f64.f32	d1, s2
-.Ltmp23:
-	.loc	2 88 6                          @ ../Algorithm/Src/slidingmode.c:88:6
+.Ltmp39:
+	.loc	2 138 6                         @ ../Algorithm/Src/slidingmode.c:138:6
 	vcmp.f64	d0, d1
 	vmrs	APSR_nzcv, fpscr
-	bge	.LBB5_2
-	b	.LBB5_1
-.LBB5_1:
-.Ltmp24:
-	.loc	2 90 3 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:90:3
+	bge	.LBB6_2
+	b	.LBB6_1
+.LBB6_1:
+.Ltmp40:
+	.loc	2 140 3 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:140:3
 	ldr	r1, [sp, #36]
 	movs	r0, #0
-	.loc	2 90 18 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:90:18
+	.loc	2 140 18 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:140:18
 	str	r0, [r1, #52]
-	.loc	2 91 3 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:91:3
-	b	.LBB5_12
-.Ltmp25:
-.LBB5_2:
-	.loc	2 94 6                          @ ../Algorithm/Src/slidingmode.c:94:6
+	.loc	2 141 3 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:141:3
+	b	.LBB6_12
+.Ltmp41:
+.LBB6_2:
+	.loc	2 144 6                         @ ../Algorithm/Src/slidingmode.c:144:6
 	ldr	r0, [sp, #36]
-	.loc	2 94 19 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:94:19
+	.loc	2 144 19 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:144:19
 	vldr	s0, [r0, #56]
-.Ltmp26:
-	.loc	2 94 6                          @ ../Algorithm/Src/slidingmode.c:94:6
+.Ltmp42:
+	.loc	2 144 6                         @ ../Algorithm/Src/slidingmode.c:144:6
 	vcmp.f32	s0, #0
 	vmrs	APSR_nzcv, fpscr
-	bge	.LBB5_4
-	b	.LBB5_3
-.LBB5_3:
-.Ltmp27:
-	.loc	2 95 20 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:95:20
+	bge	.LBB6_4
+	b	.LBB6_3
+.LBB6_3:
+.Ltmp43:
+	.loc	2 145 20 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:145:20
 	ldr	r0, [sp, #36]
-	.loc	2 95 33 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:95:33
+	.loc	2 145 33 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:145:33
 	vldr	s0, [r0, #56]
-	.loc	2 95 20                         @ ../Algorithm/Src/slidingmode.c:95:20
+	.loc	2 145 20                        @ ../Algorithm/Src/slidingmode.c:145:20
 	vcvt.f64.f32	d0, s0
-	.loc	2 95 15                         @ ../Algorithm/Src/slidingmode.c:95:15
+	.loc	2 145 15                        @ ../Algorithm/Src/slidingmode.c:145:15
 	vabs.f64	d0, d0
-	.loc	2 95 41                         @ ../Algorithm/Src/slidingmode.c:95:41
+	.loc	2 145 41                        @ ../Algorithm/Src/slidingmode.c:145:41
 	vldr	s2, [sp, #20]
 	vcvt.f64.f32	d1, s2
-	.loc	2 95 11                         @ ../Algorithm/Src/slidingmode.c:95:11
+	.loc	2 145 11                        @ ../Algorithm/Src/slidingmode.c:145:11
 	bl	__hardfp_pow
-	.loc	2 95 10                         @ ../Algorithm/Src/slidingmode.c:95:10
+	.loc	2 145 10                        @ ../Algorithm/Src/slidingmode.c:145:10
 	vneg.f64	d0, d0
 	vcvt.f32.f64	s0, d0
-	.loc	2 95 8                          @ ../Algorithm/Src/slidingmode.c:95:8
+	.loc	2 145 8                         @ ../Algorithm/Src/slidingmode.c:145:8
 	vstr	s0, [sp, #24]
-	.loc	2 95 3                          @ ../Algorithm/Src/slidingmode.c:95:3
-	b	.LBB5_5
-.LBB5_4:
-	.loc	2 97 19 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:97:19
+	.loc	2 145 3                         @ ../Algorithm/Src/slidingmode.c:145:3
+	b	.LBB6_5
+.LBB6_4:
+	.loc	2 147 19 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:147:19
 	ldr	r0, [sp, #36]
-	.loc	2 97 32 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:97:32
+	.loc	2 147 32 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:147:32
 	vldr	s0, [r0, #56]
-	.loc	2 97 19                         @ ../Algorithm/Src/slidingmode.c:97:19
+	.loc	2 147 19                        @ ../Algorithm/Src/slidingmode.c:147:19
 	vcvt.f64.f32	d0, s0
-	.loc	2 97 14                         @ ../Algorithm/Src/slidingmode.c:97:14
+	.loc	2 147 14                        @ ../Algorithm/Src/slidingmode.c:147:14
 	vabs.f64	d0, d0
-	.loc	2 97 40                         @ ../Algorithm/Src/slidingmode.c:97:40
+	.loc	2 147 40                        @ ../Algorithm/Src/slidingmode.c:147:40
 	vldr	s2, [sp, #20]
 	vcvt.f64.f32	d1, s2
-	.loc	2 97 10                         @ ../Algorithm/Src/slidingmode.c:97:10
+	.loc	2 147 10                        @ ../Algorithm/Src/slidingmode.c:147:10
 	bl	__hardfp_pow
 	vcvt.f32.f64	s0, d0
-	.loc	2 97 8                          @ ../Algorithm/Src/slidingmode.c:97:8
+	.loc	2 147 8                         @ ../Algorithm/Src/slidingmode.c:147:8
 	vstr	s0, [sp, #24]
-	b	.LBB5_5
-.Ltmp28:
-.LBB5_5:
-	.loc	2 99 19 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:99:19
+	b	.LBB6_5
+.Ltmp44:
+.LBB6_5:
+	.loc	2 149 19 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:149:19
 	vldr	s0, [sp, #16]
-	.loc	2 99 31 is_stmt 0               @ ../Algorithm/Src/slidingmode.c:99:31
+	.loc	2 149 31 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:149:31
 	ldr	r0, [sp, #36]
-	.loc	2 99 49                         @ ../Algorithm/Src/slidingmode.c:99:49
+	.loc	2 149 49                        @ ../Algorithm/Src/slidingmode.c:149:49
 	vldr	s8, [sp, #24]
-	.loc	2 99 44                         @ ../Algorithm/Src/slidingmode.c:99:44
+	.loc	2 149 44                        @ ../Algorithm/Src/slidingmode.c:149:44
 	vldr	s6, [r0]
-	.loc	2 99 69                         @ ../Algorithm/Src/slidingmode.c:99:69
+	.loc	2 149 69                        @ ../Algorithm/Src/slidingmode.c:149:69
 	vldr	s2, [r0, #4]
-	.loc	2 99 85                         @ ../Algorithm/Src/slidingmode.c:99:85
+	.loc	2 149 85                        @ ../Algorithm/Src/slidingmode.c:149:85
 	vldr	s4, [r0, #76]
-	.loc	2 99 29                         @ ../Algorithm/Src/slidingmode.c:99:29
+	.loc	2 149 29                        @ ../Algorithm/Src/slidingmode.c:149:29
 	vfma.f32	s0, s6, s8
-	.loc	2 99 54                         @ ../Algorithm/Src/slidingmode.c:99:54
+	.loc	2 149 54                        @ ../Algorithm/Src/slidingmode.c:149:54
 	vfma.f32	s0, s2, s4
-	.loc	2 99 17                         @ ../Algorithm/Src/slidingmode.c:99:17
+	.loc	2 149 17                        @ ../Algorithm/Src/slidingmode.c:149:17
 	vstr	s0, [r0, #80]
-	.loc	2 100 21 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:100:21
+	.loc	2 150 21 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:150:21
 	ldr	r0, [sp, #36]
-	.loc	2 100 34 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:100:34
+	.loc	2 150 34 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:150:34
 	vldr	s0, [r0, #44]
 	vstr	s0, [sp, #12]                   @ 4-byte Spill
-	.loc	2 100 61                        @ ../Algorithm/Src/slidingmode.c:100:61
+	.loc	2 150 61                        @ ../Algorithm/Src/slidingmode.c:150:61
 	vldr	s0, [r0, #80]
-	.loc	2 100 44                        @ ../Algorithm/Src/slidingmode.c:100:44
+	.loc	2 150 44                        @ ../Algorithm/Src/slidingmode.c:150:44
 	bl	Sat
 	vldr	s2, [sp, #12]                   @ 4-byte Reload
 	vmov.f32	s4, s0
-	.loc	2 100 66                        @ ../Algorithm/Src/slidingmode.c:100:66
+	.loc	2 150 66                        @ ../Algorithm/Src/slidingmode.c:150:66
 	ldr	r0, [sp, #36]
-	.loc	2 100 79                        @ ../Algorithm/Src/slidingmode.c:100:79
+	.loc	2 150 79                        @ ../Algorithm/Src/slidingmode.c:150:79
 	vldr	s0, [r0, #8]
-	.loc	2 100 96                        @ ../Algorithm/Src/slidingmode.c:100:96
+	.loc	2 150 96                        @ ../Algorithm/Src/slidingmode.c:150:96
 	vldr	s6, [r0, #80]
-	.loc	2 100 81                        @ ../Algorithm/Src/slidingmode.c:100:81
+	.loc	2 150 81                        @ ../Algorithm/Src/slidingmode.c:150:81
 	vmul.f32	s0, s0, s6
-	.loc	2 100 64                        @ ../Algorithm/Src/slidingmode.c:100:64
+	.loc	2 150 64                        @ ../Algorithm/Src/slidingmode.c:150:64
 	vfnma.f32	s0, s2, s4
-	.loc	2 100 18                        @ ../Algorithm/Src/slidingmode.c:100:18
+	.loc	2 150 18                        @ ../Algorithm/Src/slidingmode.c:150:18
 	vstr	s0, [r0, #84]
-	.loc	2 101 19 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:101:19
+	.loc	2 151 19 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:151:19
 	ldr	r0, [sp, #36]
-	.loc	2 101 50 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:101:50
+	.loc	2 151 50 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:151:50
 	vldr	s0, [r0, #68]
-	.loc	2 101 77                        @ ../Algorithm/Src/slidingmode.c:101:77
+	.loc	2 151 77                        @ ../Algorithm/Src/slidingmode.c:151:77
 	vldr	s2, [r0, #84]
-	.loc	2 101 62                        @ ../Algorithm/Src/slidingmode.c:101:62
+	.loc	2 151 62                        @ ../Algorithm/Src/slidingmode.c:151:62
 	vadd.f32	s2, s0, s2
-	.loc	2 101 134                       @ ../Algorithm/Src/slidingmode.c:101:134
+	.loc	2 151 134                       @ ../Algorithm/Src/slidingmode.c:151:134
 	vldr	s4, [r0]
-	.loc	2 101 95                        @ ../Algorithm/Src/slidingmode.c:101:95
+	.loc	2 151 95                        @ ../Algorithm/Src/slidingmode.c:151:95
 	vldr	s8, [r0, #4]
-	.loc	2 101 32                        @ ../Algorithm/Src/slidingmode.c:101:32
+	.loc	2 151 32                        @ ../Algorithm/Src/slidingmode.c:151:32
 	vldr	s0, [r0, #32]
-	.loc	2 101 112                       @ ../Algorithm/Src/slidingmode.c:101:112
+	.loc	2 151 112                       @ ../Algorithm/Src/slidingmode.c:151:112
 	vldr	s6, [r0, #56]
-	.loc	2 101 80                        @ ../Algorithm/Src/slidingmode.c:101:80
+	.loc	2 151 80                        @ ../Algorithm/Src/slidingmode.c:151:80
 	vfms.f32	s2, s8, s6
-	.loc	2 101 139                       @ ../Algorithm/Src/slidingmode.c:101:139
+	.loc	2 151 139                       @ ../Algorithm/Src/slidingmode.c:151:139
 	vldr	s8, [sp, #20]
-	.loc	2 101 137                       @ ../Algorithm/Src/slidingmode.c:101:137
+	.loc	2 151 137                       @ ../Algorithm/Src/slidingmode.c:151:137
 	vmul.f32	s4, s4, s8
-	.loc	2 101 144                       @ ../Algorithm/Src/slidingmode.c:101:144
+	.loc	2 151 144                       @ ../Algorithm/Src/slidingmode.c:151:144
 	vldr	s8, [sp, #16]
-	.loc	2 101 142                       @ ../Algorithm/Src/slidingmode.c:101:142
+	.loc	2 151 142                       @ ../Algorithm/Src/slidingmode.c:151:142
 	vmul.f32	s4, s4, s8
-	.loc	2 101 156                       @ ../Algorithm/Src/slidingmode.c:101:156
+	.loc	2 151 156                       @ ../Algorithm/Src/slidingmode.c:151:156
 	vldr	s8, [sp, #24]
-	.loc	2 101 154                       @ ../Algorithm/Src/slidingmode.c:101:154
+	.loc	2 151 154                       @ ../Algorithm/Src/slidingmode.c:151:154
 	vmul.f32	s4, s4, s8
-	.loc	2 101 161                       @ ../Algorithm/Src/slidingmode.c:101:161
+	.loc	2 151 161                       @ ../Algorithm/Src/slidingmode.c:151:161
 	vdiv.f32	s4, s4, s6
-	.loc	2 101 119                       @ ../Algorithm/Src/slidingmode.c:101:119
+	.loc	2 151 119                       @ ../Algorithm/Src/slidingmode.c:151:119
 	vsub.f32	s2, s2, s4
-	.loc	2 101 34                        @ ../Algorithm/Src/slidingmode.c:101:34
+	.loc	2 151 34                        @ ../Algorithm/Src/slidingmode.c:151:34
 	vmul.f32	s0, s0, s2
-	.loc	2 101 17                        @ ../Algorithm/Src/slidingmode.c:101:17
+	.loc	2 151 17                        @ ../Algorithm/Src/slidingmode.c:151:17
 	vstr	s0, [r0, #52]
-.Ltmp29:
-	.loc	2 103 11 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:103:11
+.Ltmp45:
+	.loc	2 153 11 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:153:11
 	ldr	r0, [sp, #36]
-	.loc	2 103 24 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:103:24
+	.loc	2 153 24 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:153:24
 	vldr	s0, [r0, #56]
-	.loc	2 103 11                        @ ../Algorithm/Src/slidingmode.c:103:11
+	.loc	2 153 11                        @ ../Algorithm/Src/slidingmode.c:153:11
 	vcvt.f64.f32	d0, s0
-	.loc	2 103 6                         @ ../Algorithm/Src/slidingmode.c:103:6
+	.loc	2 153 6                         @ ../Algorithm/Src/slidingmode.c:153:6
 	vabs.f64	d0, d0
-	vldr	d1, .LCPI5_0
-.Ltmp30:
-	.loc	2 103 6                         @ ../Algorithm/Src/slidingmode.c:103:6
+	vldr	d1, .LCPI6_0
+.Ltmp46:
+	.loc	2 153 6                         @ ../Algorithm/Src/slidingmode.c:153:6
 	vcmp.f64	d0, d1
 	vmrs	APSR_nzcv, fpscr
-	bge	.LBB5_7
-	b	.LBB5_6
-.LBB5_6:
-.Ltmp31:
-	.loc	2 105 24 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:105:24
+	bge	.LBB6_7
+	b	.LBB6_6
+.LBB6_6:
+.Ltmp47:
+	.loc	2 155 24 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:155:24
 	ldr	r0, [sp, #36]
-	.loc	2 105 59 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:105:59
+	.loc	2 155 59 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:155:59
 	vldr	s2, [r0, #12]
-	.loc	2 105 37                        @ ../Algorithm/Src/slidingmode.c:105:37
+	.loc	2 155 37                        @ ../Algorithm/Src/slidingmode.c:155:37
 	vldr	s0, [r0, #36]
-	.loc	2 105 44                        @ ../Algorithm/Src/slidingmode.c:105:44
+	.loc	2 155 44                        @ ../Algorithm/Src/slidingmode.c:155:44
 	vsub.f32	s0, s0, s2
-	.loc	2 105 22                        @ ../Algorithm/Src/slidingmode.c:105:22
+	.loc	2 155 22                        @ ../Algorithm/Src/slidingmode.c:155:22
 	vstr	s0, [r0, #56]
-	.loc	2 106 13 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:106:13
+	.loc	2 156 13 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:156:13
 	ldr	r0, [sp, #36]
-	.loc	2 106 26 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:106:26
+	.loc	2 156 26 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:156:26
 	adds	r0, #56
-	.loc	2 106 3                         @ ../Algorithm/Src/slidingmode.c:106:3
+	.loc	2 156 3                         @ ../Algorithm/Src/slidingmode.c:156:3
 	bl	err_tran
-	.loc	2 107 20 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:107:20
+	.loc	2 157 20 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:157:20
 	ldr	r0, [sp, #36]
-	.loc	2 107 59 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:107:59
+	.loc	2 157 59 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:157:59
 	vldr	s0, [sp, #16]
-	.loc	2 107 33                        @ ../Algorithm/Src/slidingmode.c:107:33
+	.loc	2 157 33                        @ ../Algorithm/Src/slidingmode.c:157:33
 	vldr	s6, [r0]
-	.loc	2 107 84                        @ ../Algorithm/Src/slidingmode.c:107:84
+	.loc	2 157 84                        @ ../Algorithm/Src/slidingmode.c:157:84
 	vldr	s2, [r0, #4]
-	.loc	2 107 51                        @ ../Algorithm/Src/slidingmode.c:107:51
+	.loc	2 157 51                        @ ../Algorithm/Src/slidingmode.c:157:51
 	vldr	s8, [r0, #56]
-	.loc	2 107 100                       @ ../Algorithm/Src/slidingmode.c:107:100
+	.loc	2 157 100                       @ ../Algorithm/Src/slidingmode.c:157:100
 	vldr	s4, [r0, #76]
-	.loc	2 107 57                        @ ../Algorithm/Src/slidingmode.c:107:57
+	.loc	2 157 57                        @ ../Algorithm/Src/slidingmode.c:157:57
 	vfma.f32	s0, s6, s8
-	.loc	2 107 69                        @ ../Algorithm/Src/slidingmode.c:107:69
+	.loc	2 157 69                        @ ../Algorithm/Src/slidingmode.c:157:69
 	vfma.f32	s0, s2, s4
-	.loc	2 107 18                        @ ../Algorithm/Src/slidingmode.c:107:18
+	.loc	2 157 18                        @ ../Algorithm/Src/slidingmode.c:157:18
 	vstr	s0, [r0, #80]
-	.loc	2 108 20 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:108:20
+	.loc	2 158 20 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:158:20
 	ldr	r0, [sp, #36]
-	.loc	2 108 51 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:108:51
+	.loc	2 158 51 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:158:51
 	vldr	s0, [r0, #68]
-	.loc	2 108 95                        @ ../Algorithm/Src/slidingmode.c:108:95
+	.loc	2 158 95                        @ ../Algorithm/Src/slidingmode.c:158:95
 	vldr	s6, [r0, #56]
-	.loc	2 108 117                       @ ../Algorithm/Src/slidingmode.c:108:117
+	.loc	2 158 117                       @ ../Algorithm/Src/slidingmode.c:158:117
 	vldr	s2, [r0]
-	.loc	2 108 78                        @ ../Algorithm/Src/slidingmode.c:108:78
+	.loc	2 158 78                        @ ../Algorithm/Src/slidingmode.c:158:78
 	vldr	s4, [r0, #4]
-	.loc	2 108 33                        @ ../Algorithm/Src/slidingmode.c:108:33
+	.loc	2 158 33                        @ ../Algorithm/Src/slidingmode.c:158:33
 	vldr	s8, [r0, #32]
 	vstr	s8, [sp, #8]                    @ 4-byte Spill
-	.loc	2 108 147                       @ ../Algorithm/Src/slidingmode.c:108:147
+	.loc	2 158 147                       @ ../Algorithm/Src/slidingmode.c:158:147
 	vldr	s8, [r0, #44]
 	vstr	s8, [sp, #4]                    @ 4-byte Spill
-	.loc	2 108 63                        @ ../Algorithm/Src/slidingmode.c:108:63
+	.loc	2 158 63                        @ ../Algorithm/Src/slidingmode.c:158:63
 	vfms.f32	s0, s4, s6
-	.loc	2 108 122                       @ ../Algorithm/Src/slidingmode.c:108:122
+	.loc	2 158 122                       @ ../Algorithm/Src/slidingmode.c:158:122
 	vldr	s4, [sp, #16]
-	.loc	2 108 102                       @ ../Algorithm/Src/slidingmode.c:108:102
+	.loc	2 158 102                       @ ../Algorithm/Src/slidingmode.c:158:102
 	vfms.f32	s0, s2, s4
 	vstr	s0, [sp]                        @ 4-byte Spill
-	.loc	2 108 174                       @ ../Algorithm/Src/slidingmode.c:108:174
+	.loc	2 158 174                       @ ../Algorithm/Src/slidingmode.c:158:174
 	vldr	s0, [r0, #80]
-	.loc	2 108 157                       @ ../Algorithm/Src/slidingmode.c:108:157
+	.loc	2 158 157                       @ ../Algorithm/Src/slidingmode.c:158:157
 	bl	Sat
 	vldr	s2, [sp]                        @ 4-byte Reload
 	vldr	s4, [sp, #4]                    @ 4-byte Reload
 	vmov.f32	s6, s0
-	.loc	2 108 132                       @ ../Algorithm/Src/slidingmode.c:108:132
+	.loc	2 158 132                       @ ../Algorithm/Src/slidingmode.c:158:132
 	vldr	s0, [sp, #8]                    @ 4-byte Reload
 	vfms.f32	s2, s4, s6
-	.loc	2 108 179                       @ ../Algorithm/Src/slidingmode.c:108:179
+	.loc	2 158 179                       @ ../Algorithm/Src/slidingmode.c:158:179
 	ldr	r0, [sp, #36]
-	.loc	2 108 192                       @ ../Algorithm/Src/slidingmode.c:108:192
+	.loc	2 158 192                       @ ../Algorithm/Src/slidingmode.c:158:192
 	vldr	s4, [r0, #8]
-	.loc	2 108 209                       @ ../Algorithm/Src/slidingmode.c:108:209
+	.loc	2 158 209                       @ ../Algorithm/Src/slidingmode.c:158:209
 	vldr	s6, [r0, #80]
-	.loc	2 108 177                       @ ../Algorithm/Src/slidingmode.c:108:177
+	.loc	2 158 177                       @ ../Algorithm/Src/slidingmode.c:158:177
 	vfms.f32	s2, s4, s6
-	.loc	2 108 35                        @ ../Algorithm/Src/slidingmode.c:108:35
+	.loc	2 158 35                        @ ../Algorithm/Src/slidingmode.c:158:35
 	vmul.f32	s0, s0, s2
-	.loc	2 108 18                        @ ../Algorithm/Src/slidingmode.c:108:18
+	.loc	2 158 18                        @ ../Algorithm/Src/slidingmode.c:158:18
 	vstr	s0, [r0, #52]
-	.loc	2 109 2 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:109:2
-	b	.LBB5_7
-.Ltmp32:
-.LBB5_7:
-	.loc	2 111 6                         @ ../Algorithm/Src/slidingmode.c:111:6
+	.loc	2 159 2 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:159:2
+	b	.LBB6_7
+.Ltmp48:
+.LBB6_7:
+	.loc	2 161 6                         @ ../Algorithm/Src/slidingmode.c:161:6
 	ldr	r0, [sp, #36]
-	.loc	2 111 36 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:111:36
+	.loc	2 161 36 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:161:36
 	vldr	s2, [r0, #28]
-	.loc	2 111 19                        @ ../Algorithm/Src/slidingmode.c:111:19
+	.loc	2 161 19                        @ ../Algorithm/Src/slidingmode.c:161:19
 	vldr	s0, [r0, #52]
-.Ltmp33:
-	.loc	2 111 6                         @ ../Algorithm/Src/slidingmode.c:111:6
+.Ltmp49:
+	.loc	2 161 6                         @ ../Algorithm/Src/slidingmode.c:161:6
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
-	ble	.LBB5_9
-	b	.LBB5_8
-.LBB5_8:
-.Ltmp34:
-	.loc	2 112 20 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:112:20
+	ble	.LBB6_9
+	b	.LBB6_8
+.LBB6_8:
+.Ltmp50:
+	.loc	2 162 20 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:162:20
 	ldr	r1, [sp, #36]
-	.loc	2 112 33 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:112:33
+	.loc	2 162 33 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:162:33
 	ldr	r0, [r1, #28]
-	.loc	2 112 18                        @ ../Algorithm/Src/slidingmode.c:112:18
+	.loc	2 162 18                        @ ../Algorithm/Src/slidingmode.c:162:18
 	str	r0, [r1, #52]
-	.loc	2 112 3                         @ ../Algorithm/Src/slidingmode.c:112:3
-	b	.LBB5_9
-.Ltmp35:
-.LBB5_9:
-	.loc	2 113 6 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:113:6
+	.loc	2 162 3                         @ ../Algorithm/Src/slidingmode.c:162:3
+	b	.LBB6_9
+.Ltmp51:
+.LBB6_9:
+	.loc	2 163 6 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:163:6
 	ldr	r0, [sp, #36]
-	.loc	2 113 37 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:113:37
+	.loc	2 163 37 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:163:37
 	vldr	s2, [r0, #28]
-	.loc	2 113 19                        @ ../Algorithm/Src/slidingmode.c:113:19
+	.loc	2 163 19                        @ ../Algorithm/Src/slidingmode.c:163:19
 	vldr	s0, [r0, #52]
-	.loc	2 113 23                        @ ../Algorithm/Src/slidingmode.c:113:23
+	.loc	2 163 23                        @ ../Algorithm/Src/slidingmode.c:163:23
 	vneg.f32	s2, s2
-.Ltmp36:
-	.loc	2 113 6                         @ ../Algorithm/Src/slidingmode.c:113:6
+.Ltmp52:
+	.loc	2 163 6                         @ ../Algorithm/Src/slidingmode.c:163:6
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
-	bge	.LBB5_11
-	b	.LBB5_10
-.LBB5_10:
-.Ltmp37:
-	.loc	2 114 21 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:114:21
+	bge	.LBB6_11
+	b	.LBB6_10
+.LBB6_10:
+.Ltmp53:
+	.loc	2 164 21 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:164:21
 	ldr	r0, [sp, #36]
-	.loc	2 114 34 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:114:34
+	.loc	2 164 34 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:164:34
 	vldr	s0, [r0, #28]
-	.loc	2 114 20                        @ ../Algorithm/Src/slidingmode.c:114:20
+	.loc	2 164 20                        @ ../Algorithm/Src/slidingmode.c:164:20
 	vneg.f32	s0, s0
-	.loc	2 114 18                        @ ../Algorithm/Src/slidingmode.c:114:18
+	.loc	2 164 18                        @ ../Algorithm/Src/slidingmode.c:164:18
 	vstr	s0, [r0, #52]
-	.loc	2 114 3                         @ ../Algorithm/Src/slidingmode.c:114:3
-	b	.LBB5_11
-.Ltmp38:
-.LBB5_11:
-	.loc	2 116 29 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:116:29
+	.loc	2 164 3                         @ ../Algorithm/Src/slidingmode.c:164:3
+	b	.LBB6_11
+.Ltmp54:
+.LBB6_11:
+	.loc	2 166 29 is_stmt 1              @ ../Algorithm/Src/slidingmode.c:166:29
 	ldr	r1, [sp, #36]
-	.loc	2 116 42 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:116:42
+	.loc	2 166 42 is_stmt 0              @ ../Algorithm/Src/slidingmode.c:166:42
 	ldr	r0, [r1, #12]
-	.loc	2 116 27                        @ ../Algorithm/Src/slidingmode.c:116:27
+	.loc	2 166 27                        @ ../Algorithm/Src/slidingmode.c:166:27
 	str	r0, [r1, #72]
-	.loc	2 122 1 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:122:1
-	b	.LBB5_12
-.LBB5_12:
-	.loc	2 122 1 epilogue_begin is_stmt 0 @ ../Algorithm/Src/slidingmode.c:122:1
+	.loc	2 172 1 is_stmt 1               @ ../Algorithm/Src/slidingmode.c:172:1
+	b	.LBB6_12
+.LBB6_12:
+	.loc	2 172 1 epilogue_begin is_stmt 0 @ ../Algorithm/Src/slidingmode.c:172:1
 	add	sp, #40
 	pop	{r7, pc}
-.Ltmp39:
+.Ltmp55:
 	.loc	2 0 1                           @ :0:1
-.Ltmp40:
+.Ltmp56:
 	.p2align	3
 @ %bb.13:
-.LCPI5_0:
+.LCPI6_0:
 	.long	2576980378                      @ double 0.10000000000000001
 	.long	1069128089
-.Lfunc_end5:
-	.size	SMC_task, .Lfunc_end5-SMC_task
+.Lfunc_end6:
+	.size	SMC_task, .Lfunc_end6-SMC_task
+	.cfi_endproc
+	.cantunwind
+	.fnend
+                                        @ -- End function
+	.section	.text.Sign,"ax",%progbits
+	.p2align	3                               @ -- Begin function Sign
+	.type	Sign,%function
+	.code	16                              @ @Sign
+	.thumb_func
+Sign:
+.Lfunc_begin7:
+	.loc	2 10 0 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:10:0
+	.fnstart
+	.cfi_startproc
+@ %bb.0:
+	.pad	#8
+	sub	sp, #8
+	.cfi_def_cfa_offset 8
+	vstr	s0, [sp]
+.Ltmp57:
+	.loc	2 11 9 prologue_end             @ ../Algorithm/Src/slidingmode.c:11:9
+	vldr	s0, [sp]
+.Ltmp58:
+	.loc	2 11 9 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:11:9
+	vcmp.f32	s0, #0
+	vmrs	APSR_nzcv, fpscr
+	ble	.LBB7_2
+	b	.LBB7_1
+.LBB7_1:
+	.loc	2 0 9                           @ ../Algorithm/Src/slidingmode.c:0:9
+	mov.w	r0, #1065353216
+.Ltmp59:
+	.loc	2 11 23                         @ ../Algorithm/Src/slidingmode.c:11:23
+	str	r0, [sp, #4]
+	b	.LBB7_5
+.Ltmp60:
+.LBB7_2:
+	.loc	2 12 9 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:12:9
+	vldr	s0, [sp]
+.Ltmp61:
+	.loc	2 12 9 is_stmt 0                @ ../Algorithm/Src/slidingmode.c:12:9
+	vcmp.f32	s0, #0
+	vmrs	APSR_nzcv, fpscr
+	bge	.LBB7_4
+	b	.LBB7_3
+.LBB7_3:
+	.loc	2 0 9                           @ ../Algorithm/Src/slidingmode.c:0:9
+	movs	r0, #0
+	movt	r0, #49024
+.Ltmp62:
+	.loc	2 12 23                         @ ../Algorithm/Src/slidingmode.c:12:23
+	str	r0, [sp, #4]
+	b	.LBB7_5
+.Ltmp63:
+.LBB7_4:
+	.loc	2 0 23                          @ ../Algorithm/Src/slidingmode.c:0:23
+	movs	r0, #0
+	.loc	2 13 5 is_stmt 1                @ ../Algorithm/Src/slidingmode.c:13:5
+	str	r0, [sp, #4]
+	b	.LBB7_5
+.LBB7_5:
+	.loc	2 14 1                          @ ../Algorithm/Src/slidingmode.c:14:1
+	vldr	s0, [sp, #4]
+	.loc	2 14 1 epilogue_begin is_stmt 0 @ ../Algorithm/Src/slidingmode.c:14:1
+	add	sp, #8
+	bx	lr
+.Ltmp64:
+.Lfunc_end7:
+	.size	Sign, .Lfunc_end7-Sign
 	.cfi_endproc
 	.cantunwind
 	.fnend
@@ -929,6 +1349,15 @@ SMC_control_yaw:
 SMC_control_pitch:
 	.zero	88
 	.size	SMC_control_pitch, 88
+
+	.hidden	SMC_control_yaw_t               @ @SMC_control_yaw_t
+	.type	SMC_control_yaw_t,%object
+	.section	.bss.SMC_control_yaw_t,"aw",%nobits
+	.globl	SMC_control_yaw_t
+	.p2align	2, 0x0
+SMC_control_yaw_t:
+	.zero	88
+	.size	SMC_control_yaw_t, 88
 
 	.section	.debug_abbrev,"",%progbits
 	.byte	1                               @ Abbreviation Code
@@ -1034,8 +1463,6 @@ SMC_control_pitch:
 	.byte	11                              @ DW_FORM_data1
 	.byte	39                              @ DW_AT_prototyped
 	.byte	25                              @ DW_FORM_flag_present
-	.byte	73                              @ DW_AT_type
-	.byte	19                              @ DW_FORM_ref4
 	.byte	63                              @ DW_AT_external
 	.byte	25                              @ DW_FORM_flag_present
 	.byte	0                               @ EOM(1)
@@ -1056,6 +1483,21 @@ SMC_control_pitch:
 	.byte	0                               @ EOM(1)
 	.byte	0                               @ EOM(2)
 	.byte	9                               @ Abbreviation Code
+	.byte	52                              @ DW_TAG_variable
+	.byte	0                               @ DW_CHILDREN_no
+	.byte	2                               @ DW_AT_location
+	.byte	24                              @ DW_FORM_exprloc
+	.byte	3                               @ DW_AT_name
+	.byte	14                              @ DW_FORM_strp
+	.byte	58                              @ DW_AT_decl_file
+	.byte	11                              @ DW_FORM_data1
+	.byte	59                              @ DW_AT_decl_line
+	.byte	11                              @ DW_FORM_data1
+	.byte	73                              @ DW_AT_type
+	.byte	19                              @ DW_FORM_ref4
+	.byte	0                               @ EOM(1)
+	.byte	0                               @ EOM(2)
+	.byte	10                              @ Abbreviation Code
 	.byte	46                              @ DW_TAG_subprogram
 	.byte	1                               @ DW_CHILDREN_yes
 	.byte	17                              @ DW_AT_low_pc
@@ -1072,14 +1514,18 @@ SMC_control_pitch:
 	.byte	11                              @ DW_FORM_data1
 	.byte	39                              @ DW_AT_prototyped
 	.byte	25                              @ DW_FORM_flag_present
-	.byte	63                              @ DW_AT_external
-	.byte	25                              @ DW_FORM_flag_present
+	.byte	73                              @ DW_AT_type
+	.byte	19                              @ DW_FORM_ref4
 	.byte	0                               @ EOM(1)
 	.byte	0                               @ EOM(2)
-	.byte	10                              @ Abbreviation Code
-	.byte	52                              @ DW_TAG_variable
-	.byte	0                               @ DW_CHILDREN_no
-	.byte	2                               @ DW_AT_location
+	.byte	11                              @ Abbreviation Code
+	.byte	46                              @ DW_TAG_subprogram
+	.byte	1                               @ DW_CHILDREN_yes
+	.byte	17                              @ DW_AT_low_pc
+	.byte	1                               @ DW_FORM_addr
+	.byte	18                              @ DW_AT_high_pc
+	.byte	6                               @ DW_FORM_data4
+	.byte	64                              @ DW_AT_frame_base
 	.byte	24                              @ DW_FORM_exprloc
 	.byte	3                               @ DW_AT_name
 	.byte	14                              @ DW_FORM_strp
@@ -1087,11 +1533,15 @@ SMC_control_pitch:
 	.byte	11                              @ DW_FORM_data1
 	.byte	59                              @ DW_AT_decl_line
 	.byte	11                              @ DW_FORM_data1
+	.byte	39                              @ DW_AT_prototyped
+	.byte	25                              @ DW_FORM_flag_present
 	.byte	73                              @ DW_AT_type
 	.byte	19                              @ DW_FORM_ref4
+	.byte	63                              @ DW_AT_external
+	.byte	25                              @ DW_FORM_flag_present
 	.byte	0                               @ EOM(1)
 	.byte	0                               @ EOM(2)
-	.byte	11                              @ Abbreviation Code
+	.byte	12                              @ Abbreviation Code
 	.byte	15                              @ DW_TAG_pointer_type
 	.byte	0                               @ DW_CHILDREN_no
 	.byte	73                              @ DW_AT_type
@@ -1106,7 +1556,7 @@ SMC_control_pitch:
 	.short	4                               @ DWARF version number
 	.long	.debug_abbrev                   @ Offset Into Abbrev. Section
 	.byte	4                               @ Address Size (in bytes)
-	.byte	1                               @ Abbrev [1] 0xb:0x321 DW_TAG_compile_unit
+	.byte	1                               @ Abbrev [1] 0xb:0x404 DW_TAG_compile_unit
 	.long	.Linfo_string0                  @ DW_AT_producer
 	.short	12                              @ DW_AT_language
 	.long	.Linfo_string1                  @ DW_AT_name
@@ -1119,7 +1569,7 @@ SMC_control_pitch:
 	.long	55                              @ DW_AT_type
                                         @ DW_AT_external
 	.byte	2                               @ DW_AT_decl_file
-	.byte	7                               @ DW_AT_decl_line
+	.byte	5                               @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	SMC_control_yaw
@@ -1127,142 +1577,142 @@ SMC_control_pitch:
 	.long	66                              @ DW_AT_type
 	.long	.Linfo_string27                 @ DW_AT_name
 	.byte	1                               @ DW_AT_decl_file
-	.byte	35                              @ DW_AT_decl_line
+	.byte	36                              @ DW_AT_decl_line
 	.byte	4                               @ Abbrev [4] 0x42:0x10d DW_TAG_structure_type
 	.byte	88                              @ DW_AT_byte_size
 	.byte	1                               @ DW_AT_decl_file
-	.byte	4                               @ DW_AT_decl_line
+	.byte	5                               @ DW_AT_decl_line
 	.byte	5                               @ Abbrev [5] 0x46:0xc DW_TAG_member
 	.long	.Linfo_string4                  @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	6                               @ DW_AT_decl_line
+	.byte	7                               @ DW_AT_decl_line
 	.byte	0                               @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x52:0xc DW_TAG_member
 	.long	.Linfo_string6                  @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	7                               @ DW_AT_decl_line
+	.byte	8                               @ DW_AT_decl_line
 	.byte	4                               @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x5e:0xc DW_TAG_member
 	.long	.Linfo_string7                  @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	8                               @ DW_AT_decl_line
+	.byte	9                               @ DW_AT_decl_line
 	.byte	8                               @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x6a:0xc DW_TAG_member
 	.long	.Linfo_string8                  @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	9                               @ DW_AT_decl_line
+	.byte	10                              @ DW_AT_decl_line
 	.byte	12                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x76:0xc DW_TAG_member
 	.long	.Linfo_string9                  @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	10                              @ DW_AT_decl_line
+	.byte	11                              @ DW_AT_decl_line
 	.byte	16                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x82:0xc DW_TAG_member
 	.long	.Linfo_string10                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	11                              @ DW_AT_decl_line
+	.byte	12                              @ DW_AT_decl_line
 	.byte	20                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x8e:0xc DW_TAG_member
 	.long	.Linfo_string11                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	12                              @ DW_AT_decl_line
+	.byte	13                              @ DW_AT_decl_line
 	.byte	24                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x9a:0xc DW_TAG_member
 	.long	.Linfo_string12                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	13                              @ DW_AT_decl_line
+	.byte	14                              @ DW_AT_decl_line
 	.byte	28                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0xa6:0xc DW_TAG_member
 	.long	.Linfo_string13                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	14                              @ DW_AT_decl_line
+	.byte	15                              @ DW_AT_decl_line
 	.byte	32                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0xb2:0xc DW_TAG_member
 	.long	.Linfo_string14                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	15                              @ DW_AT_decl_line
+	.byte	16                              @ DW_AT_decl_line
 	.byte	36                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0xbe:0xc DW_TAG_member
 	.long	.Linfo_string15                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	16                              @ DW_AT_decl_line
+	.byte	17                              @ DW_AT_decl_line
 	.byte	40                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0xca:0xc DW_TAG_member
 	.long	.Linfo_string16                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	17                              @ DW_AT_decl_line
+	.byte	18                              @ DW_AT_decl_line
 	.byte	44                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0xd6:0xc DW_TAG_member
 	.long	.Linfo_string17                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	20                              @ DW_AT_decl_line
+	.byte	21                              @ DW_AT_decl_line
 	.byte	48                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0xe2:0xc DW_TAG_member
 	.long	.Linfo_string18                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	21                              @ DW_AT_decl_line
+	.byte	22                              @ DW_AT_decl_line
 	.byte	52                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0xee:0xc DW_TAG_member
 	.long	.Linfo_string19                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	23                              @ DW_AT_decl_line
+	.byte	24                              @ DW_AT_decl_line
 	.byte	56                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0xfa:0xc DW_TAG_member
 	.long	.Linfo_string20                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	24                              @ DW_AT_decl_line
+	.byte	25                              @ DW_AT_decl_line
 	.byte	60                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x106:0xc DW_TAG_member
 	.long	.Linfo_string21                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	25                              @ DW_AT_decl_line
+	.byte	26                              @ DW_AT_decl_line
 	.byte	64                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x112:0xc DW_TAG_member
 	.long	.Linfo_string22                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	26                              @ DW_AT_decl_line
+	.byte	27                              @ DW_AT_decl_line
 	.byte	68                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x11e:0xc DW_TAG_member
 	.long	.Linfo_string23                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	27                              @ DW_AT_decl_line
+	.byte	28                              @ DW_AT_decl_line
 	.byte	72                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x12a:0xc DW_TAG_member
 	.long	.Linfo_string24                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	28                              @ DW_AT_decl_line
+	.byte	29                              @ DW_AT_decl_line
 	.byte	76                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x136:0xc DW_TAG_member
 	.long	.Linfo_string25                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	31                              @ DW_AT_decl_line
+	.byte	32                              @ DW_AT_decl_line
 	.byte	80                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x142:0xc DW_TAG_member
 	.long	.Linfo_string26                 @ DW_AT_name
 	.long	335                             @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
-	.byte	32                              @ DW_AT_decl_line
+	.byte	33                              @ DW_AT_decl_line
 	.byte	84                              @ DW_AT_data_member_location
 	.byte	0                               @ End Of Children Mark
 	.byte	6                               @ Abbrev [6] 0x14f:0x7 DW_TAG_base_type
@@ -1274,133 +1724,102 @@ SMC_control_pitch:
 	.long	55                              @ DW_AT_type
                                         @ DW_AT_external
 	.byte	2                               @ DW_AT_decl_file
-	.byte	8                               @ DW_AT_decl_line
+	.byte	6                               @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	SMC_control_pitch
-	.byte	7                               @ Abbrev [7] 0x167:0x24 DW_TAG_subprogram
+	.byte	2                               @ Abbrev [2] 0x167:0x11 DW_TAG_variable
+	.long	.Linfo_string29                 @ DW_AT_name
+	.long	55                              @ DW_AT_type
+                                        @ DW_AT_external
+	.byte	2                               @ DW_AT_decl_file
+	.byte	7                               @ DW_AT_decl_line
+	.byte	5                               @ DW_AT_location
+	.byte	3
+	.long	SMC_control_yaw_t
+	.byte	7                               @ Abbrev [7] 0x178:0xac DW_TAG_subprogram
 	.long	.Lfunc_begin0                   @ DW_AT_low_pc
 	.long	.Lfunc_end0-.Lfunc_begin0       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string29                 @ DW_AT_name
-	.byte	2                               @ DW_AT_decl_file
-	.byte	13                              @ DW_AT_decl_line
-                                        @ DW_AT_prototyped
-	.long	335                             @ DW_AT_type
-                                        @ DW_AT_external
-	.byte	8                               @ Abbrev [8] 0x17c:0xe DW_TAG_formal_parameter
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	0
-	.long	.Linfo_string35                 @ DW_AT_name
-	.byte	2                               @ DW_AT_decl_file
-	.byte	13                              @ DW_AT_decl_line
-	.long	335                             @ DW_AT_type
-	.byte	0                               @ End Of Children Mark
-	.byte	7                               @ Abbrev [7] 0x18b:0x24 DW_TAG_subprogram
-	.long	.Lfunc_begin1                   @ DW_AT_low_pc
-	.long	.Lfunc_end1-.Lfunc_begin1       @ DW_AT_high_pc
-	.byte	1                               @ DW_AT_frame_base
-	.byte	93
 	.long	.Linfo_string30                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	23                              @ DW_AT_decl_line
-                                        @ DW_AT_prototyped
-	.long	335                             @ DW_AT_type
-                                        @ DW_AT_external
-	.byte	8                               @ Abbrev [8] 0x1a0:0xe DW_TAG_formal_parameter
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	0
-	.long	.Linfo_string35                 @ DW_AT_name
-	.byte	2                               @ DW_AT_decl_file
-	.byte	23                              @ DW_AT_decl_line
-	.long	335                             @ DW_AT_type
-	.byte	0                               @ End Of Children Mark
-	.byte	9                               @ Abbrev [9] 0x1af:0xac DW_TAG_subprogram
-	.long	.Lfunc_begin2                   @ DW_AT_low_pc
-	.long	.Lfunc_end2-.Lfunc_begin2       @ DW_AT_high_pc
-	.byte	1                               @ DW_AT_frame_base
-	.byte	93
-	.long	.Linfo_string31                 @ DW_AT_name
-	.byte	2                               @ DW_AT_decl_file
-	.byte	38                              @ DW_AT_decl_line
+	.byte	29                              @ DW_AT_decl_line
                                         @ DW_AT_prototyped
                                         @ DW_AT_external
-	.byte	8                               @ Abbrev [8] 0x1c0:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x189:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	40
-	.long	.Linfo_string36                 @ DW_AT_name
+	.long	.Linfo_string38                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	38                              @ DW_AT_decl_line
-	.long	801                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x1ce:0xe DW_TAG_formal_parameter
+	.byte	29                              @ DW_AT_decl_line
+	.long	1028                            @ DW_AT_type
+	.byte	8                               @ Abbrev [8] 0x197:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	36
-	.long	.Linfo_string37                 @ DW_AT_name
+	.long	.Linfo_string39                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	38                              @ DW_AT_decl_line
+	.byte	30                              @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x1dc:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x1a5:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	32
-	.long	.Linfo_string38                 @ DW_AT_name
+	.long	.Linfo_string40                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	38                              @ DW_AT_decl_line
+	.byte	31                              @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x1ea:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x1b3:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	28
-	.long	.Linfo_string39                 @ DW_AT_name
+	.long	.Linfo_string41                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	38                              @ DW_AT_decl_line
+	.byte	32                              @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x1f8:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x1c1:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	24
 	.long	.Linfo_string8                  @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	38                              @ DW_AT_decl_line
+	.byte	33                              @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x206:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x1cf:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	20
 	.long	.Linfo_string9                  @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	38                              @ DW_AT_decl_line
+	.byte	34                              @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x214:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x1dd:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	16
 	.long	.Linfo_string10                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	38                              @ DW_AT_decl_line
+	.byte	35                              @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x222:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x1eb:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	12
 	.long	.Linfo_string11                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	38                              @ DW_AT_decl_line
+	.byte	36                              @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x230:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x1f9:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	8
 	.long	.Linfo_string12                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	38                              @ DW_AT_decl_line
+	.byte	37                              @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x23e:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x207:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	4
@@ -1408,132 +1827,288 @@ SMC_control_pitch:
 	.byte	2                               @ DW_AT_decl_file
 	.byte	38                              @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x24c:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x215:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	0
 	.long	.Linfo_string16                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	38                              @ DW_AT_decl_line
+	.byte	39                              @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	9                               @ Abbrev [9] 0x25b:0x20 DW_TAG_subprogram
-	.long	.Lfunc_begin3                   @ DW_AT_low_pc
-	.long	.Lfunc_end3-.Lfunc_begin3       @ DW_AT_high_pc
+	.byte	7                               @ Abbrev [7] 0x224:0xae DW_TAG_subprogram
+	.long	.Lfunc_begin1                   @ DW_AT_low_pc
+	.long	.Lfunc_end1-.Lfunc_begin1       @ DW_AT_high_pc
+	.byte	1                               @ DW_AT_frame_base
+	.byte	93
+	.long	.Linfo_string31                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	56                              @ DW_AT_decl_line
+                                        @ DW_AT_prototyped
+                                        @ DW_AT_external
+	.byte	8                               @ Abbrev [8] 0x235:0xf DW_TAG_formal_parameter
+	.byte	3                               @ DW_AT_location
+	.byte	145
+	.asciz	"\304"
+	.long	.Linfo_string38                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	56                              @ DW_AT_decl_line
+	.long	1028                            @ DW_AT_type
+	.byte	8                               @ Abbrev [8] 0x244:0xf DW_TAG_formal_parameter
+	.byte	3                               @ DW_AT_location
+	.byte	145
+	.asciz	"\300"
+	.long	.Linfo_string42                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	57                              @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	8                               @ Abbrev [8] 0x253:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	60
+	.long	.Linfo_string43                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	58                              @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	8                               @ Abbrev [8] 0x261:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	56
+	.long	.Linfo_string44                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	59                              @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	8                               @ Abbrev [8] 0x26f:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	52
+	.long	.Linfo_string45                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	60                              @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x27d:0xe DW_TAG_variable
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	48
+	.long	.Linfo_string19                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	62                              @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x28b:0xe DW_TAG_variable
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	44
+	.long	.Linfo_string46                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	63                              @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x299:0xe DW_TAG_variable
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	40
+	.long	.Linfo_string47                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	64                              @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x2a7:0xe DW_TAG_variable
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	36
+	.long	.Linfo_string48                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	65                              @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x2b5:0xe DW_TAG_variable
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	32
+	.long	.Linfo_string49                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	66                              @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x2c3:0xe DW_TAG_variable
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	28
+	.long	.Linfo_string50                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	67                              @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	0                               @ End Of Children Mark
+	.byte	10                              @ Abbrev [10] 0x2d2:0x24 DW_TAG_subprogram
+	.long	.Lfunc_begin2                   @ DW_AT_low_pc
+	.long	.Lfunc_end2-.Lfunc_begin2       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
 	.long	.Linfo_string32                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	58                              @ DW_AT_decl_line
+	.byte	22                              @ DW_AT_decl_line
+                                        @ DW_AT_prototyped
+	.long	335                             @ DW_AT_type
+	.byte	8                               @ Abbrev [8] 0x2e7:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	0
+	.long	.Linfo_string14                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	22                              @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	0                               @ End Of Children Mark
+	.byte	10                              @ Abbrev [10] 0x2f6:0x24 DW_TAG_subprogram
+	.long	.Lfunc_begin3                   @ DW_AT_low_pc
+	.long	.Lfunc_end3-.Lfunc_begin3       @ DW_AT_high_pc
+	.byte	1                               @ DW_AT_frame_base
+	.byte	93
+	.long	.Linfo_string33                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	16                              @ DW_AT_decl_line
+                                        @ DW_AT_prototyped
+	.long	335                             @ DW_AT_type
+	.byte	8                               @ Abbrev [8] 0x30b:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	0
+	.long	.Linfo_string51                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	16                              @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	0                               @ End Of Children Mark
+	.byte	7                               @ Abbrev [7] 0x31a:0x20 DW_TAG_subprogram
+	.long	.Lfunc_begin4                   @ DW_AT_low_pc
+	.long	.Lfunc_end4-.Lfunc_begin4       @ DW_AT_high_pc
+	.byte	1                               @ DW_AT_frame_base
+	.byte	93
+	.long	.Linfo_string34                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	108                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
                                         @ DW_AT_external
-	.byte	8                               @ Abbrev [8] 0x26c:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x32b:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	0
 	.long	.Linfo_string19                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	58                              @ DW_AT_decl_line
-	.long	806                             @ DW_AT_type
+	.byte	108                             @ DW_AT_decl_line
+	.long	1033                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	7                               @ Abbrev [7] 0x27b:0x40 DW_TAG_subprogram
-	.long	.Lfunc_begin4                   @ DW_AT_low_pc
-	.long	.Lfunc_end4-.Lfunc_begin4       @ DW_AT_high_pc
-	.byte	1                               @ DW_AT_frame_base
-	.byte	93
-	.long	.Linfo_string33                 @ DW_AT_name
-	.byte	2                               @ DW_AT_decl_file
-	.byte	63                              @ DW_AT_decl_line
-                                        @ DW_AT_prototyped
-	.long	335                             @ DW_AT_type
-                                        @ DW_AT_external
-	.byte	8                               @ Abbrev [8] 0x290:0xe DW_TAG_formal_parameter
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	8
-	.long	.Linfo_string40                 @ DW_AT_name
-	.byte	2                               @ DW_AT_decl_file
-	.byte	63                              @ DW_AT_decl_line
-	.long	335                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x29e:0xe DW_TAG_formal_parameter
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	4
-	.long	.Linfo_string41                 @ DW_AT_name
-	.byte	2                               @ DW_AT_decl_file
-	.byte	63                              @ DW_AT_decl_line
-	.long	335                             @ DW_AT_type
-	.byte	10                              @ Abbrev [10] 0x2ac:0xe DW_TAG_variable
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	0
-	.long	.Linfo_string42                 @ DW_AT_name
-	.byte	2                               @ DW_AT_decl_file
-	.byte	65                              @ DW_AT_decl_line
-	.long	335                             @ DW_AT_type
-	.byte	0                               @ End Of Children Mark
-	.byte	9                               @ Abbrev [9] 0x2bb:0x66 DW_TAG_subprogram
+	.byte	11                              @ Abbrev [11] 0x33a:0x40 DW_TAG_subprogram
 	.long	.Lfunc_begin5                   @ DW_AT_low_pc
 	.long	.Lfunc_end5-.Lfunc_begin5       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string34                 @ DW_AT_name
+	.long	.Linfo_string35                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	70                              @ DW_AT_decl_line
+	.byte	113                             @ DW_AT_decl_line
+                                        @ DW_AT_prototyped
+	.long	335                             @ DW_AT_type
+                                        @ DW_AT_external
+	.byte	8                               @ Abbrev [8] 0x34f:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	8
+	.long	.Linfo_string52                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	113                             @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	8                               @ Abbrev [8] 0x35d:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	4
+	.long	.Linfo_string53                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	113                             @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x36b:0xe DW_TAG_variable
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	0
+	.long	.Linfo_string54                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	115                             @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	0                               @ End Of Children Mark
+	.byte	7                               @ Abbrev [7] 0x37a:0x66 DW_TAG_subprogram
+	.long	.Lfunc_begin6                   @ DW_AT_low_pc
+	.long	.Lfunc_end6-.Lfunc_begin6       @ DW_AT_high_pc
+	.byte	1                               @ DW_AT_frame_base
+	.byte	93
+	.long	.Linfo_string36                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	120                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
                                         @ DW_AT_external
-	.byte	8                               @ Abbrev [8] 0x2cc:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x38b:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	36
-	.long	.Linfo_string36                 @ DW_AT_name
+	.long	.Linfo_string38                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	70                              @ DW_AT_decl_line
-	.long	801                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x2da:0xe DW_TAG_formal_parameter
+	.byte	120                             @ DW_AT_decl_line
+	.long	1028                            @ DW_AT_type
+	.byte	8                               @ Abbrev [8] 0x399:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	32
-	.long	.Linfo_string43                 @ DW_AT_name
+	.long	.Linfo_string42                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	70                              @ DW_AT_decl_line
+	.byte	120                             @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	8                               @ Abbrev [8] 0x2e8:0xe DW_TAG_formal_parameter
+	.byte	8                               @ Abbrev [8] 0x3a7:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	28
-	.long	.Linfo_string44                 @ DW_AT_name
+	.long	.Linfo_string43                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	70                              @ DW_AT_decl_line
+	.byte	120                             @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	10                              @ Abbrev [10] 0x2f6:0xe DW_TAG_variable
+	.byte	9                               @ Abbrev [9] 0x3b5:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	24
-	.long	.Linfo_string45                 @ DW_AT_name
+	.long	.Linfo_string55                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	75                              @ DW_AT_decl_line
+	.byte	125                             @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	10                              @ Abbrev [10] 0x304:0xe DW_TAG_variable
+	.byte	9                               @ Abbrev [9] 0x3c3:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	20
-	.long	.Linfo_string46                 @ DW_AT_name
+	.long	.Linfo_string56                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	76                              @ DW_AT_decl_line
+	.byte	126                             @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
-	.byte	10                              @ Abbrev [10] 0x312:0xe DW_TAG_variable
+	.byte	9                               @ Abbrev [9] 0x3d1:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	16
-	.long	.Linfo_string47                 @ DW_AT_name
+	.long	.Linfo_string46                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.byte	84                              @ DW_AT_decl_line
+	.byte	134                             @ DW_AT_decl_line
 	.long	335                             @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	11                              @ Abbrev [11] 0x321:0x5 DW_TAG_pointer_type
+	.byte	10                              @ Abbrev [10] 0x3e0:0x24 DW_TAG_subprogram
+	.long	.Lfunc_begin7                   @ DW_AT_low_pc
+	.long	.Lfunc_end7-.Lfunc_begin7       @ DW_AT_high_pc
+	.byte	1                               @ DW_AT_frame_base
+	.byte	93
+	.long	.Linfo_string37                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	9                               @ DW_AT_decl_line
+                                        @ DW_AT_prototyped
+	.long	335                             @ DW_AT_type
+	.byte	8                               @ Abbrev [8] 0x3f5:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	0
+	.long	.Linfo_string51                 @ DW_AT_name
+	.byte	2                               @ DW_AT_decl_file
+	.byte	9                               @ DW_AT_decl_line
+	.long	335                             @ DW_AT_type
+	.byte	0                               @ End Of Children Mark
+	.byte	12                              @ Abbrev [12] 0x404:0x5 DW_TAG_pointer_type
 	.long	55                              @ DW_AT_type
-	.byte	11                              @ Abbrev [11] 0x326:0x5 DW_TAG_pointer_type
+	.byte	12                              @ Abbrev [12] 0x409:0x5 DW_TAG_pointer_type
 	.long	335                             @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
 .Ldebug_info_end0:
@@ -1551,6 +2126,10 @@ SMC_control_pitch:
 	.long	.Lfunc_end4
 	.long	.Lfunc_begin5
 	.long	.Lfunc_end5
+	.long	.Lfunc_begin6
+	.long	.Lfunc_end6
+	.long	.Lfunc_begin7
+	.long	.Lfunc_end7
 	.long	0
 	.long	0
 	.section	.debug_str,"MS",%progbits,1
@@ -1613,43 +2192,61 @@ SMC_control_pitch:
 .Linfo_string28:
 	.asciz	"SMC_control_pitch"             @ string offset=343
 .Linfo_string29:
-	.asciz	"Signal"                        @ string offset=361
+	.asciz	"SMC_control_yaw_t"             @ string offset=361
 .Linfo_string30:
-	.asciz	"Sat"                           @ string offset=368
+	.asciz	"YawSMC"                        @ string offset=379
 .Linfo_string31:
-	.asciz	"YawSMC"                        @ string offset=372
+	.asciz	"SMC_task_t"                    @ string offset=386
 .Linfo_string32:
-	.asciz	"err_tran"                      @ string offset=379
+	.asciz	"Wrap_Angle"                    @ string offset=397
 .Linfo_string33:
-	.asciz	"err_tt"                        @ string offset=388
+	.asciz	"Sat"                           @ string offset=408
 .Linfo_string34:
-	.asciz	"SMC_task"                      @ string offset=395
+	.asciz	"err_tran"                      @ string offset=412
 .Linfo_string35:
-	.asciz	"y"                             @ string offset=404
+	.asciz	"err_tt"                        @ string offset=421
 .Linfo_string36:
-	.asciz	"SMC_control"                   @ string offset=406
+	.asciz	"SMC_task"                      @ string offset=428
 .Linfo_string37:
-	.asciz	"c1"                            @ string offset=418
+	.asciz	"Sign"                          @ string offset=437
 .Linfo_string38:
-	.asciz	"c2"                            @ string offset=421
+	.asciz	"SMC_control"                   @ string offset=442
 .Linfo_string39:
-	.asciz	"k"                             @ string offset=424
+	.asciz	"c1"                            @ string offset=454
 .Linfo_string40:
-	.asciz	"a"                             @ string offset=426
+	.asciz	"c2"                            @ string offset=457
 .Linfo_string41:
-	.asciz	"b"                             @ string offset=428
+	.asciz	"k"                             @ string offset=460
 .Linfo_string42:
-	.asciz	"erro"                          @ string offset=430
+	.asciz	"angle_now"                     @ string offset=462
 .Linfo_string43:
-	.asciz	"angle_now"                     @ string offset=435
+	.asciz	"angle_vel"                     @ string offset=472
 .Linfo_string44:
-	.asciz	"angle_vel"                     @ string offset=445
+	.asciz	"target_vel"                    @ string offset=482
 .Linfo_string45:
-	.asciz	"e_qp"                          @ string offset=455
+	.asciz	"target_acc"                    @ string offset=493
 .Linfo_string46:
-	.asciz	"qp"                            @ string offset=460
+	.asciz	"error_dot"                     @ string offset=504
 .Linfo_string47:
-	.asciz	"error_dot"                     @ string offset=463
+	.asciz	"error_power"                   @ string offset=514
+.Linfo_string48:
+	.asciz	"surface"                       @ string offset=526
+.Linfo_string49:
+	.asciz	"exponent"                      @ string offset=534
+.Linfo_string50:
+	.asciz	"output"                        @ string offset=543
+.Linfo_string51:
+	.asciz	"value"                         @ string offset=550
+.Linfo_string52:
+	.asciz	"a"                             @ string offset=556
+.Linfo_string53:
+	.asciz	"b"                             @ string offset=558
+.Linfo_string54:
+	.asciz	"erro"                          @ string offset=560
+.Linfo_string55:
+	.asciz	"e_qp"                          @ string offset=565
+.Linfo_string56:
+	.asciz	"qp"                            @ string offset=570
 	.ident	"Component: Arm Compiler for Embedded 6.24 Tool: armclang [5f371800]"
 	.section	".note.GNU-stack","",%progbits
 	.eabi_attribute	30, 6	@ Tag_ABI_optimization_goals

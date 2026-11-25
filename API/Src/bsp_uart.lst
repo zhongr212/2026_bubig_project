@@ -58,7 +58,7 @@ BSP_USART_Init:
 	.loc	2 71 3                          @ ../BSP/Src/bsp_uart.c:71:3
 	movw	r1, :lower16:SBUS_MultiRx_Buf
 	movt	r1, :upper16:SBUS_MultiRx_Buf
-	add.w	r2, r1, #18
+	add.w	r2, r1, #36
 	movw	r0, :lower16:huart5
 	movt	r0, :upper16:huart5
 	movs	r3, #18
@@ -66,7 +66,7 @@ BSP_USART_Init:
 	.loc	2 73 2                          @ ../BSP/Src/bsp_uart.c:73:2
 	movw	r1, :lower16:VTM_SBUS_MultiRx_Buf
 	movt	r1, :upper16:VTM_SBUS_MultiRx_Buf
-	add.w	r2, r1, #21
+	add.w	r2, r1, #42
 	movw	r0, :lower16:huart8
 	movt	r0, :upper16:huart8
 	movs	r3, #21
@@ -2322,7 +2322,7 @@ USER_USART5_RxHandler:
 	.loc	2 110 7 is_stmt 1               @ ../BSP/Src/bsp_uart.c:110:7
 	movw	r0, :lower16:SBUS_MultiRx_Buf
 	movt	r0, :upper16:SBUS_MultiRx_Buf
-	adds	r0, #18
+	adds	r0, #36
 	movw	r1, :lower16:remote_ctrl
 	movt	r1, :upper16:remote_ctrl
 	bl	SBUS_TO_RC
@@ -3083,7 +3083,7 @@ USER_USART8_RxHandler:
 	.loc	2 191 7 is_stmt 1               @ ../BSP/Src/bsp_uart.c:191:7
 	movw	r0, :lower16:VTM_SBUS_MultiRx_Buf
 	movt	r0, :upper16:VTM_SBUS_MultiRx_Buf
-	adds	r0, #21
+	adds	r0, #42
 	movw	r1, :lower16:vtm_rc_data
 	movt	r1, :upper16:vtm_rc_data
 	bl	vt13_rc

@@ -41,6 +41,33 @@
 PCD_HandleTypeDef hpcd_USB_OTG_HS;
 void Error_Handler(void);
 
+/* Enumeration diagnostics.  They are intentionally volatile so they can be
+ * watched while the target is running. */
+volatile uint32_t usb_irq_count;
+volatile uint32_t usb_reset_count;
+volatile uint32_t usb_setup_count;
+volatile uint32_t usb_irq_gintsts_last;
+volatile uint32_t usb_irq_gintmsk_last;
+volatile uint32_t usb_irq_active_last;
+volatile uint32_t usb_irq_gusbcfg_last;
+volatile uint32_t usb_irq_gahbcfg_last;
+volatile uint32_t usb_irq_dctl_last;
+volatile uint32_t usb_irq_dsts_last;
+volatile uint32_t usb_irq_daint_last;
+volatile uint32_t usb_irq_daintmsk_last;
+volatile uint32_t usb_irq_doepmsk_last;
+volatile uint32_t usb_irq_ep0_doepctl_last;
+volatile uint32_t usb_irq_ep0_doepint_last;
+volatile uint32_t usb_irq_pcgctl_last;
+volatile uint32_t usb_usbrst_irq_count;
+volatile uint32_t usb_enumdne_irq_count;
+volatile uint32_t usb_rxflvl_irq_count;
+volatile uint32_t usb_oepint_irq_count;
+volatile uint32_t usb_usbsusp_irq_count;
+volatile uint32_t usb_wkuint_irq_count;
+volatile uint32_t usb_sof_irq_count;
+volatile uint32_t usb_ep0_stup_irq_count;
+
 /* External functions --------------------------------------------------------*/
 
 /* USER CODE BEGIN 0 */
@@ -89,6 +116,7 @@ void HAL_PCD_MspInit(PCD_HandleTypeDef* pcdHandle)
     __HAL_RCC_USB_OTG_HS_CLK_ENABLE();
 
     /* Peripheral interrupt init */
+    /* CDC uses FreeRTOS FromISR queue APIs, so this IRQ must be priority 5+. */
     HAL_NVIC_SetPriority(OTG_HS_IRQn, 5, 0);
     HAL_NVIC_EnableIRQ(OTG_HS_IRQn);
   /* USER CODE BEGIN USB_OTG_HS_MspInit 1 */
@@ -127,6 +155,7 @@ static void PCD_SetupStageCallback(PCD_HandleTypeDef *hpcd)
 void HAL_PCD_SetupStageCallback(PCD_HandleTypeDef *hpcd)
 #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
 {
+  usb_setup_count++;
   USBD_LL_SetupStage((USBD_HandleTypeDef*)hpcd->pData, (uint8_t *)hpcd->Setup);
 }
 
@@ -187,6 +216,12 @@ void HAL_PCD_ResetCallback(PCD_HandleTypeDef *hpcd)
 {
   USBD_SpeedTypeDef speed = USBD_SPEED_FULL;
 
+  usb_reset_count++;
+
+  /* A previous suspend may have stopped the embedded PHY clock.  Restore it
+   * before handling the bus reset so the control endpoint can enumerate again. */
+  __HAL_PCD_UNGATE_PHYCLOCK(hpcd);
+
   if ( hpcd->Init.speed == PCD_SPEED_HIGH)
   {
     speed = USBD_SPEED_HIGH;
@@ -218,13 +253,30 @@ static void PCD_SuspendCallback(PCD_HandleTypeDef *hpcd)
 void HAL_PCD_SuspendCallback(PCD_HandleTypeDef *hpcd)
 #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
 {
+  USBD_HandleTypeDef *pdev = (USBD_HandleTypeDef *)hpcd->pData;
+
+  /* During enumeration the host can leave the bus idle briefly before the
+   * first control request.  Do not convert that transient idle period into a
+   * suspended device state; keep the PHY running so the next reset/setup
+   * packet is handled normally. */
+  if (pdev->dev_state != USBD_STATE_CONFIGURED)
+  {
+    __HAL_PCD_UNGATE_PHYCLOCK(hpcd);
+    return;
+  }
+
   /* Inform USB library that core enters in suspend Mode. */
-  USBD_LL_Suspend((USBD_HandleTypeDef*)hpcd->pData);
-  __HAL_PCD_GATE_PHYCLOCK(hpcd);
-  /* Enter in STOP mode. */
+  USBD_LL_Suspend(pdev);
+
   /* USER CODE BEGIN 2 */
   if (hpcd->Init.low_power_enable)
   {
+    /* Only gate the PHY when low-power mode is explicitly enabled.  The
+     * application keeps low-power mode disabled during enumeration; gating
+     * here can prevent the next host reset from being detected. */
+    __HAL_PCD_GATE_PHYCLOCK(hpcd);
+
+    /* Enter in STOP mode. */
     /* Set SLEEPDEEP bit and SleepOnExit of Cortex System Control Register. */
     SCB->SCR |= (uint32_t)((uint32_t)(SCB_SCR_SLEEPDEEP_Msk | SCB_SCR_SLEEPONEXIT_Msk));
   }
@@ -246,6 +298,8 @@ void HAL_PCD_ResumeCallback(PCD_HandleTypeDef *hpcd)
   /* USER CODE BEGIN 3 */
 
   /* USER CODE END 3 */
+  /* The suspend callback gates the PHY clock; wake-up must ungate it first. */
+  __HAL_PCD_UNGATE_PHYCLOCK(hpcd);
   USBD_LL_Resume((USBD_HandleTypeDef*)hpcd->pData);
 }
 
@@ -290,6 +344,7 @@ static void PCD_ConnectCallback(PCD_HandleTypeDef *hpcd)
 void HAL_PCD_ConnectCallback(PCD_HandleTypeDef *hpcd)
 #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
 {
+  __HAL_PCD_UNGATE_PHYCLOCK(hpcd);
   USBD_LL_DevConnected((USBD_HandleTypeDef*)hpcd->pData);
 }
 
@@ -304,6 +359,7 @@ static void PCD_DisconnectCallback(PCD_HandleTypeDef *hpcd)
 void HAL_PCD_DisconnectCallback(PCD_HandleTypeDef *hpcd)
 #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
 {
+  __HAL_PCD_UNGATE_PHYCLOCK(hpcd);
   USBD_LL_DevDisconnected((USBD_HandleTypeDef*)hpcd->pData);
 }
 
@@ -359,6 +415,8 @@ USBD_StatusTypeDef USBD_LL_Init(USBD_HandleTypeDef *pdev)
   HAL_PCDEx_SetRxFiFo(&hpcd_USB_OTG_HS, 0x200);
   HAL_PCDEx_SetTxFiFo(&hpcd_USB_OTG_HS, 0, 0x80);
   HAL_PCDEx_SetTxFiFo(&hpcd_USB_OTG_HS, 1, 0x174);
+  /* CDC uses EP2 for the interrupt notification endpoint. */
+  HAL_PCDEx_SetTxFiFo(&hpcd_USB_OTG_HS, 2, 0x20);
   /* USER CODE END TxRx_HS_Configuration */
   }
   return USBD_OK;

@@ -3,16 +3,70 @@
 #include "Control_Gaimbal_task.h"
 #include "bsp_uart.h"
 #include "cmsis_os.h"
+#include "FreeRTOS.h"
+#include "queue.h"
 #include "CRC.h"
 #include "usart.h"
 #include "usbd_cdc_if.h"
 
 __attribute__((section (".RAM_D1"))) uint8_t PC_TRAN_MultiRx_Buf[2][REC_DATA_NUM];
 
+#define DETECT_RX_QUEUE_LENGTH 16U
+
+typedef struct {
+    uint16_t length;
+    uint8_t data[CDC_DATA_FS_MAX_PACKET_SIZE];
+} detect_rx_chunk_t;
+
+static StaticQueue_t detect_rx_queue_control;
+static union {
+    uint64_t alignment;
+    uint8_t bytes[DETECT_RX_QUEUE_LENGTH * sizeof(detect_rx_chunk_t)];
+} detect_rx_queue_storage;
+static QueueHandle_t detect_rx_queue;
+volatile uint32_t cdc_rx_queue_drop_count;
 
 uint8_t send[SEND_DATA_NUM];       
 uint8_t receive[REC_DATA_NUM];
 receice_sta rx;
+
+uint8_t Detect_RxQueueInit(void)
+{
+    if (detect_rx_queue == NULL) {
+        detect_rx_queue = xQueueCreateStatic(
+            DETECT_RX_QUEUE_LENGTH,
+            sizeof(detect_rx_chunk_t),
+            detect_rx_queue_storage.bytes,
+            &detect_rx_queue_control);
+    }
+
+    return (detect_rx_queue != NULL) ? 1U : 0U;
+}
+
+/* Keep the USB interrupt short: copy one packet into a static RTOS queue. */
+void Detect_RxEnqueueFromISR(const uint8_t *chunk, uint32_t length)
+{
+    detect_rx_chunk_t queued_chunk;
+    BaseType_t higher_priority_task_woken = pdFALSE;
+
+    if ((chunk == NULL) || (length == 0U) ||
+        (length > CDC_DATA_FS_MAX_PACKET_SIZE) || (detect_rx_queue == NULL)) {
+        cdc_rx_queue_drop_count++;
+        return;
+    }
+
+    queued_chunk.length = (uint16_t)length;
+    for (uint32_t i = 0U; i < length; ++i) {
+        queued_chunk.data[i] = chunk[i];
+    }
+
+    if (xQueueSendFromISR(detect_rx_queue, &queued_chunk,
+                          &higher_priority_task_woken) != pdPASS) {
+        cdc_rx_queue_drop_count++;
+    }
+
+    portYIELD_FROM_ISR(higher_priority_task_woken);
+}
 
 
 
@@ -57,6 +111,15 @@ static unsigned int Fomat_set(void *frame, size_t len)
 
 
 /* MCU -> vision: 0xA5, four little-endian floats, then CRC16 (19 bytes). */
+static void avp_store_f32(uint8_t *p, float value)
+{
+    const unsigned char *bytes = (const unsigned char *)&value;
+
+    for (size_t i = 0u; i < sizeof(float); ++i) {
+        p[i] = bytes[i];
+    }
+}
+
 size_t Send_Init(uint8_t out[SEND_DATA_NUM],
                        float yaw, float pitch, float yaw_speed, float pitch_speed)
 {
@@ -64,10 +127,10 @@ size_t Send_Init(uint8_t out[SEND_DATA_NUM],
 		
 		out[0] = HEAD;
 
-    memcpy(&out[1],  &yaw,        sizeof(float));
-    memcpy(&out[5],  &pitch,      sizeof(float));
-    memcpy(&out[9],  &yaw_speed,  sizeof(float));
-    memcpy(&out[13], &pitch_speed, sizeof(float));
+    avp_store_f32(&out[1],  yaw);
+    avp_store_f32(&out[5],  pitch);
+    avp_store_f32(&out[9],  yaw_speed);
+    avp_store_f32(&out[13], pitch_speed);
 
     out[17] = 0;
     out[18] = 0;
@@ -180,6 +243,7 @@ static void apply_target(float yaw_angle, float yaw_speed, float yaw_acc,
                          float pitch_angle, float pitch_speed, float pitch_acc,
                          uint8_t fire_enable)
 {
+    taskENTER_CRITICAL();
     Control_Gimbal_Info.upper_data.yaw_angle = yaw_angle; 
 		Control_Gimbal_Info.upper_data.yaw_speed = yaw_speed; 
 		Control_Gimbal_Info.upper_data.yaw_acc = yaw_acc;
@@ -187,6 +251,7 @@ static void apply_target(float yaw_angle, float yaw_speed, float yaw_acc,
 		Control_Gimbal_Info.upper_data.pitch_speed = pitch_speed;
 		Control_Gimbal_Info.upper_data.pitch_acc = pitch_acc;
 		Control_Magazine_Info.fire_enable = fire_enable;
+    taskEXIT_CRITICAL();
 }
 
 
@@ -201,19 +266,24 @@ static void read_gimbal_state(float *yaw, float *pitch,
 
 
 
-/* CDC_Receive_HS() passes chunks here; each call processes at most one frame. */
-void rec_data(uint8_t* chunk,uint16_t leng)//cdc接收处理函数
+static void process_received_frame(void)
 {
- if (exam_rece_data(&rx, chunk, leng, receive) != 0) {
+    receive_data d;
 
-      receive_data d;
-     if (Receive_Task(receive, sizeof(receive), &d) != 0) {//检查数据
-         apply_target(d.yaw_angle, d.yaw_speed, d.yaw_acc,
-                             d.pitch_angle, d.pitch_speed, d.pitch_acc,
-                              d.fire_enable);//将数据传入对应结构体
-       }
+    if (Receive_Task(receive, sizeof(receive), &d) != 0) {
+        apply_target(d.yaw_angle, d.yaw_speed, d.yaw_acc,
+                     d.pitch_angle, d.pitch_speed, d.pitch_acc,
+                     d.fire_enable);
+    }
+}
 
-      }
+static void process_received_chunk(const detect_rx_chunk_t *chunk)
+{
+    if (exam_rece_data(&rx, chunk->data, chunk->length, receive) != 0) {
+        do {
+            process_received_frame();
+        } while (exam_rece_data(&rx, NULL, 0U, receive) != 0);
+    }
 }
 
 /* Format and queue one infantry feedback frame every SEND_PERIOD_MS. */
@@ -221,38 +291,44 @@ void Detect_Task(void const *argument)
 {
     (void)argument;
 
-		receive_init(&rx, sizeof(receive));  //数值初始化为0       
-    memset(send, 0, sizeof(send));
+    TickType_t send_period = pdMS_TO_TICKS(SEND_PERIOD_MS);
+    TickType_t send_tick;
 
-    uint32_t send_tick = osKernelSysTick();         
-    uint32_t loop_tick = osKernelSysTick();        
+    if (send_period == 0U) {
+        send_period = 1U;
+    }
+
+    receive_init(&rx, sizeof(receive));
+    memset(send, 0, sizeof(send));
+    send_tick = xTaskGetTickCount();
 
     for (;;) {
-        
-        
-            uint32_t now = osKernelSysTick();
+        detect_rx_chunk_t chunk;
+        TickType_t now = xTaskGetTickCount();
+        TickType_t elapsed = (TickType_t)(now - send_tick);
+        TickType_t wait_ticks = (elapsed < send_period) ? (send_period - elapsed) : 0U;
 
-            if ((now - send_tick) >= SEND_PERIOD_MS)
-            {
-                float yaw, pitch, yaw_speed, pitch_speed;
-                size_t len;
+        if (xQueueReceive(detect_rx_queue, &chunk, wait_ticks) == pdTRUE) {
+            UBaseType_t pending = uxQueueMessagesWaiting(detect_rx_queue);
 
-                send_tick = now;
-
-                read_gimbal_state(&yaw, &pitch, &yaw_speed, &pitch_speed);//传初值
-
-                len = Send_Init(send, yaw, pitch, yaw_speed, pitch_speed);//组合发送帧
-
-                (void)CDC_Transmit_HS(send, (uint16_t)len);//发送函数
+            process_received_chunk(&chunk);
+            for (UBaseType_t i = 0U; i < pending; ++i) {
+                if (xQueueReceive(detect_rx_queue, &chunk, 0U) != pdTRUE) {
+                    break;
+                }
+                process_received_chunk(&chunk);
             }
-        
+        }
 
-        /***********************一个保证定时发送的程序*****************************************/
-        
-            uint32_t elapsed = osKernelSysTick() - loop_tick;
+        now = xTaskGetTickCount();
+        if ((TickType_t)(now - send_tick) >= send_period) {
+            float yaw, pitch, yaw_speed, pitch_speed;
+            size_t len;
 
-            osDelay((elapsed < SEND_PERIOD_MS) ? (SEND_PERIOD_MS - elapsed) : 1u);
-            loop_tick = osKernelSysTick();
-        
+            send_tick = now;
+            read_gimbal_state(&yaw, &pitch, &yaw_speed, &pitch_speed);
+            len = Send_Init(send, yaw, pitch, yaw_speed, pitch_speed);
+            (void)CDC_Transmit_HS(send, (uint16_t)len);
+        }
     }
 }

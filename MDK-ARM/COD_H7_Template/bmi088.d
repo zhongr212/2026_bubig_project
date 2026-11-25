@@ -1,5 +1,6 @@
 cod_h7_template/bmi088.o: ..\Device\Src\Bmi088.c ..\Device\Inc\Bmi088.h \
-  ..\Device\Inc\bmi088_reg.h ..\BSP\Inc\bsp_gpio.h ..\BSP\Inc\bsp_spi.h \
+  ..\Device\Inc\bmi088_reg.h ..\Task\Inc\config.h ..\BSP\Inc\bsp_gpio.h \
+  ..\BSP\Inc\bsp_spi.h \
   ..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\stm32h7xx.h \
   ..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\stm32h723xx.h \
   ..\Drivers\CMSIS\Include\core_cm7.h \

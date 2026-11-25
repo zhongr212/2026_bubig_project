@@ -1,60 +1,110 @@
 #include "slidingmode.h"
 #include "math.h"
 #include "arm_math.h"
-#include "cmsis_os.h"
-#include "pid.h"
 
 SMC SMC_control_yaw;
 SMC SMC_control_pitch;
+SMC SMC_control_yaw_t;
 
-
-
-
-float Signal(float y)
-	{
-		if (y > 0)
-			return 1;
-		else if (y == 0)
-			return 0;
-		else
-			return -1;
-	}
-
-float Sat(float y)
-	{
-		if (fabs(y) <= 1)
-			return y;
-		else
-			return Signal(y);
-	}
-
-
-/*
-c对应期望收敛时间（快速趋近滑模面
-k与滑模面趋近时间相关
-j 整体放大倍数
-epsilon 克服摩擦5
-	*/
-void YawSMC(SMC* SMC_control,float c1,float c2,float k,float target,float error_eps,float q,float p,float u_max,float J,float epsilon )
+static float Sign(float value)
 {
-	SMC_control->C1 = c1;
-	SMC_control->C2 = c2;
-	SMC_control->K = k;
-	SMC_control->target = target;
-  SMC_control->error_eps = error_eps;
-	SMC_control->q = q;
-	SMC_control->p = p;
-	SMC_control->u_max = u_max;
-	SMC_control->J = J;
-	SMC_control->epsilon = epsilon;
-	SMC_control->target_dot = 0.0f;
-  SMC_control->target_ddot = 0.0f;
-  SMC_control->error_last = 0.0f;
-  SMC_control->u = 0.0f;
-
+    if (value > 0.0f) return 1.0f;
+    if (value < 0.0f) return -1.0f;
+    return 0.0f;
 }
-	
-	
+
+static float Sat(float value)
+{
+    if (fabsf(value) <= 1.0f) return value;
+    return Sign(value);
+}
+
+static float Wrap_Angle(float angle)
+{
+    while (angle > PI) angle -= 2.0f * PI;
+    while (angle < -PI) angle += 2.0f * PI;
+    return angle;
+}
+
+void YawSMC(SMC *SMC_control,
+            float c1,
+            float c2,
+            float k,
+            float target,
+            float error_eps,
+            float q,
+            float p,
+            float u_max,
+            float J,
+            float epsilon)
+{
+    SMC_control->C1 = c1;
+    SMC_control->C2 = c2;
+    SMC_control->K = k;
+    SMC_control->target = target;
+    SMC_control->error_eps = error_eps;
+    SMC_control->q = q;
+    SMC_control->p = p;
+    SMC_control->u_max = u_max;
+    SMC_control->J = J;
+    SMC_control->epsilon = epsilon;
+    SMC_control->angle = 0.0f;
+    SMC_control->ang_vel = 0.0f;
+    SMC_control->u = 0.0f;
+}
+
+void SMC_task_t(SMC *SMC_control,
+              float angle_now,
+              float angle_vel,
+              float target_vel,
+              float target_acc)
+{
+    float error;
+    float error_dot;
+    float error_power;
+    float surface;
+    float exponent;
+    float output;
+
+    SMC_control->angle = angle_now;
+    SMC_control->ang_vel = angle_vel;
+
+    error = Wrap_Angle(angle_now - SMC_control->target);
+    error_dot = angle_vel - target_vel;
+    exponent = SMC_control->q / SMC_control->p;
+
+    if (fabsf(error) < SMC_control->error_eps) {
+        SMC_control->u = 0.0f;
+        return;
+    }
+
+    if (fabsf(error) < 0.1f) {
+        surface = SMC_control->C1 * error + error_dot;
+        output = SMC_control->J *
+                 (target_acc
+                  - SMC_control->C1 * error_dot
+                  - SMC_control->C2 * error
+                  - SMC_control->epsilon * Sat(surface)
+                  - SMC_control->K * surface);
+    } else {
+        error_power = powf(fabsf(error), exponent);
+        if (error < 0.0f) error_power = -error_power;
+
+        surface = error_dot + SMC_control->C1 * error_power;
+        output = SMC_control->J *
+                 (target_acc
+                  - SMC_control->epsilon * Sat(surface)
+                  - SMC_control->K * surface
+                  - SMC_control->C2 * error
+                  - SMC_control->C1 * exponent * error_dot
+                    * error_power / error);
+    }
+
+    if (output > SMC_control->u_max) output = SMC_control->u_max;
+    if (output < -SMC_control->u_max) output = -SMC_control->u_max;
+    SMC_control->u = output;
+}
+
 void err_tran(float* error)
 {
   while (*error > PI) *error -= 2*PI;
@@ -120,3 +170,4 @@ void SMC_task(SMC* SMC_control,float angle_now,float angle_vel)
 
 
 }
+

@@ -43,7 +43,7 @@ typedef struct
 }vtm_rc;
 
 
-extern  uint8_t VTM_SBUS_MultiRx_Buf[2][RC_CH_VALUE_LENGTH] ;
+extern  uint8_t VTM_SBUS_MultiRx_Buf[2][RC_CH_SBUS_BUF_NUM] ;
 extern vtm_rc vtm_rc_data;
 extern void vt13_rc(uint8_t* VT13_buf,vtm_rc* rc_ctrl);
 

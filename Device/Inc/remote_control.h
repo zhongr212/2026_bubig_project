@@ -174,7 +174,7 @@ extern Remote_Pressed_Typedef KeyBoard_Info;
 /**
  * @brief remote control usart RxDMA MultiBuffer
  */
-extern  uint8_t SBUS_MultiRx_Buf[2][RC_FRAME_LENGTH] ;
+extern  uint8_t SBUS_MultiRx_Buf[2][SBUS_RX_BUF_NUM] ;
 
 /* Mouse Exported defines -----------------------------------------------------*/
 #define MOUSE_X_MOVE_SPEED    (remote_ctrl.mouse.x )

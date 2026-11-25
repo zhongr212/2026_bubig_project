@@ -131,7 +131,7 @@ int main(void)
   MX_UART7_Init();
   MX_TIM12_Init();
   MX_ADC1_Init();
-  MX_USB_DEVICE_Init();
+  /* USB_Task starts USB after the scheduler is running. */
   /* USER CODE BEGIN 2 */
 //  HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2);
   BSP_GPIO_Init();
