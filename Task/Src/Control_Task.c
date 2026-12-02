@@ -21,11 +21,11 @@
 
 
 
-#define chassis_spin_speed 5        //小陀螺速度（未测试）
+#define chassis_spin_speed 20        //小陀螺速度（未测试）
 #define Transform_Angle 0.0439453125 // 转化为角度值
 #define R 0.135
 #define sin45 0.70710678118654752440084436210485
-float Chassis_RC_Max_Speed = 5.f;      // Maximum speed from RC input (m/s) 最大速度
+float Chassis_RC_Max_Speed = 15.f;      // Maximum speed from RC input (m/s) 最大速度
 float w0, w1, w2, w3;                  // Individual wheel velocities
 float aver_vx = 0.0f, aver_vy = 0.0f;  // Average chassis velocities in body frame 以车为轴的速度
 float world_vx, world_vy;              // Velocities in world coordinate frame 在世界坐标系下车的速度（相对于初始）
@@ -48,10 +48,10 @@ PID_Info_TypeDef Chassis_Follow_PID;     // Chassis follow gimbal angle controll
 
 
 
-static float Wheel_0Velocity_PID_Param[7] = {1800.0f, 0.0f, 5.0f, 0.1f, 0.1f, 50.f, 20000.f};
-static float Wheel_1Velocity_PID_Param[7] = {1800.0f, 0.0f, 5.0f, 0.1f, 0.1f, 50.f, 20000.f};
-static float Wheel_2Velocity_PID_Param[7] = {1800.0f, 0.0f, 5.0f, 0.1f, 0.1f, 50.f, 20000.f};
-static float Wheel_3Velocity_PID_Param[7] = {1800.0f, 0.0f, 5.0f, 0.1f, 0.1f, 50.f, 20000.f};
+static float Wheel_0Velocity_PID_Param[7] = {2000.0f, 0.0f, 20.0f, 0.1f, 0.01f, 50.f, 20000.f};
+static float Wheel_1Velocity_PID_Param[7] = {2000.0f, 0.0f, 20.0f, 0.1f, 0.01f, 50.f, 20000.f};
+static float Wheel_2Velocity_PID_Param[7] = {2000.0f, 0.0f, 20.0f, 0.1f, 0.01f, 50.f, 20000.f};
+static float Wheel_3Velocity_PID_Param[7] = {2000.0f, 0.0f, 20.0f, 0.1f, 0.01f, 50.f, 20000.f};
 static float Target_xVelocity_PID_Param[7] = {2.0f, 0.000000f, 0.001f, 0.0f, 0.1f, 0.1f, 10.0f};//速度环
 static float Target_yVelocity_PID_Param[7] = {2.0f, 0.000000f, 0.001f, 0.0f, 0.1f, 0.1f, 10.0f};
 // Chassis follow gimbal control parameters
@@ -84,7 +84,7 @@ void Control_Task(void const *argument)
 		Control_Measure_Update(&Chassis_Info);
 		Control_Target_Update(&Chassis_Info);
 		Control_Chassis_Info_Update(&Chassis_Info);
-
+		USART_Vofa_Justfloat_Transmit(Chassis_Info.Target.Wheel_Velocity[2],Chassis_Info.Measure.Wheel_Velocity[2],0);
 		// 测试用
 		osDelay(1);
 	}
@@ -147,7 +147,7 @@ static void Chassis_Cal(Chassis_Info_Typedef *Chassis_Info){
 			
         // Transform body frame velocities to world frame using gimbal yaw angle
         float delta_angle = -*Chassis_Info->Chassis_Follow_Gimbal_Angle_TM;//*Gimbal_Yaw_Angle_Chassis; //- Control_Gimbal_Info.Measure.Lower_Yaw_IMU_Angle;
-        world_vx = -aver_vx * arm_cos_f32(delta_angle) + aver_vy * arm_sin_f32(delta_angle);
+        world_vx = aver_vx * arm_cos_f32(delta_angle) + aver_vy * arm_sin_f32(delta_angle);
         world_vy = aver_vx * arm_sin_f32(delta_angle) + aver_vy * arm_cos_f32(delta_angle);
 	
 }
@@ -183,8 +183,8 @@ static void Control_Target_Update(Chassis_Info_Typedef *Chassis_Info){      //以
 	    float current_key_speed = (vtm_rc_data.key & KEY_PRESSED_OFFSET_SHIFT) ? 
                               KEY_SHIFT_SPEED_MAX_MAX : KEY_MAX_SPEED_MAX;
    
-		Set_velX = (float)(remote_ctrl.rc.ch[2]) / 660.0f*Chassis_RC_Max_Speed;
-    Set_velY = (float)(remote_ctrl.rc.ch[3]) / 660.0f*Chassis_RC_Max_Speed;
+		Set_velX = (float)-(remote_ctrl.rc.ch[2]) / 660.0f*Chassis_RC_Max_Speed;
+    Set_velY = (float)-(remote_ctrl.rc.ch[3]) / 660.0f*Chassis_RC_Max_Speed;
 
 
 			// 缓降（后续测试幅度，未更改）
@@ -203,12 +203,13 @@ static void Control_Target_Update(Chassis_Info_Typedef *Chassis_Info){      //以
 			Set_velY = Utils_Math_clamp(Set_velY,-KEY_SHIFT_SPEED_MAX_MAX,KEY_SHIFT_SPEED_MAX_MAX);
 			if (Chassis_Info->Type == chassis_follow_gimbal){
             // Normal mode: maintain chassis orientation relative to gimbal
-            Chassis_Info->Target.velTheta = PID_Calculate(&Chassis_Follow_PID, 0, 
+            Chassis_Info->Target.velTheta = -PID_Calculate(&Chassis_Follow_PID, 0, 
                                                                   -*Chassis_Info->Chassis_Follow_Gimbal_Angle_TM);
         }
       else if (Chassis_Info->Type == chassis_mode) {
             // Spin mode: apply constant rotation for evasion
-   					Chassis_Info->Target.velTheta = (float)(remote_ctrl.rc.ch[4]) / 660.0f*Chassis_RC_Max_Speed;
+   					Chassis_Info->Target.velTheta = -(float)(remote_ctrl.rc.ch[4]) / 660.0f*Chassis_RC_Max_Speed;
+							if(fabs(Chassis_Info->Target.velTheta)<0.1)remote_ctrl.rc.ch[4] = 0;
 					    // 旋转控制 (QE)
 						if(vtm_rc_data.key& KEY_PRESSED_OFFSET_E) Chassis_Info->Target.velTheta -= current_key_speed;
 						if(vtm_rc_data.key& KEY_PRESSED_OFFSET_Q) Chassis_Info->Target.velTheta += current_key_speed;
@@ -239,7 +240,7 @@ static void Control_Target_Update(Chassis_Info_Typedef *Chassis_Info){      //以
         
         // Transform input velocities to chassis coordinate frame
         Chassis_Info->Target.velX = Chassis_Gimbal_cos * Target_velX + Chassis_Gimbal_sin * Target_velY;
-        Chassis_Info->Target.velY = -Chassis_Gimbal_sin * Target_velX + Chassis_Gimbal_cos * Target_velY;
+        Chassis_Info->Target.velY = Chassis_Gimbal_sin * Target_velX + Chassis_Gimbal_cos * Target_velY;
         
         // Set rotation behavior based on mode
 //     if ((fabs(Set_velX) > (0.3*Chassis_RC_Max_Speed) || 
@@ -258,17 +259,17 @@ static void Control_Target_Update(Chassis_Info_Typedef *Chassis_Info){      //以
 static void Control_Chassis_Info_Update(Chassis_Info_Typedef *Chassis_Info)
 {
     // Mecanum wheel inverse kinematics: convert chassis velocities to individual wheel velocities
-    Chassis_Info->Target.Wheel_Velocity[0] = Chassis_Info->Target.velX - 
-                                                     Chassis_Info->Target.velY - 
+    Chassis_Info->Target.Wheel_Velocity[0] = Chassis_Info->Target.velX + 
+                                                     Chassis_Info->Target.velY + 
                                                      Chassis_Info->Target.velTheta;
-    Chassis_Info->Target.Wheel_Velocity[1] = Chassis_Info->Target.velX + 
-                                                     Chassis_Info->Target.velY - 
+    Chassis_Info->Target.Wheel_Velocity[1] = -Chassis_Info->Target.velX + 
+                                                     Chassis_Info->Target.velY + 
                                                      Chassis_Info->Target.velTheta;
-    Chassis_Info->Target.Wheel_Velocity[2] = -Chassis_Info->Target.velX + 
-                                                     Chassis_Info->Target.velY - 
+    Chassis_Info->Target.Wheel_Velocity[2] = -Chassis_Info->Target.velX - 
+                                                     Chassis_Info->Target.velY + 
                                                      Chassis_Info->Target.velTheta;
-    Chassis_Info->Target.Wheel_Velocity[3] = -Chassis_Info->Target.velX - 
-                                                     Chassis_Info->Target.velY - 
+    Chassis_Info->Target.Wheel_Velocity[3] = Chassis_Info->Target.velX - 
+                                                     Chassis_Info->Target.velY + 
                                                      Chassis_Info->Target.velTheta;
 		
     // Calculate PID outputs for each wheel

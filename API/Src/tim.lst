@@ -1106,6 +1106,13 @@ TIM1_UP_IRQHandler:
 	str	r0, [r1]
 	.loc	2 324 9                         @ ../Core/Src/tim.c:324:9
 	bl	TriangleWave_Update1ms
+	.loc	2 325 17                        @ ../Core/Src/tim.c:325:17
+	movw	r0, :lower16:recover_time
+	movt	r0, :upper16:recover_time
+	vldr	s0, [r0]
+	vmov.f32	s2, #1.000000e+00
+	vadd.f32	s0, s0, s2
+	vstr	s0, [r0]
 	.loc	2 327 5                         @ ../Core/Src/tim.c:327:5
 	b	.LBB11_2
 .Ltmp91:

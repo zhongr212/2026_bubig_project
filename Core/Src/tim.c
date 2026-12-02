@@ -19,7 +19,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "tim.h"
-
+#include "Magazine_task.h"
 /* USER CODE BEGIN 0 */
 
 volatile uint32_t tim1_ms_count = 0;
@@ -322,7 +322,7 @@ void TIM1_UP_IRQHandler(void)
 
         tim1_ms_count++;
         TriangleWave_Update1ms();
-
+				recover_time++;
         /* 每隔 1 ms 执行的代码 */
     }
 }

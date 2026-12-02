@@ -130,19 +130,8 @@ Control_GIMBAL_Task:
 	ldr	r0, [sp]                        @ 4-byte Reload
 	.loc	2 137 9                         @ ../Task/Src/Control_Gaimbal_Task.c:137:9
 	bl	Control_Gimbal_Info_Update
-	ldr	r0, [sp]                        @ 4-byte Reload
-	.loc	2 138 62                        @ ../Task/Src/Control_Gaimbal_Task.c:138:62
-	vldr	s0, [r0, #4]
-	.loc	2 138 100 is_stmt 0             @ ../Task/Src/Control_Gaimbal_Task.c:138:100
-	vldr	s1, [r0, #24]
-	.loc	2 138 134                       @ ../Task/Src/Control_Gaimbal_Task.c:138:134
-	movw	r0, :lower16:Pitch_Velocity_PID
-	movt	r0, :upper16:Pitch_Velocity_PID
-	vldr	s2, [r0, #52]
-	.loc	2 138 5                         @ ../Task/Src/Control_Gaimbal_Task.c:138:5
-	bl	USART_Vofa_Justfloat_Transmit
 	movs	r0, #1
-	.loc	2 139 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:139:9
+	.loc	2 139 9                         @ ../Task/Src/Control_Gaimbal_Task.c:139:9
 	bl	osDelay
 .Ltmp2:
 	.loc	2 129 5                         @ ../Task/Src/Control_Gaimbal_Task.c:129:5
@@ -384,11 +373,11 @@ Control_Measure_Update:
 	str	r1, [r2, #40]
 	.loc	2 193 77 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:193:77
 	vldr	s0, [r0, #56]
-	.loc	2 193 85 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:193:85
+	.loc	2 193 84 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:193:84
 	movw	r0, :lower16:Yaw_MidPoint_MotorAngle
 	movt	r0, :upper16:Yaw_MidPoint_MotorAngle
 	vldr	s2, [r0]
-	.loc	2 193 83                        @ ../Task/Src/Control_Gaimbal_Task.c:193:83
+	.loc	2 193 82                        @ ../Task/Src/Control_Gaimbal_Task.c:193:82
 	vsub.f32	s0, s0, s2
 	.loc	2 193 5                         @ ../Task/Src/Control_Gaimbal_Task.c:193:5
 	ldr	r0, [sp, #12]
@@ -501,15 +490,15 @@ Control_Measure_Update:
 .LCPI2_0:
 	.long	0x43340000                      @ float 180
 .LCPI2_1:
-	.long	0x40490fdb                      @ float 3.14159274
+	.long	0x40490fd0                      @ float 3.14159012
 .LCPI2_2:
 	.long	0x42700000                      @ float 60
 .LCPI2_3:
-	.long	0xc0490fdb                      @ float -3.14159274
+	.long	0xc0490fd0                      @ float -3.14159012
 .LCPI2_4:
-	.long	0x40c90fdb                      @ float 6.28318548
+	.long	0x40c90fd0                      @ float 6.28318023
 .LCPI2_5:
-	.long	0xc0c90fdb                      @ float -6.28318548
+	.long	0xc0c90fd0                      @ float -6.28318023
 .Lfunc_end2:
 	.size	Control_Measure_Update, .Lfunc_end2-Control_Measure_Update
 	.cfi_endproc
@@ -523,7 +512,7 @@ Control_Measure_Update:
 	.thumb_func
 Control_Mode_Update:
 .Lfunc_begin3:
-	.loc	2 262 0 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:262:0
+	.loc	2 263 0 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:263:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
@@ -532,63 +521,63 @@ Control_Mode_Update:
 	.cfi_def_cfa_offset 4
 	str	r0, [sp]
 .Ltmp10:
-	.loc	2 266 9 prologue_end            @ ../Task/Src/Control_Gaimbal_Task.c:266:9
+	.loc	2 267 9 prologue_end            @ ../Task/Src/Control_Gaimbal_Task.c:267:9
 	movw	r0, :lower16:remote_ctrl
 	movt	r0, :upper16:remote_ctrl
 	ldrb	r0, [r0, #10]
 .Ltmp11:
-	.loc	2 266 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:266:9
+	.loc	2 267 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:267:9
 	cmp	r0, #2
 	bne	.LBB3_2
 	b	.LBB3_1
 .LBB3_1:
 .Ltmp12:
-	.loc	2 268 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:268:9
+	.loc	2 269 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:269:9
 	ldr	r1, [sp]
 	movs	r0, #2
-	.loc	2 268 35 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:268:35
+	.loc	2 269 35 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:269:35
 	strb.w	r0, [r1, #72]
-	.loc	2 269 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:269:5
+	.loc	2 270 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:270:5
 	b	.LBB3_8
 .Ltmp13:
 .LBB3_2:
-	.loc	2 270 14                        @ ../Task/Src/Control_Gaimbal_Task.c:270:14
+	.loc	2 271 14                        @ ../Task/Src/Control_Gaimbal_Task.c:271:14
 	movw	r0, :lower16:remote_ctrl
 	movt	r0, :upper16:remote_ctrl
 	ldrb	r0, [r0, #10]
 .Ltmp14:
-	.loc	2 270 14 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:270:14
+	.loc	2 271 14 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:271:14
 	cmp	r0, #3
 	bne	.LBB3_4
 	b	.LBB3_3
 .LBB3_3:
 .Ltmp15:
-	.loc	2 272 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:272:9
+	.loc	2 273 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:273:9
 	ldr	r1, [sp]
 	movs	r0, #3
-	.loc	2 272 35 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:272:35
+	.loc	2 273 35 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:273:35
 	strb.w	r0, [r1, #72]
-	.loc	2 273 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:273:5
+	.loc	2 274 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:274:5
 	b	.LBB3_7
 .Ltmp16:
 .LBB3_4:
-	.loc	2 274 14                        @ ../Task/Src/Control_Gaimbal_Task.c:274:14
+	.loc	2 275 14                        @ ../Task/Src/Control_Gaimbal_Task.c:275:14
 	movw	r0, :lower16:remote_ctrl
 	movt	r0, :upper16:remote_ctrl
 	ldrb	r0, [r0, #10]
 .Ltmp17:
-	.loc	2 274 14 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:274:14
+	.loc	2 275 14 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:275:14
 	cmp	r0, #1
 	bne	.LBB3_6
 	b	.LBB3_5
 .LBB3_5:
 .Ltmp18:
-	.loc	2 276 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:276:9
+	.loc	2 277 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:277:9
 	ldr	r1, [sp]
 	movs	r0, #1
-	.loc	2 276 35 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:276:35
+	.loc	2 277 35 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:277:35
 	strb.w	r0, [r1, #72]
-	.loc	2 277 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:277:5
+	.loc	2 278 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:278:5
 	b	.LBB3_6
 .Ltmp19:
 .LBB3_6:
@@ -597,15 +586,15 @@ Control_Mode_Update:
 .LBB3_7:
 	b	.LBB3_8
 .LBB3_8:
-	.loc	2 280 25 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:280:25
+	.loc	2 281 25 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:281:25
 	movw	r0, :lower16:remote_ctrl
 	movt	r0, :upper16:remote_ctrl
 	ldrb	r0, [r0, #10]
-	.loc	2 280 23 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:280:23
+	.loc	2 281 23 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:281:23
 	movw	r1, :lower16:Control_Mode_Update.last_remote_value
 	movt	r1, :upper16:Control_Mode_Update.last_remote_value
 	strb	r0, [r1]
-	.loc	2 284 1 epilogue_begin is_stmt 1 @ ../Task/Src/Control_Gaimbal_Task.c:284:1
+	.loc	2 285 1 epilogue_begin is_stmt 1 @ ../Task/Src/Control_Gaimbal_Task.c:285:1
 	add	sp, #4
 	bx	lr
 .Ltmp20:
@@ -631,13 +620,13 @@ Control_Target_Update:
 	.cfi_def_cfa_offset 8
 	.cfi_offset lr, -4
 	.cfi_offset r7, -8
-	.pad	#8
-	sub	sp, #8
-	.cfi_def_cfa_offset 16
-	str	r0, [sp, #4]
+	.pad	#16
+	sub	sp, #16
+	.cfi_def_cfa_offset 24
+	str	r0, [sp, #12]
 .Ltmp21:
 	.loc	2 217 9 prologue_end            @ ../Task/Src/Control_Gaimbal_Task.c:217:9
-	ldr	r0, [sp, #4]
+	ldr	r0, [sp, #12]
 	.loc	2 217 30 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:217:30
 	ldrb.w	r0, [r0, #72]
 .Ltmp22:
@@ -648,364 +637,387 @@ Control_Target_Update:
 .LBB4_1:
 .Ltmp23:
 	.loc	2 220 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:220:9
-	ldr	r1, [sp, #4]
+	ldr	r1, [sp, #12]
 	movs	r0, #0
 	.loc	2 220 49 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:220:49
 	str	r0, [r1, #16]
 	.loc	2 221 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:221:9
-	ldr	r1, [sp, #4]
+	ldr	r1, [sp, #12]
 	.loc	2 221 47 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:221:47
 	str	r0, [r1, #4]
 	.loc	2 222 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:222:5
-	b	.LBB4_22
+	b	.LBB4_26
 .Ltmp24:
 .LBB4_2:
 	.loc	2 224 14                        @ ../Task/Src/Control_Gaimbal_Task.c:224:14
-	ldr	r0, [sp, #4]
+	ldr	r0, [sp, #12]
 	.loc	2 224 35 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:224:35
 	ldrb.w	r0, [r0, #72]
 .Ltmp25:
 	.loc	2 224 14                        @ ../Task/Src/Control_Gaimbal_Task.c:224:14
 	cmp	r0, #1
-	bne.w	.LBB4_11
+	bne.w	.LBB4_15
 	b	.LBB4_3
 .LBB4_3:
 .Ltmp26:
 	.loc	2 227 35 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:227:35
 	movw	r0, :lower16:vtm_rc_data
 	movt	r0, :upper16:vtm_rc_data
-	ldrsh.w	r1, [r0, #18]
+	ldrsh.w	r0, [r0, #18]
 	.loc	2 227 17 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:227:17
-	vmov	s0, r1
+	vmov	s0, r0
 	vcvt.f32.s32	s0, s0
-	vldr	s4, .LCPI4_0
+	vldr	s2, .LCPI4_0
 	.loc	2 227 36                        @ ../Task/Src/Control_Gaimbal_Task.c:227:36
-	vmul.f32	s0, s0, s4
+	vmul.f32	s0, s0, s2
 	.loc	2 227 15                        @ ../Task/Src/Control_Gaimbal_Task.c:227:15
-	vstr	s0, [sp]
+	vstr	s0, [sp, #8]
 	.loc	2 229 51 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:229:51
-	movw	r1, :lower16:remote_ctrl
-	movt	r1, :upper16:remote_ctrl
-	ldrsh.w	r2, [r1, #2]
-	vmov	s0, r2
+	movw	r0, :lower16:remote_ctrl
+	movt	r0, :upper16:remote_ctrl
+	ldrsh.w	r1, [r0, #2]
+	vmov	s0, r1
 	vcvt.f32.s32	s0, s0
 	vldr	s2, .LCPI4_1
 	.loc	2 229 72 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:229:72
 	vmul.f32	s0, s0, s2
 	.loc	2 229 9                         @ ../Task/Src/Control_Gaimbal_Task.c:229:9
-	ldr	r2, [sp, #4]
+	ldr	r1, [sp, #12]
 	.loc	2 229 49                        @ ../Task/Src/Control_Gaimbal_Task.c:229:49
-	vstr	s0, [r2, #16]
+	vstr	s0, [r1, #16]
 	.loc	2 230 48 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:230:48
-	vldr	s2, [sp]
+	vldr	s2, [sp, #8]
 	.loc	2 230 5 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:230:5
-	ldr	r2, [sp, #4]
+	ldr	r1, [sp, #12]
 	.loc	2 230 45                        @ ../Task/Src/Control_Gaimbal_Task.c:230:45
-	vldr	s0, [r2, #16]
+	vldr	s0, [r1, #16]
 	vadd.f32	s0, s0, s2
-	vstr	s0, [r2, #16]
-	.loc	2 231 49 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:231:49
-	ldrsh.w	r1, [r1]
-	vmov	s0, r1
-	vcvt.f32.s32	s0, s0
-	.loc	2 231 103 is_stmt 0             @ ../Task/Src/Control_Gaimbal_Task.c:231:103
-	ldrsh.w	r0, [r0, #16]
-	.loc	2 231 85                        @ ../Task/Src/Control_Gaimbal_Task.c:231:85
-	vmov	s2, r0
-	vcvt.f32.s32	s2, s2
-	.loc	2 231 105                       @ ../Task/Src/Control_Gaimbal_Task.c:231:105
-	vmul.f32	s2, s2, s4
-	vldr	s4, .LCPI4_2
-	.loc	2 231 83                        @ ../Task/Src/Control_Gaimbal_Task.c:231:83
-	vfma.f32	s2, s0, s4
-	.loc	2 231 9                         @ ../Task/Src/Control_Gaimbal_Task.c:231:9
-	ldr	r0, [sp, #4]
-	.loc	2 231 47                        @ ../Task/Src/Control_Gaimbal_Task.c:231:47
-	vldr	s0, [r0, #4]
-	vadd.f32	s0, s0, s2
-	vstr	s0, [r0, #4]
-	.loc	2 233 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:233:5
-	b	.LBB4_4
-.LBB4_4:
+	vstr	s0, [r1, #16]
 .Ltmp27:
-	.loc	2 233 5 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:233:5
-	ldr	r0, [sp, #4]
-	vldr	s0, [r0, #16]
-	movw	r0, :lower16:Pitch_LimitMax_Angle
-	movt	r0, :upper16:Pitch_LimitMax_Angle
-	vldr	s2, [r0]
-.Ltmp28:
-	.loc	2 233 5                         @ ../Task/Src/Control_Gaimbal_Task.c:233:5
-	vcmp.f32	s0, s2
-	vmrs	APSR_nzcv, fpscr
-	ble	.LBB4_6
-	b	.LBB4_5
+	.loc	2 231 11 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:231:11
+	ldrsh.w	r0, [r0]
+	.loc	2 231 7 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:231:7
+	str	r0, [sp]                        @ 4-byte Spill
+	cmp	r0, #0
+	str	r0, [sp, #4]                    @ 4-byte Spill
+	bpl	.LBB4_5
+@ %bb.4:
+	ldr	r0, [sp]                        @ 4-byte Reload
+	rsbs	r0, r0, #0
+	str	r0, [sp, #4]                    @ 4-byte Spill
 .LBB4_5:
+	ldr	r0, [sp, #4]                    @ 4-byte Reload
+.Ltmp28:
+	.loc	2 231 7                         @ ../Task/Src/Control_Gaimbal_Task.c:231:7
+	cmp	r0, #9
+	bgt	.LBB4_7
+	b	.LBB4_6
+.LBB4_6:
 .Ltmp29:
-	.loc	2 233 5                         @ ../Task/Src/Control_Gaimbal_Task.c:233:5
+	.loc	2 231 57                        @ ../Task/Src/Control_Gaimbal_Task.c:231:57
+	movw	r1, :lower16:remote_ctrl
+	movt	r1, :upper16:remote_ctrl
+	movs	r0, #0
+	strh	r0, [r1]
+	.loc	2 231 36                        @ ../Task/Src/Control_Gaimbal_Task.c:231:36
+	b	.LBB4_7
+.Ltmp30:
+.LBB4_7:
+	.loc	2 232 49 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:232:49
+	movw	r0, :lower16:remote_ctrl
+	movt	r0, :upper16:remote_ctrl
+	ldrsh.w	r0, [r0]
+	vmov	s0, r0
+	vcvt.f32.s32	s2, s0
+	.loc	2 232 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:232:9
+	ldr	r0, [sp, #12]
+	.loc	2 232 47                        @ ../Task/Src/Control_Gaimbal_Task.c:232:47
+	vldr	s0, [r0, #4]
+	vldr	s4, .LCPI4_2
+	vfma.f32	s0, s2, s4
+	vstr	s0, [r0, #4]
+	.loc	2 234 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:234:5
+	b	.LBB4_8
+.LBB4_8:
+.Ltmp31:
+	.loc	2 234 5 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:234:5
+	ldr	r0, [sp, #12]
+	vldr	s0, [r0, #16]
 	movw	r0, :lower16:Pitch_LimitMax_Angle
 	movt	r0, :upper16:Pitch_LimitMax_Angle
-	ldr	r0, [r0]
-	ldr	r1, [sp, #4]
-	str	r0, [r1, #16]
-	b	.LBB4_9
-.Ltmp30:
-.LBB4_6:
-	.loc	2 233 5                         @ ../Task/Src/Control_Gaimbal_Task.c:233:5
-	ldr	r0, [sp, #4]
-	vldr	s0, [r0, #16]
-	movw	r0, :lower16:Pitch_LimitMin_Angle
-	movt	r0, :upper16:Pitch_LimitMin_Angle
 	vldr	s2, [r0]
-.Ltmp31:
-	.loc	2 233 5                         @ ../Task/Src/Control_Gaimbal_Task.c:233:5
+.Ltmp32:
+	.loc	2 234 5                         @ ../Task/Src/Control_Gaimbal_Task.c:234:5
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
-	bge	.LBB4_8
-	b	.LBB4_7
-.LBB4_7:
-.Ltmp32:
-	.loc	2 233 5                         @ ../Task/Src/Control_Gaimbal_Task.c:233:5
-	movw	r0, :lower16:Pitch_LimitMin_Angle
-	movt	r0, :upper16:Pitch_LimitMin_Angle
-	ldr	r0, [r0]
-	ldr	r1, [sp, #4]
-	str	r0, [r1, #16]
-	b	.LBB4_8
-.Ltmp33:
-.LBB4_8:
-	.loc	2 0 5                           @ ../Task/Src/Control_Gaimbal_Task.c:0:5
+	ble	.LBB4_10
 	b	.LBB4_9
 .LBB4_9:
-	.loc	2 233 5                         @ ../Task/Src/Control_Gaimbal_Task.c:233:5
-	b	.LBB4_10
+.Ltmp33:
+	.loc	2 234 5                         @ ../Task/Src/Control_Gaimbal_Task.c:234:5
+	movw	r0, :lower16:Pitch_LimitMax_Angle
+	movt	r0, :upper16:Pitch_LimitMax_Angle
+	ldr	r0, [r0]
+	ldr	r1, [sp, #12]
+	str	r0, [r1, #16]
+	b	.LBB4_13
 .Ltmp34:
 .LBB4_10:
-	.loc	2 234 30 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:234:30
-	ldr	r0, [sp, #4]
-	.loc	2 234 58 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:234:58
+	.loc	2 234 5                         @ ../Task/Src/Control_Gaimbal_Task.c:234:5
+	ldr	r0, [sp, #12]
+	vldr	s0, [r0, #16]
+	movw	r0, :lower16:Pitch_LimitMin_Angle
+	movt	r0, :upper16:Pitch_LimitMin_Angle
+	vldr	s2, [r0]
+.Ltmp35:
+	.loc	2 234 5                         @ ../Task/Src/Control_Gaimbal_Task.c:234:5
+	vcmp.f32	s0, s2
+	vmrs	APSR_nzcv, fpscr
+	bge	.LBB4_12
+	b	.LBB4_11
+.LBB4_11:
+.Ltmp36:
+	.loc	2 234 5                         @ ../Task/Src/Control_Gaimbal_Task.c:234:5
+	movw	r0, :lower16:Pitch_LimitMin_Angle
+	movt	r0, :upper16:Pitch_LimitMin_Angle
+	ldr	r0, [r0]
+	ldr	r1, [sp, #12]
+	str	r0, [r1, #16]
+	b	.LBB4_12
+.Ltmp37:
+.LBB4_12:
+	.loc	2 0 5                           @ ../Task/Src/Control_Gaimbal_Task.c:0:5
+	b	.LBB4_13
+.LBB4_13:
+	.loc	2 234 5                         @ ../Task/Src/Control_Gaimbal_Task.c:234:5
+	b	.LBB4_14
+.Ltmp38:
+.LBB4_14:
+	.loc	2 235 30 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:235:30
+	ldr	r0, [sp, #12]
+	.loc	2 235 58 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:235:58
 	ldr	r0, [r0, #4]
-	.loc	2 234 28                        @ ../Task/Src/Control_Gaimbal_Task.c:234:28
+	.loc	2 235 28                        @ ../Task/Src/Control_Gaimbal_Task.c:235:28
 	movw	r1, :lower16:SMC_control_yaw
 	movt	r1, :upper16:SMC_control_yaw
 	str	r0, [r1, #12]
-	.loc	2 235 32 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:235:32
-	ldr	r0, [sp, #4]
-	.loc	2 235 60 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:235:60
+	.loc	2 236 32 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:236:32
+	ldr	r0, [sp, #12]
+	.loc	2 236 60 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:236:60
 	ldr	r0, [r0, #16]
-	.loc	2 235 30                        @ ../Task/Src/Control_Gaimbal_Task.c:235:30
+	.loc	2 236 30                        @ ../Task/Src/Control_Gaimbal_Task.c:236:30
 	movw	r1, :lower16:SMC_control_pitch
 	movt	r1, :upper16:SMC_control_pitch
 	str	r0, [r1, #12]
-	.loc	2 236 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:236:5
-	b	.LBB4_21
-.Ltmp35:
-.LBB4_11:
-	.loc	2 237 11                        @ ../Task/Src/Control_Gaimbal_Task.c:237:11
-	ldr	r0, [sp, #4]
-	.loc	2 237 32 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:237:32
+	.loc	2 237 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:237:5
+	b	.LBB4_25
+.Ltmp39:
+.LBB4_15:
+	.loc	2 238 11                        @ ../Task/Src/Control_Gaimbal_Task.c:238:11
+	ldr	r0, [sp, #12]
+	.loc	2 238 32 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:238:32
 	ldrb.w	r0, [r0, #72]
-.Ltmp36:
-	.loc	2 237 11                        @ ../Task/Src/Control_Gaimbal_Task.c:237:11
+.Ltmp40:
+	.loc	2 238 11                        @ ../Task/Src/Control_Gaimbal_Task.c:238:11
 	cmp	r0, #3
-	bne	.LBB4_20
-	b	.LBB4_12
-.LBB4_12:
-.Ltmp37:
-	.loc	2 239 45 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:239:45
-	ldr	r1, [sp, #4]
-	.loc	2 239 77 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:239:77
+	bne	.LBB4_24
+	b	.LBB4_16
+.LBB4_16:
+.Ltmp41:
+	.loc	2 240 45 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:240:45
+	ldr	r1, [sp, #12]
+	.loc	2 240 77 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:240:77
 	ldr	r0, [r1, #60]
-	.loc	2 239 43                        @ ../Task/Src/Control_Gaimbal_Task.c:239:43
+	.loc	2 240 43                        @ ../Task/Src/Control_Gaimbal_Task.c:240:43
 	str	r0, [r1, #16]
-	.loc	2 240 47 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:240:47
-	ldr	r1, [sp, #4]
-	.loc	2 240 79 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:240:79
+	.loc	2 241 47 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:241:47
+	ldr	r1, [sp, #12]
+	.loc	2 241 79 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:241:79
 	ldr	r0, [r1, #64]
-	.loc	2 240 46                        @ ../Task/Src/Control_Gaimbal_Task.c:240:46
+	.loc	2 241 46                        @ ../Task/Src/Control_Gaimbal_Task.c:241:46
 	str	r0, [r1, #12]
-	.loc	2 241 82 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:241:82
-	ldr	r0, [sp, #4]
-	.loc	2 241 114 is_stmt 0             @ ../Task/Src/Control_Gaimbal_Task.c:241:114
+	.loc	2 242 82 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:242:82
+	ldr	r0, [sp, #12]
+	.loc	2 242 114 is_stmt 0             @ ../Task/Src/Control_Gaimbal_Task.c:242:114
 	vldr	s0, [r0, #68]
-	.loc	2 241 51                        @ ../Task/Src/Control_Gaimbal_Task.c:241:51
+	.loc	2 242 51                        @ ../Task/Src/Control_Gaimbal_Task.c:242:51
 	movw	r0, :lower16:kfp_pitch_accel
 	movt	r0, :upper16:kfp_pitch_accel
 	bl	KalmanFilter
-	.loc	2 241 3                         @ ../Task/Src/Control_Gaimbal_Task.c:241:3
-	ldr	r0, [sp, #4]
-	.loc	2 241 50                        @ ../Task/Src/Control_Gaimbal_Task.c:241:50
+	.loc	2 242 3                         @ ../Task/Src/Control_Gaimbal_Task.c:242:3
+	ldr	r0, [sp, #12]
+	.loc	2 242 50                        @ ../Task/Src/Control_Gaimbal_Task.c:242:50
 	vstr	s0, [r0, #20]
-	.loc	2 242 43 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:242:43
-	ldr	r1, [sp, #4]
-	.loc	2 242 75 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:242:75
+	.loc	2 243 43 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:243:43
+	ldr	r1, [sp, #12]
+	.loc	2 243 75 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:243:75
 	ldr	r0, [r1, #48]
-	.loc	2 242 41                        @ ../Task/Src/Control_Gaimbal_Task.c:242:41
+	.loc	2 243 41                        @ ../Task/Src/Control_Gaimbal_Task.c:243:41
 	str	r0, [r1, #4]
-	.loc	2 243 45 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:243:45
-	ldr	r1, [sp, #4]
-	.loc	2 243 77 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:243:77
+	.loc	2 244 45 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:244:45
+	ldr	r1, [sp, #12]
+	.loc	2 244 77 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:244:77
 	ldr	r0, [r1, #52]
-	.loc	2 243 44                        @ ../Task/Src/Control_Gaimbal_Task.c:243:44
+	.loc	2 244 44                        @ ../Task/Src/Control_Gaimbal_Task.c:244:44
 	str	r0, [r1]
-	.loc	2 244 78 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:244:78
-	ldr	r0, [sp, #4]
-	.loc	2 244 110 is_stmt 0             @ ../Task/Src/Control_Gaimbal_Task.c:244:110
+	.loc	2 245 78 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:245:78
+	ldr	r0, [sp, #12]
+	.loc	2 245 110 is_stmt 0             @ ../Task/Src/Control_Gaimbal_Task.c:245:110
 	vldr	s0, [r0, #56]
-	.loc	2 244 49                        @ ../Task/Src/Control_Gaimbal_Task.c:244:49
+	.loc	2 245 49                        @ ../Task/Src/Control_Gaimbal_Task.c:245:49
 	movw	r0, :lower16:kfp_yaw_accel
 	movt	r0, :upper16:kfp_yaw_accel
 	bl	KalmanFilter
-	.loc	2 244 3                         @ ../Task/Src/Control_Gaimbal_Task.c:244:3
-	ldr	r0, [sp, #4]
-	.loc	2 244 48                        @ ../Task/Src/Control_Gaimbal_Task.c:244:48
+	.loc	2 245 3                         @ ../Task/Src/Control_Gaimbal_Task.c:245:3
+	ldr	r0, [sp, #12]
+	.loc	2 245 48                        @ ../Task/Src/Control_Gaimbal_Task.c:245:48
 	vstr	s0, [r0, #8]
-	.loc	2 245 3 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:245:3
-	b	.LBB4_13
-.LBB4_13:
-.Ltmp38:
-	.loc	2 245 3 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:245:3
-	ldr	r0, [sp, #4]
-	vldr	s0, [r0, #16]
-	movw	r0, :lower16:Pitch_LimitMax_Angle
-	movt	r0, :upper16:Pitch_LimitMax_Angle
-	vldr	s2, [r0]
-.Ltmp39:
-	.loc	2 245 3                         @ ../Task/Src/Control_Gaimbal_Task.c:245:3
-	vcmp.f32	s0, s2
-	vmrs	APSR_nzcv, fpscr
-	ble	.LBB4_15
-	b	.LBB4_14
-.LBB4_14:
-.Ltmp40:
-	.loc	2 245 3                         @ ../Task/Src/Control_Gaimbal_Task.c:245:3
-	movw	r0, :lower16:Pitch_LimitMax_Angle
-	movt	r0, :upper16:Pitch_LimitMax_Angle
-	ldr	r0, [r0]
-	ldr	r1, [sp, #4]
-	str	r0, [r1, #16]
-	b	.LBB4_18
-.Ltmp41:
-.LBB4_15:
-	.loc	2 245 3                         @ ../Task/Src/Control_Gaimbal_Task.c:245:3
-	ldr	r0, [sp, #4]
-	vldr	s0, [r0, #16]
-	movw	r0, :lower16:Pitch_LimitMin_Angle
-	movt	r0, :upper16:Pitch_LimitMin_Angle
-	vldr	s2, [r0]
-.Ltmp42:
-	.loc	2 245 3                         @ ../Task/Src/Control_Gaimbal_Task.c:245:3
-	vcmp.f32	s0, s2
-	vmrs	APSR_nzcv, fpscr
-	bge	.LBB4_17
-	b	.LBB4_16
-.LBB4_16:
-.Ltmp43:
-	.loc	2 245 3                         @ ../Task/Src/Control_Gaimbal_Task.c:245:3
-	movw	r0, :lower16:Pitch_LimitMin_Angle
-	movt	r0, :upper16:Pitch_LimitMin_Angle
-	ldr	r0, [r0]
-	ldr	r1, [sp, #4]
-	str	r0, [r1, #16]
+	.loc	2 246 3 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:246:3
 	b	.LBB4_17
-.Ltmp44:
 .LBB4_17:
-	.loc	2 0 3                           @ ../Task/Src/Control_Gaimbal_Task.c:0:3
+.Ltmp42:
+	.loc	2 246 3 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:246:3
+	ldr	r0, [sp, #12]
+	vldr	s0, [r0, #16]
+	movw	r0, :lower16:Pitch_LimitMax_Angle
+	movt	r0, :upper16:Pitch_LimitMax_Angle
+	vldr	s2, [r0]
+.Ltmp43:
+	.loc	2 246 3                         @ ../Task/Src/Control_Gaimbal_Task.c:246:3
+	vcmp.f32	s0, s2
+	vmrs	APSR_nzcv, fpscr
+	ble	.LBB4_19
 	b	.LBB4_18
 .LBB4_18:
-	.loc	2 245 3                         @ ../Task/Src/Control_Gaimbal_Task.c:245:3
-	b	.LBB4_19
+.Ltmp44:
+	.loc	2 246 3                         @ ../Task/Src/Control_Gaimbal_Task.c:246:3
+	movw	r0, :lower16:Pitch_LimitMax_Angle
+	movt	r0, :upper16:Pitch_LimitMax_Angle
+	ldr	r0, [r0]
+	ldr	r1, [sp, #12]
+	str	r0, [r1, #16]
+	b	.LBB4_22
 .Ltmp45:
 .LBB4_19:
-	.loc	2 246 30 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:246:30
-	ldr	r0, [sp, #4]
-	.loc	2 246 58 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:246:58
+	.loc	2 246 3                         @ ../Task/Src/Control_Gaimbal_Task.c:246:3
+	ldr	r0, [sp, #12]
+	vldr	s0, [r0, #16]
+	movw	r0, :lower16:Pitch_LimitMin_Angle
+	movt	r0, :upper16:Pitch_LimitMin_Angle
+	vldr	s2, [r0]
+.Ltmp46:
+	.loc	2 246 3                         @ ../Task/Src/Control_Gaimbal_Task.c:246:3
+	vcmp.f32	s0, s2
+	vmrs	APSR_nzcv, fpscr
+	bge	.LBB4_21
+	b	.LBB4_20
+.LBB4_20:
+.Ltmp47:
+	.loc	2 246 3                         @ ../Task/Src/Control_Gaimbal_Task.c:246:3
+	movw	r0, :lower16:Pitch_LimitMin_Angle
+	movt	r0, :upper16:Pitch_LimitMin_Angle
+	ldr	r0, [r0]
+	ldr	r1, [sp, #12]
+	str	r0, [r1, #16]
+	b	.LBB4_21
+.Ltmp48:
+.LBB4_21:
+	.loc	2 0 3                           @ ../Task/Src/Control_Gaimbal_Task.c:0:3
+	b	.LBB4_22
+.LBB4_22:
+	.loc	2 246 3                         @ ../Task/Src/Control_Gaimbal_Task.c:246:3
+	b	.LBB4_23
+.Ltmp49:
+.LBB4_23:
+	.loc	2 247 30 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:247:30
+	ldr	r0, [sp, #12]
+	.loc	2 247 58 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:247:58
 	ldr	r0, [r0, #4]
-	.loc	2 246 28                        @ ../Task/Src/Control_Gaimbal_Task.c:246:28
+	.loc	2 247 28                        @ ../Task/Src/Control_Gaimbal_Task.c:247:28
 	movw	r1, :lower16:SMC_control_yaw_t
 	movt	r1, :upper16:SMC_control_yaw_t
 	str	r0, [r1, #12]
-	.loc	2 247 30 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:247:30
-	ldr	r0, [sp, #4]
-	.loc	2 247 58 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:247:58
+	.loc	2 248 30 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:248:30
+	ldr	r0, [sp, #12]
+	.loc	2 248 58 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:248:58
 	ldr	r0, [r0, #16]
-	.loc	2 247 28                        @ ../Task/Src/Control_Gaimbal_Task.c:247:28
+	.loc	2 248 28                        @ ../Task/Src/Control_Gaimbal_Task.c:248:28
 	movw	r1, :lower16:SMC_control_pitch
 	movt	r1, :upper16:SMC_control_pitch
 	str	r0, [r1, #12]
-	.loc	2 248 3 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:248:3
-	b	.LBB4_20
-.Ltmp46:
-.LBB4_20:
+	.loc	2 249 3 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:249:3
+	b	.LBB4_24
+.Ltmp50:
+.LBB4_24:
 	.loc	2 0 3 is_stmt 0                 @ ../Task/Src/Control_Gaimbal_Task.c:0:3
-	b	.LBB4_21
-.LBB4_21:
-	b	.LBB4_22
-.LBB4_22:
-	.loc	2 250 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:250:5
-	b	.LBB4_23
-.LBB4_23:                               @ =>This Inner Loop Header: Depth=1
-	.loc	2 250 12 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:250:12
-	ldr	r0, [sp, #4]
-	.loc	2 250 40                        @ ../Task/Src/Control_Gaimbal_Task.c:250:40
+	b	.LBB4_25
+.LBB4_25:
+	b	.LBB4_26
+.LBB4_26:
+	.loc	2 251 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:251:5
+	b	.LBB4_27
+.LBB4_27:                               @ =>This Inner Loop Header: Depth=1
+	.loc	2 251 12 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:251:12
+	ldr	r0, [sp, #12]
+	.loc	2 251 40                        @ ../Task/Src/Control_Gaimbal_Task.c:251:40
 	vldr	s0, [r0, #4]
 	vldr	s2, .LCPI4_3
-	.loc	2 250 5                         @ ../Task/Src/Control_Gaimbal_Task.c:250:5
+	.loc	2 251 5                         @ ../Task/Src/Control_Gaimbal_Task.c:251:5
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
-	ble	.LBB4_25
-	b	.LBB4_24
-.LBB4_24:                               @   in Loop: Header=BB4_23 Depth=1
-	.loc	2 250 56                        @ ../Task/Src/Control_Gaimbal_Task.c:250:56
-	ldr	r0, [sp, #4]
-	.loc	2 250 94                        @ ../Task/Src/Control_Gaimbal_Task.c:250:94
+	ble	.LBB4_29
+	b	.LBB4_28
+.LBB4_28:                               @   in Loop: Header=BB4_27 Depth=1
+	.loc	2 251 56                        @ ../Task/Src/Control_Gaimbal_Task.c:251:56
+	ldr	r0, [sp, #12]
+	.loc	2 251 94                        @ ../Task/Src/Control_Gaimbal_Task.c:251:94
 	vldr	s0, [r0, #4]
 	vldr	s2, .LCPI4_6
 	vadd.f32	s0, s0, s2
 	vstr	s0, [r0, #4]
-	.loc	2 250 5                         @ ../Task/Src/Control_Gaimbal_Task.c:250:5
-	b	.LBB4_23
-.LBB4_25:
-	.loc	2 251 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:251:5
-	b	.LBB4_26
-.LBB4_26:                               @ =>This Inner Loop Header: Depth=1
-	.loc	2 251 12 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:251:12
-	ldr	r0, [sp, #4]
-	.loc	2 251 40                        @ ../Task/Src/Control_Gaimbal_Task.c:251:40
+	.loc	2 251 5                         @ ../Task/Src/Control_Gaimbal_Task.c:251:5
+	b	.LBB4_27
+.LBB4_29:
+	.loc	2 252 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:252:5
+	b	.LBB4_30
+.LBB4_30:                               @ =>This Inner Loop Header: Depth=1
+	.loc	2 252 12 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:252:12
+	ldr	r0, [sp, #12]
+	.loc	2 252 40                        @ ../Task/Src/Control_Gaimbal_Task.c:252:40
 	vldr	s0, [r0, #4]
 	vldr	s2, .LCPI4_4
-	.loc	2 251 5                         @ ../Task/Src/Control_Gaimbal_Task.c:251:5
+	.loc	2 252 5                         @ ../Task/Src/Control_Gaimbal_Task.c:252:5
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
-	bge	.LBB4_28
-	b	.LBB4_27
-.LBB4_27:                               @   in Loop: Header=BB4_26 Depth=1
-	.loc	2 251 57                        @ ../Task/Src/Control_Gaimbal_Task.c:251:57
-	ldr	r0, [sp, #4]
-	.loc	2 251 95                        @ ../Task/Src/Control_Gaimbal_Task.c:251:95
+	bge	.LBB4_32
+	b	.LBB4_31
+.LBB4_31:                               @   in Loop: Header=BB4_30 Depth=1
+	.loc	2 252 57                        @ ../Task/Src/Control_Gaimbal_Task.c:252:57
+	ldr	r0, [sp, #12]
+	.loc	2 252 95                        @ ../Task/Src/Control_Gaimbal_Task.c:252:95
 	vldr	s0, [r0, #4]
 	vldr	s2, .LCPI4_5
 	vadd.f32	s0, s0, s2
 	vstr	s0, [r0, #4]
-	.loc	2 251 5                         @ ../Task/Src/Control_Gaimbal_Task.c:251:5
-	b	.LBB4_26
-.LBB4_28:
-	.loc	2 253 17 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:253:17
-	ldr	r0, [sp, #4]
-	.loc	2 253 38 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:253:38
+	.loc	2 252 5                         @ ../Task/Src/Control_Gaimbal_Task.c:252:5
+	b	.LBB4_30
+.LBB4_32:
+	.loc	2 254 17 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:254:17
+	ldr	r0, [sp, #12]
+	.loc	2 254 38 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:254:38
 	ldrb.w	r0, [r0, #72]
-	.loc	2 253 15                        @ ../Task/Src/Control_Gaimbal_Task.c:253:15
+	.loc	2 254 15                        @ ../Task/Src/Control_Gaimbal_Task.c:254:15
 	movw	r1, :lower16:Control_Target_Update.last_type
 	movt	r1, :upper16:Control_Target_Update.last_type
 	strb	r0, [r1]
-	.loc	2 254 1 epilogue_begin is_stmt 1 @ ../Task/Src/Control_Gaimbal_Task.c:254:1
-	add	sp, #8
+	.loc	2 255 1 epilogue_begin is_stmt 1 @ ../Task/Src/Control_Gaimbal_Task.c:255:1
+	add	sp, #16
 	pop	{r7, pc}
-.Ltmp47:
+.Ltmp51:
 	.loc	2 0 1 is_stmt 0                 @ :0:1
-.Ltmp48:
+.Ltmp52:
 	.p2align	2
-@ %bb.29:
+@ %bb.33:
 .LCPI4_0:
 	.long	0xb854ca25                      @ float -5.07330005E-5
 .LCPI4_1:
@@ -1013,13 +1025,13 @@ Control_Target_Update:
 .LCPI4_2:
 	.long	0xb6a7c5ac                      @ float -4.99999987E-6
 .LCPI4_3:
-	.long	0x40490fdb                      @ float 3.14159274
+	.long	0x40490fd0                      @ float 3.14159012
 .LCPI4_4:
-	.long	0xc0490fdb                      @ float -3.14159274
+	.long	0xc0490fd0                      @ float -3.14159012
 .LCPI4_5:
-	.long	0x40c90fdb                      @ float 6.28318548
+	.long	0x40c90fd0                      @ float 6.28318023
 .LCPI4_6:
-	.long	0xc0c90fdb                      @ float -6.28318548
+	.long	0xc0c90fd0                      @ float -6.28318023
 .Lfunc_end4:
 	.size	Control_Target_Update, .Lfunc_end4-Control_Target_Update
 	.cfi_endproc
@@ -1033,7 +1045,7 @@ Control_Target_Update:
 	.thumb_func
 Control_Gimbal_Info_Update:
 .Lfunc_begin5:
-	.loc	2 292 0 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:292:0
+	.loc	2 293 0 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:293:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
@@ -1042,139 +1054,99 @@ Control_Gimbal_Info_Update:
 	.cfi_def_cfa_offset 8
 	.cfi_offset lr, -4
 	.cfi_offset r7, -8
-	.pad	#16
-	sub	sp, #16
-	.cfi_def_cfa_offset 24
-	str	r0, [sp, #12]
-.Ltmp49:
-	.loc	2 298 15 prologue_end           @ ../Task/Src/Control_Gaimbal_Task.c:298:15
-	ldr	r0, [sp, #12]
-	.loc	2 298 36 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:298:36
+	.pad	#8
+	sub	sp, #8
+	.cfi_def_cfa_offset 16
+	str	r0, [sp, #4]
+.Ltmp53:
+	.loc	2 299 15 prologue_end           @ ../Task/Src/Control_Gaimbal_Task.c:299:15
+	ldr	r0, [sp, #4]
+	.loc	2 299 36 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:299:36
 	ldrb.w	r0, [r0, #72]
-	.loc	2 298 7                         @ ../Task/Src/Control_Gaimbal_Task.c:298:7
+	.loc	2 299 7                         @ ../Task/Src/Control_Gaimbal_Task.c:299:7
 	mov	r1, r0
-	str	r1, [sp, #4]                    @ 4-byte Spill
+	str	r1, [sp]                        @ 4-byte Spill
 	cmp	r0, #1
 	beq	.LBB5_5
 	b	.LBB5_1
 .LBB5_1:
-	ldr	r0, [sp, #4]                    @ 4-byte Reload
+	ldr	r0, [sp]                        @ 4-byte Reload
 	cmp	r0, #2
 	beq	.LBB5_3
 	b	.LBB5_2
 .LBB5_2:
-	ldr	r0, [sp, #4]                    @ 4-byte Reload
+	ldr	r0, [sp]                        @ 4-byte Reload
 	cmp	r0, #3
 	beq	.LBB5_4
 	b	.LBB5_6
 .LBB5_3:
-.Ltmp50:
-	.loc	2 302 13 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:302:13
+.Ltmp54:
+	.loc	2 303 13 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:303:13
 	b	.LBB5_6
 .LBB5_4:
-	.loc	2 304 35                        @ ../Task/Src/Control_Gaimbal_Task.c:304:35
-	ldr	r0, [sp, #12]
-	.loc	2 304 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:304:13
+	.loc	2 305 35                        @ ../Task/Src/Control_Gaimbal_Task.c:305:35
+	ldr	r0, [sp, #4]
+	.loc	2 305 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:305:13
 	bl	Control_Gimbal_Remote
-	.loc	2 305 7 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:305:7
+	.loc	2 306 7 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:306:7
 	b	.LBB5_6
 .LBB5_5:
-	.loc	2 307 35                        @ ../Task/Src/Control_Gaimbal_Task.c:307:35
-	ldr	r0, [sp, #12]
-	.loc	2 307 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:307:13
+	.loc	2 308 35                        @ ../Task/Src/Control_Gaimbal_Task.c:308:35
+	ldr	r0, [sp, #4]
+	.loc	2 308 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:308:13
 	bl	Control_Gimbal_Remote
-	.loc	2 308 7 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:308:7
+	.loc	2 309 7 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:309:7
 	b	.LBB5_6
-.Ltmp51:
+.Ltmp55:
 .LBB5_6:
-	.loc	2 312 62                        @ ../Task/Src/Control_Gaimbal_Task.c:312:62
+	.loc	2 313 62                        @ ../Task/Src/Control_Gaimbal_Task.c:313:62
 	movw	r0, :lower16:Pitch_Velocity_PID
 	movt	r0, :upper16:Pitch_Velocity_PID
 	vldr	s0, [r0, #52]
-	.loc	2 312 43 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:312:43
+	.loc	2 313 43 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:313:43
 	vcvt.s32.f32	s0, s0
 	vmov	r0, s0
-	.loc	2 312 5                         @ ../Task/Src/Control_Gaimbal_Task.c:312:5
-	ldr	r1, [sp, #12]
-	.loc	2 312 42                        @ ../Task/Src/Control_Gaimbal_Task.c:312:42
+	.loc	2 313 5                         @ ../Task/Src/Control_Gaimbal_Task.c:313:5
+	ldr	r1, [sp, #4]
+	.loc	2 313 42                        @ ../Task/Src/Control_Gaimbal_Task.c:313:42
 	strh.w	r0, [r1, #74]
-	.loc	2 314 44 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:314:44
-	movw	r0, :lower16:SMC_control_yaw_t
-	movt	r0, :upper16:SMC_control_yaw_t
-	vldr	s0, [r0, #52]
-	.loc	2 314 62 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:314:62
-	movw	r0, :lower16:Yaw_CompSYM_PID
-	movt	r0, :upper16:Yaw_CompSYM_PID
-	vldr	s2, [r0, #52]
-	.loc	2 314 45                        @ ../Task/Src/Control_Gaimbal_Task.c:314:45
-	vadd.f32	s0, s0, s2
-	.loc	2 314 26                        @ ../Task/Src/Control_Gaimbal_Task.c:314:26
-	vcvt.f64.f32	d0, s0
-	.loc	2 314 74                        @ ../Task/Src/Control_Gaimbal_Task.c:314:74
-	ldr	r0, [sp, #12]
-	.loc	2 314 102                       @ ../Task/Src/Control_Gaimbal_Task.c:314:102
-	vldr	s4, [r0]
-	.loc	2 314 148                       @ ../Task/Src/Control_Gaimbal_Task.c:314:148
-	vldr	s2, [r0, #28]
-	.loc	2 314 74                        @ ../Task/Src/Control_Gaimbal_Task.c:314:74
-	vcvt.f64.f32	d2, s4
-	vldr	d3, .LCPI5_0
-	.loc	2 314 68                        @ ../Task/Src/Control_Gaimbal_Task.c:314:68
-	vfma.f64	d0, d2, d3
-	.loc	2 314 119                       @ ../Task/Src/Control_Gaimbal_Task.c:314:119
-	vcvt.f64.f32	d1, s2
-	vldr	d2, .LCPI5_1
-	.loc	2 314 114                       @ ../Task/Src/Control_Gaimbal_Task.c:314:114
-	vfma.f64	d0, d1, d2
-	.loc	2 314 26                        @ ../Task/Src/Control_Gaimbal_Task.c:314:26
-	vcvt.f32.f64	s0, d0
-	.loc	2 314 11                        @ ../Task/Src/Control_Gaimbal_Task.c:314:11
-	vstr	s0, [sp, #8]
-	.loc	2 315 41 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:315:41
-	ldr	r0, [sp, #8]
-	.loc	2 315 5 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:315:5
-	ldr	r1, [sp, #12]
-	.loc	2 315 40                        @ ../Task/Src/Control_Gaimbal_Task.c:315:40
+	.loc	2 314 62 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:314:62
+	movw	r0, :lower16:Yaw_SYM_Velocity_PID
+	movt	r0, :upper16:Yaw_SYM_Velocity_PID
+	ldr	r0, [r0, #52]
+	.loc	2 314 5 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:314:5
+	ldr	r1, [sp, #4]
+	.loc	2 314 40                        @ ../Task/Src/Control_Gaimbal_Task.c:314:40
 	str	r0, [r1, #76]
-.Ltmp52:
-	.loc	2 318 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:318:9
-	ldr	r0, [sp, #12]
-	.loc	2 318 30 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:318:30
+.Ltmp56:
+	.loc	2 319 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:319:9
+	ldr	r0, [sp, #4]
+	.loc	2 319 30 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:319:30
 	ldrb.w	r0, [r0, #72]
-.Ltmp53:
-	.loc	2 318 9                         @ ../Task/Src/Control_Gaimbal_Task.c:318:9
+.Ltmp57:
+	.loc	2 319 9                         @ ../Task/Src/Control_Gaimbal_Task.c:319:9
 	cmp	r0, #2
 	bne	.LBB5_8
 	b	.LBB5_7
 .LBB5_7:
-.Ltmp54:
-	.loc	2 320 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:320:9
-	ldr	r1, [sp, #12]
-	movs	r0, #0
-	.loc	2 320 46 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:320:46
-	strh.w	r0, [r1, #74]
+.Ltmp58:
 	.loc	2 321 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:321:9
-	ldr	r1, [sp, #12]
-	.loc	2 321 43 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:321:43
+	ldr	r1, [sp, #4]
+	movs	r0, #0
+	.loc	2 321 46 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:321:46
+	strh.w	r0, [r1, #74]
+	.loc	2 322 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:322:9
+	ldr	r1, [sp, #4]
+	.loc	2 322 43 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:322:43
 	str	r0, [r1, #76]
-	.loc	2 322 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:322:5
+	.loc	2 323 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:323:5
 	b	.LBB5_8
-.Ltmp55:
+.Ltmp59:
 .LBB5_8:
-	.loc	2 323 1 epilogue_begin          @ ../Task/Src/Control_Gaimbal_Task.c:323:1
-	add	sp, #16
+	.loc	2 324 1 epilogue_begin          @ ../Task/Src/Control_Gaimbal_Task.c:324:1
+	add	sp, #8
 	pop	{r7, pc}
-.Ltmp56:
-	.loc	2 0 1 is_stmt 0                 @ :0:1
-.Ltmp57:
-	.p2align	3
-@ %bb.9:
-.LCPI5_0:
-	.long	1546188227                      @ double 0.17000000000000001
-	.long	1069925007
-.LCPI5_1:
-	.long	2576980378                      @ double -0.10000000000000001
-	.long	3216611737
+.Ltmp60:
 .Lfunc_end5:
 	.size	Control_Gimbal_Info_Update, .Lfunc_end5-Control_Gimbal_Info_Update
 	.cfi_endproc
@@ -1190,7 +1162,7 @@ Control_Gimbal_Info_Update:
 	.thumb_func
 Yaw_Angle_Comp_Reset:
 .Lfunc_begin6:
-	.loc	2 334 0 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:334:0
+	.loc	2 335 0                         @ ../Task/Src/Control_Gaimbal_Task.c:335:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
@@ -1198,87 +1170,87 @@ Yaw_Angle_Comp_Reset:
 	sub	sp, #4
 	.cfi_def_cfa_offset 4
 	movs	r0, #0
-.Ltmp58:
-	.loc	2 337 12 prologue_end           @ ../Task/Src/Control_Gaimbal_Task.c:337:12
+.Ltmp61:
+	.loc	2 338 12 prologue_end           @ ../Task/Src/Control_Gaimbal_Task.c:338:12
 	strh.w	r0, [sp, #2]
-	.loc	2 337 10 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:337:10
+	.loc	2 338 10 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:338:10
 	b	.LBB6_1
 .LBB6_1:                                @ =>This Inner Loop Header: Depth=1
-.Ltmp59:
-	.loc	2 337 18                        @ ../Task/Src/Control_Gaimbal_Task.c:337:18
+.Ltmp62:
+	.loc	2 338 18                        @ ../Task/Src/Control_Gaimbal_Task.c:338:18
 	ldrh.w	r0, [sp, #2]
-.Ltmp60:
-	.loc	2 337 5                         @ ../Task/Src/Control_Gaimbal_Task.c:337:5
+.Ltmp63:
+	.loc	2 338 5                         @ ../Task/Src/Control_Gaimbal_Task.c:338:5
 	cmp	r0, #49
 	bhi	.LBB6_4
 	b	.LBB6_2
 .LBB6_2:                                @   in Loop: Header=BB6_1 Depth=1
-.Ltmp61:
-	.loc	2 338 23 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:338:23
+.Ltmp64:
+	.loc	2 339 23 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:339:23
 	ldrh.w	r2, [sp, #2]
-	.loc	2 338 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:338:9
+	.loc	2 339 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:339:9
 	movw	r1, :lower16:yaw_error_buf
 	movt	r1, :upper16:yaw_error_buf
 	movs	r0, #0
-	.loc	2 338 26                        @ ../Task/Src/Control_Gaimbal_Task.c:338:26
+	.loc	2 339 26                        @ ../Task/Src/Control_Gaimbal_Task.c:339:26
 	str.w	r0, [r1, r2, lsl #2]
-	.loc	2 339 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:339:5
+	.loc	2 340 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:340:5
 	b	.LBB6_3
-.Ltmp62:
+.Ltmp65:
 .LBB6_3:                                @   in Loop: Header=BB6_1 Depth=1
-	.loc	2 337 44                        @ ../Task/Src/Control_Gaimbal_Task.c:337:44
+	.loc	2 338 44                        @ ../Task/Src/Control_Gaimbal_Task.c:338:44
 	ldrh.w	r0, [sp, #2]
 	adds	r0, #1
 	strh.w	r0, [sp, #2]
-	.loc	2 337 5 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:337:5
+	.loc	2 338 5 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:338:5
 	b	.LBB6_1
-.Ltmp63:
+.Ltmp66:
 .LBB6_4:
-	.loc	2 340 21 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:340:21
+	.loc	2 341 21 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:341:21
 	movw	r1, :lower16:yaw_error_index
 	movt	r1, :upper16:yaw_error_index
 	movs	r0, #0
 	strh	r0, [r1]
-	.loc	2 341 21                        @ ../Task/Src/Control_Gaimbal_Task.c:341:21
+	.loc	2 342 21                        @ ../Task/Src/Control_Gaimbal_Task.c:342:21
 	movw	r1, :lower16:yaw_error_count
 	movt	r1, :upper16:yaw_error_count
 	strh	r0, [r1]
-	.loc	2 342 19                        @ ../Task/Src/Control_Gaimbal_Task.c:342:19
+	.loc	2 343 19                        @ ../Task/Src/Control_Gaimbal_Task.c:343:19
 	movw	r1, :lower16:yaw_error_sum
 	movt	r1, :upper16:yaw_error_sum
 	str	r0, [r1]
-	.loc	2 343 22                        @ ../Task/Src/Control_Gaimbal_Task.c:343:22
+	.loc	2 344 22                        @ ../Task/Src/Control_Gaimbal_Task.c:344:22
 	movw	r1, :lower16:yaw_error_sum_sq
 	movt	r1, :upper16:yaw_error_sum_sq
 	str	r0, [r1]
-	.loc	2 344 24                        @ ../Task/Src/Control_Gaimbal_Task.c:344:24
+	.loc	2 345 24                        @ ../Task/Src/Control_Gaimbal_Task.c:345:24
 	movw	r1, :lower16:yaw_pi_enter_count
 	movt	r1, :upper16:yaw_pi_enter_count
 	strh	r0, [r1]
-	.loc	2 345 23                        @ ../Task/Src/Control_Gaimbal_Task.c:345:23
+	.loc	2 346 23                        @ ../Task/Src/Control_Gaimbal_Task.c:346:23
 	movw	r1, :lower16:yaw_pi_exit_count
 	movt	r1, :upper16:yaw_pi_exit_count
 	strh	r0, [r1]
-	.loc	2 346 18                        @ ../Task/Src/Control_Gaimbal_Task.c:346:18
+	.loc	2 347 18                        @ ../Task/Src/Control_Gaimbal_Task.c:347:18
 	movw	r1, :lower16:yaw_pi_blend
 	movt	r1, :upper16:yaw_pi_blend
 	str	r0, [r1]
-	.loc	2 347 26                        @ ../Task/Src/Control_Gaimbal_Task.c:347:26
+	.loc	2 348 26                        @ ../Task/Src/Control_Gaimbal_Task.c:348:26
 	movw	r1, :lower16:yaw_pi_reset_pending
 	movt	r1, :upper16:yaw_pi_reset_pending
 	strb	r0, [r1]
-	.loc	2 348 20                        @ ../Task/Src/Control_Gaimbal_Task.c:348:20
+	.loc	2 349 20                        @ ../Task/Src/Control_Gaimbal_Task.c:349:20
 	movw	r1, :lower16:yaw_comp_state
 	movt	r1, :upper16:yaw_comp_state
 	strb	r0, [r1]
-	.loc	2 349 28                        @ ../Task/Src/Control_Gaimbal_Task.c:349:28
+	.loc	2 350 28                        @ ../Task/Src/Control_Gaimbal_Task.c:350:28
 	movw	r1, :lower16:Yaw_CompSYM_PID
 	movt	r1, :upper16:Yaw_CompSYM_PID
 	str	r0, [r1, #52]
-	.loc	2 350 1 epilogue_begin          @ ../Task/Src/Control_Gaimbal_Task.c:350:1
+	.loc	2 351 1 epilogue_begin          @ ../Task/Src/Control_Gaimbal_Task.c:351:1
 	add	sp, #4
 	bx	lr
-.Ltmp64:
+.Ltmp67:
 .Lfunc_end6:
 	.size	Yaw_Angle_Comp_Reset, .Lfunc_end6-Yaw_Angle_Comp_Reset
 	.cfi_endproc
@@ -1294,7 +1266,7 @@ Yaw_Angle_Comp_Reset:
 	.thumb_func
 Control_Gimbal_Remote:
 .Lfunc_begin7:
-	.loc	2 452 0                         @ ../Task/Src/Control_Gaimbal_Task.c:452:0
+	.loc	2 453 0                         @ ../Task/Src/Control_Gaimbal_Task.c:453:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
@@ -1307,174 +1279,174 @@ Control_Gimbal_Remote:
 	sub	sp, #24
 	.cfi_def_cfa_offset 32
 	str	r0, [sp, #20]
-.Ltmp65:
-	.loc	2 453 5 prologue_end            @ ../Task/Src/Control_Gaimbal_Task.c:453:5
+.Ltmp68:
+	.loc	2 454 5 prologue_end            @ ../Task/Src/Control_Gaimbal_Task.c:454:5
 	ldr	r0, [sp, #20]
-	.loc	2 453 26 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:453:26
+	.loc	2 454 26 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:454:26
 	ldrb.w	r0, [r0, #72]
-.Ltmp66:
-	.loc	2 453 5                         @ ../Task/Src/Control_Gaimbal_Task.c:453:5
+.Ltmp69:
+	.loc	2 454 5                         @ ../Task/Src/Control_Gaimbal_Task.c:454:5
 	cmp	r0, #3
 	bne	.LBB7_5
 	b	.LBB7_1
 .LBB7_1:
-.Ltmp67:
-	.loc	2 456 33 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:456:33
+.Ltmp70:
+	.loc	2 457 33 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:457:33
 	ldr	r0, [sp, #20]
-	.loc	2 456 62 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:456:62
+	.loc	2 457 62 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:457:62
 	vldr	s0, [r0, #32]
-	.loc	2 456 110                       @ ../Task/Src/Control_Gaimbal_Task.c:456:110
+	.loc	2 457 110                       @ ../Task/Src/Control_Gaimbal_Task.c:457:110
 	vldr	s1, [r0, #44]
-	.loc	2 456 5                         @ ../Task/Src/Control_Gaimbal_Task.c:456:5
+	.loc	2 457 5                         @ ../Task/Src/Control_Gaimbal_Task.c:457:5
 	movw	r0, :lower16:SMC_control_pitch
 	movt	r0, :upper16:SMC_control_pitch
 	str	r0, [sp, #16]                   @ 4-byte Spill
 	bl	SMC_task
 	ldr	r0, [sp, #16]                   @ 4-byte Reload
-	.loc	2 457 56 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:457:56
+	.loc	2 458 56 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:458:56
 	vldr	s0, [r0, #52]
-	.loc	2 458 19                        @ ../Task/Src/Control_Gaimbal_Task.c:458:19
+	.loc	2 459 19                        @ ../Task/Src/Control_Gaimbal_Task.c:459:19
 	ldr	r0, [sp, #20]
-	.loc	2 458 48 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:458:48
+	.loc	2 459 48 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:459:48
 	vldr	s1, [r0, #44]
-	.loc	2 457 3 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:457:3
+	.loc	2 458 3 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:458:3
 	movw	r0, :lower16:Pitch_Velocity_PID
 	movt	r0, :upper16:Pitch_Velocity_PID
 	bl	PID_Calculate
-	.loc	2 460 22                        @ ../Task/Src/Control_Gaimbal_Task.c:460:22
+	.loc	2 461 22                        @ ../Task/Src/Control_Gaimbal_Task.c:461:22
 	ldr	r0, [sp, #20]
-	.loc	2 462 50                        @ ../Task/Src/Control_Gaimbal_Task.c:462:50
-	vldr	s2, [r0]
 	.loc	2 463 50                        @ ../Task/Src/Control_Gaimbal_Task.c:463:50
+	vldr	s2, [r0]
+	.loc	2 464 50                        @ ../Task/Src/Control_Gaimbal_Task.c:464:50
 	vldr	s3, [r0, #8]
-	.loc	2 460 51                        @ ../Task/Src/Control_Gaimbal_Task.c:460:51
-	vldr	s0, [r0, #24]
 	.loc	2 461 51                        @ ../Task/Src/Control_Gaimbal_Task.c:461:51
+	vldr	s0, [r0, #24]
+	.loc	2 462 51                        @ ../Task/Src/Control_Gaimbal_Task.c:462:51
 	vldr	s1, [r0, #28]
-	.loc	2 459 3                         @ ../Task/Src/Control_Gaimbal_Task.c:459:3
+	.loc	2 460 3                         @ ../Task/Src/Control_Gaimbal_Task.c:460:3
 	movw	r0, :lower16:SMC_control_yaw_t
 	movt	r0, :upper16:SMC_control_yaw_t
 	bl	SMC_task_t
-	.loc	2 465 26                        @ ../Task/Src/Control_Gaimbal_Task.c:465:26
+	.loc	2 466 26                        @ ../Task/Src/Control_Gaimbal_Task.c:466:26
 	ldr	r0, [sp, #20]
-	.loc	2 465 54 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:465:54
+	.loc	2 466 54 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:466:54
 	vldr	s0, [r0, #4]
-	.loc	2 466 54 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:466:54
+	.loc	2 467 54 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:467:54
 	vldr	s1, [r0, #24]
-	.loc	2 465 4                         @ ../Task/Src/Control_Gaimbal_Task.c:465:4
+	.loc	2 466 4                         @ ../Task/Src/Control_Gaimbal_Task.c:466:4
 	bl	Yaw_Comp_State_Update
-.Ltmp68:
-	.loc	2 467 8                         @ ../Task/Src/Control_Gaimbal_Task.c:467:8
+.Ltmp71:
+	.loc	2 468 8                         @ ../Task/Src/Control_Gaimbal_Task.c:468:8
 	movw	r0, :lower16:yaw_pi_blend
 	movt	r0, :upper16:yaw_pi_blend
 	vldr	s0, [r0]
-.Ltmp69:
-	.loc	2 467 8 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:467:8
+.Ltmp72:
+	.loc	2 468 8 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:468:8
 	vcmp.f32	s0, #0
 	vmrs	APSR_nzcv, fpscr
 	ble	.LBB7_3
 	b	.LBB7_2
 .LBB7_2:
-.Ltmp70:
-	.loc	2 469 19 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:469:19
+.Ltmp73:
+	.loc	2 470 19 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:470:19
 	ldr	r0, [sp, #20]
-	.loc	2 469 47 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:469:47
+	.loc	2 470 47 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:470:47
 	vldr	s0, [r0, #4]
-	.loc	2 470 48 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:470:48
+	.loc	2 471 48 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:471:48
 	vldr	s1, [r0, #24]
-	.loc	2 468 5                         @ ../Task/Src/Control_Gaimbal_Task.c:468:5
+	.loc	2 469 5                         @ ../Task/Src/Control_Gaimbal_Task.c:469:5
 	movw	r0, :lower16:Yaw_CompSYM_PID
 	movt	r0, :upper16:Yaw_CompSYM_PID
 	str	r0, [sp, #12]                   @ 4-byte Spill
 	bl	PID_Calculate
 	ldr	r0, [sp, #12]                   @ 4-byte Reload
-	.loc	2 471 31                        @ ../Task/Src/Control_Gaimbal_Task.c:471:31
+	.loc	2 472 31                        @ ../Task/Src/Control_Gaimbal_Task.c:472:31
 	movw	r1, :lower16:yaw_pi_blend
 	movt	r1, :upper16:yaw_pi_blend
 	vldr	s2, [r1]
-	.loc	2 471 28 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:471:28
+	.loc	2 472 28 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:472:28
 	vldr	s0, [r0, #52]
 	vmul.f32	s0, s0, s2
 	vstr	s0, [r0, #52]
-	.loc	2 472 4 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:472:4
+	.loc	2 473 4 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:473:4
 	b	.LBB7_4
-.Ltmp71:
+.Ltmp74:
 .LBB7_3:
-	.loc	2 473 28                        @ ../Task/Src/Control_Gaimbal_Task.c:473:28
+	.loc	2 474 28                        @ ../Task/Src/Control_Gaimbal_Task.c:474:28
 	movw	r1, :lower16:Yaw_CompSYM_PID
 	movt	r1, :upper16:Yaw_CompSYM_PID
 	movs	r0, #0
 	str	r0, [r1, #52]
 	b	.LBB7_4
-.Ltmp72:
+.Ltmp75:
 .LBB7_4:
-	.loc	2 477 1                         @ ../Task/Src/Control_Gaimbal_Task.c:477:1
+	.loc	2 478 1                         @ ../Task/Src/Control_Gaimbal_Task.c:478:1
 	b	.LBB7_5
-.Ltmp73:
+.Ltmp76:
 .LBB7_5:
-	.loc	2 480 5                         @ ../Task/Src/Control_Gaimbal_Task.c:480:5
+	.loc	2 481 5                         @ ../Task/Src/Control_Gaimbal_Task.c:481:5
 	ldr	r0, [sp, #20]
-	.loc	2 480 26 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:480:26
+	.loc	2 481 26 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:481:26
 	ldrb.w	r0, [r0, #72]
-.Ltmp74:
-	.loc	2 480 5                         @ ../Task/Src/Control_Gaimbal_Task.c:480:5
+.Ltmp77:
+	.loc	2 481 5                         @ ../Task/Src/Control_Gaimbal_Task.c:481:5
 	cmp	r0, #1
 	bne	.LBB7_7
 	b	.LBB7_6
 .LBB7_6:
-.Ltmp75:
-	.loc	2 483 33 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:483:33
+.Ltmp78:
+	.loc	2 484 33 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:484:33
 	ldr	r0, [sp, #20]
-	.loc	2 483 62 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:483:62
+	.loc	2 484 62 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:484:62
 	vldr	s0, [r0, #32]
-	.loc	2 483 110                       @ ../Task/Src/Control_Gaimbal_Task.c:483:110
+	.loc	2 484 110                       @ ../Task/Src/Control_Gaimbal_Task.c:484:110
 	vldr	s1, [r0, #44]
-	.loc	2 483 5                         @ ../Task/Src/Control_Gaimbal_Task.c:483:5
+	.loc	2 484 5                         @ ../Task/Src/Control_Gaimbal_Task.c:484:5
 	movw	r0, :lower16:SMC_control_pitch
 	movt	r0, :upper16:SMC_control_pitch
 	str	r0, [sp, #4]                    @ 4-byte Spill
 	bl	SMC_task
 	ldr	r0, [sp, #4]                    @ 4-byte Reload
-	.loc	2 484 56 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:484:56
+	.loc	2 485 56 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:485:56
 	vldr	s0, [r0, #52]
-	.loc	2 485 19                        @ ../Task/Src/Control_Gaimbal_Task.c:485:19
+	.loc	2 486 19                        @ ../Task/Src/Control_Gaimbal_Task.c:486:19
 	ldr	r0, [sp, #20]
-	.loc	2 485 48 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:485:48
+	.loc	2 486 48 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:486:48
 	vldr	s1, [r0, #44]
-	.loc	2 484 3 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:484:3
+	.loc	2 485 3 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:485:3
 	movw	r0, :lower16:Pitch_Velocity_PID
 	movt	r0, :upper16:Pitch_Velocity_PID
 	bl	PID_Calculate
-	.loc	2 486 29                        @ ../Task/Src/Control_Gaimbal_Task.c:486:29
+	.loc	2 487 29                        @ ../Task/Src/Control_Gaimbal_Task.c:487:29
 	ldr	r0, [sp, #20]
-	.loc	2 486 58 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:486:58
-	vldr	s0, [r0, #24]
-	.loc	2 486 102                       @ ../Task/Src/Control_Gaimbal_Task.c:486:102
+	.loc	2 487 58 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:487:58
+	vldr	s0, [r0, #36]
+	.loc	2 487 104                       @ ../Task/Src/Control_Gaimbal_Task.c:487:104
 	vldr	s1, [r0, #40]
-	.loc	2 486 3                         @ ../Task/Src/Control_Gaimbal_Task.c:486:3
+	.loc	2 487 3                         @ ../Task/Src/Control_Gaimbal_Task.c:487:3
 	movw	r0, :lower16:SMC_control_yaw
 	movt	r0, :upper16:SMC_control_yaw
 	str	r0, [sp, #8]                    @ 4-byte Spill
 	bl	SMC_task
 	ldr	r0, [sp, #8]                    @ 4-byte Reload
-	.loc	2 488 56 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:488:56
+	.loc	2 489 56 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:489:56
 	vldr	s0, [r0, #52]
-	.loc	2 488 59 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:488:59
+	.loc	2 489 59 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:489:59
 	ldr	r0, [sp, #20]
-	.loc	2 488 88                        @ ../Task/Src/Control_Gaimbal_Task.c:488:88
+	.loc	2 489 88                        @ ../Task/Src/Control_Gaimbal_Task.c:489:88
 	vldr	s1, [r0, #40]
-	.loc	2 488 3                         @ ../Task/Src/Control_Gaimbal_Task.c:488:3
+	.loc	2 489 3                         @ ../Task/Src/Control_Gaimbal_Task.c:489:3
 	movw	r0, :lower16:Yaw_SYM_Velocity_PID
 	movt	r0, :upper16:Yaw_SYM_Velocity_PID
 	bl	PID_Calculate
-	.loc	2 491 1 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:491:1
+	.loc	2 492 1 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:492:1
 	b	.LBB7_7
-.Ltmp76:
+.Ltmp79:
 .LBB7_7:
-	.loc	2 505 1 epilogue_begin          @ ../Task/Src/Control_Gaimbal_Task.c:505:1
+	.loc	2 506 1 epilogue_begin          @ ../Task/Src/Control_Gaimbal_Task.c:506:1
 	add	sp, #24
 	pop	{r7, pc}
-.Ltmp77:
+.Ltmp80:
 .Lfunc_end7:
 	.size	Control_Gimbal_Remote, .Lfunc_end7-Control_Gimbal_Remote
 	.cfi_endproc
@@ -1488,7 +1460,7 @@ Control_Gimbal_Remote:
 	.thumb_func
 Yaw_Comp_State_Update:
 .Lfunc_begin8:
-	.loc	2 353 0                         @ ../Task/Src/Control_Gaimbal_Task.c:353:0
+	.loc	2 354 0                         @ ../Task/Src/Control_Gaimbal_Task.c:354:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
@@ -1504,168 +1476,168 @@ Yaw_Comp_State_Update:
 	str	r0, [sp, #8]                    @ 4-byte Spill
 	vstr	s0, [r0, #20]
 	vstr	s1, [r0, #16]
-.Ltmp78:
-	.loc	2 354 34 prologue_end           @ ../Task/Src/Control_Gaimbal_Task.c:354:34
+.Ltmp81:
+	.loc	2 355 34 prologue_end           @ ../Task/Src/Control_Gaimbal_Task.c:355:34
 	vldr	s0, [r0, #20]
-	.loc	2 354 43 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:354:43
+	.loc	2 355 43 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:355:43
 	vldr	s2, [r0, #16]
-	.loc	2 354 41                        @ ../Task/Src/Control_Gaimbal_Task.c:354:41
+	.loc	2 355 41                        @ ../Task/Src/Control_Gaimbal_Task.c:355:41
 	vsub.f32	s0, s0, s2
-	.loc	2 354 19                        @ ../Task/Src/Control_Gaimbal_Task.c:354:19
+	.loc	2 355 19                        @ ../Task/Src/Control_Gaimbal_Task.c:355:19
 	bl	Yaw_Wrap_Error
 	ldr	r0, [sp, #8]                    @ 4-byte Reload
-	.loc	2 354 11                        @ ../Task/Src/Control_Gaimbal_Task.c:354:11
+	.loc	2 355 11                        @ ../Task/Src/Control_Gaimbal_Task.c:355:11
 	vstr	s0, [r0, #12]
 	movs	r0, #0
-	.loc	2 355 11 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:355:11
+	.loc	2 356 11 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:356:11
 	str	r0, [sp, #24]
-	.loc	2 358 13                        @ ../Task/Src/Control_Gaimbal_Task.c:358:13
-	strb.w	r0, [sp, #15]
 	.loc	2 359 13                        @ ../Task/Src/Control_Gaimbal_Task.c:359:13
-	strb.w	r0, [sp, #14]
+	strb.w	r0, [sp, #15]
 	.loc	2 360 13                        @ ../Task/Src/Control_Gaimbal_Task.c:360:13
+	strb.w	r0, [sp, #14]
+	.loc	2 361 13                        @ ../Task/Src/Control_Gaimbal_Task.c:361:13
 	strb.w	r0, [sp, #13]
-.Ltmp79:
-	.loc	2 362 9                         @ ../Task/Src/Control_Gaimbal_Task.c:362:9
+.Ltmp82:
+	.loc	2 363 9                         @ ../Task/Src/Control_Gaimbal_Task.c:363:9
 	movw	r0, :lower16:yaw_error_count
 	movt	r0, :upper16:yaw_error_count
 	ldrh	r0, [r0]
-.Ltmp80:
-	.loc	2 362 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:362:9
+.Ltmp83:
+	.loc	2 363 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:363:9
 	cmp	r0, #50
 	bne	.LBB8_2
 	b	.LBB8_1
 .LBB8_1:
-.Ltmp81:
-	.loc	2 363 35 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:363:35
+.Ltmp84:
+	.loc	2 364 35 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:364:35
 	ldr	r0, [sp, #8]                    @ 4-byte Reload
 	movw	r1, :lower16:yaw_error_index
 	movt	r1, :upper16:yaw_error_index
 	ldrh	r2, [r1]
-	.loc	2 363 21 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:363:21
+	.loc	2 364 21 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:364:21
 	movw	r1, :lower16:yaw_error_buf
 	movt	r1, :upper16:yaw_error_buf
 	ldr.w	r1, [r1, r2, lsl #2]
-	.loc	2 363 19                        @ ../Task/Src/Control_Gaimbal_Task.c:363:19
+	.loc	2 364 19                        @ ../Task/Src/Control_Gaimbal_Task.c:364:19
 	str	r1, [sp, #16]
-	.loc	2 364 26 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:364:26
+	.loc	2 365 26 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:365:26
 	vldr	s2, [r0]
-	.loc	2 364 23 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:364:23
+	.loc	2 365 23 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:365:23
 	movw	r1, :lower16:yaw_error_sum
 	movt	r1, :upper16:yaw_error_sum
 	vldr	s0, [r1]
 	vsub.f32	s0, s0, s2
 	vstr	s0, [r1]
-	.loc	2 365 29 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:365:29
+	.loc	2 366 29 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:366:29
 	vldr	s2, [r0]
-	.loc	2 365 26 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:365:26
+	.loc	2 366 26 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:366:26
 	movw	r0, :lower16:yaw_error_sum_sq
 	movt	r0, :upper16:yaw_error_sum_sq
 	vldr	s0, [r0]
 	vfms.f32	s0, s2, s2
 	vstr	s0, [r0]
-	.loc	2 366 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:366:5
+	.loc	2 367 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:367:5
 	b	.LBB8_3
-.Ltmp82:
+.Ltmp85:
 .LBB8_2:
-	.loc	2 367 24                        @ ../Task/Src/Control_Gaimbal_Task.c:367:24
+	.loc	2 368 24                        @ ../Task/Src/Control_Gaimbal_Task.c:368:24
 	movw	r1, :lower16:yaw_error_count
 	movt	r1, :upper16:yaw_error_count
 	ldrh	r0, [r1]
 	adds	r0, #1
 	strh	r0, [r1]
 	b	.LBB8_3
-.Ltmp83:
+.Ltmp86:
 .LBB8_3:
-	.loc	2 370 38                        @ ../Task/Src/Control_Gaimbal_Task.c:370:38
+	.loc	2 371 38                        @ ../Task/Src/Control_Gaimbal_Task.c:371:38
 	ldr	r1, [sp, #8]                    @ 4-byte Reload
 	ldr	r2, [sp, #28]
-	.loc	2 370 19 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:370:19
+	.loc	2 371 19 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:371:19
 	movw	r0, :lower16:yaw_error_index
 	movt	r0, :upper16:yaw_error_index
 	ldrh.w	r12, [r0]
-	.loc	2 370 5                         @ ../Task/Src/Control_Gaimbal_Task.c:370:5
+	.loc	2 371 5                         @ ../Task/Src/Control_Gaimbal_Task.c:371:5
 	movw	r3, :lower16:yaw_error_buf
 	movt	r3, :upper16:yaw_error_buf
-	.loc	2 370 36                        @ ../Task/Src/Control_Gaimbal_Task.c:370:36
+	.loc	2 371 36                        @ ../Task/Src/Control_Gaimbal_Task.c:371:36
 	str.w	r2, [r3, r12, lsl #2]
-	.loc	2 371 22 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:371:22
+	.loc	2 372 22 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:372:22
 	vldr	s2, [r1, #12]
-	.loc	2 371 19 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:371:19
+	.loc	2 372 19 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:372:19
 	movw	r2, :lower16:yaw_error_sum
 	movt	r2, :upper16:yaw_error_sum
 	vldr	s0, [r2]
 	vadd.f32	s0, s0, s2
 	vstr	s0, [r2]
-	.loc	2 372 25 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:372:25
+	.loc	2 373 25 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:373:25
 	vldr	s2, [r1, #12]
-	.loc	2 372 22 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:372:22
+	.loc	2 373 22 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:373:22
 	movw	r1, :lower16:yaw_error_sum_sq
 	movt	r1, :upper16:yaw_error_sum_sq
 	vldr	s0, [r1]
 	vfma.f32	s0, s2, s2
 	vstr	s0, [r1]
-	.loc	2 373 20 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:373:20
+	.loc	2 374 20 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:374:20
 	ldrh	r1, [r0]
 	adds	r1, #1
 	strh	r1, [r0]
-.Ltmp84:
-	.loc	2 374 9                         @ ../Task/Src/Control_Gaimbal_Task.c:374:9
+.Ltmp87:
+	.loc	2 375 9                         @ ../Task/Src/Control_Gaimbal_Task.c:375:9
 	ldrh	r0, [r0]
-.Ltmp85:
-	.loc	2 374 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:374:9
+.Ltmp88:
+	.loc	2 375 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:375:9
 	cmp	r0, #50
 	blo	.LBB8_5
 	b	.LBB8_4
 .LBB8_4:
-.Ltmp86:
-	.loc	2 375 25 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:375:25
+.Ltmp89:
+	.loc	2 376 25 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:376:25
 	movw	r1, :lower16:yaw_error_index
 	movt	r1, :upper16:yaw_error_index
 	movs	r0, #0
 	strh	r0, [r1]
-	.loc	2 376 5                         @ ../Task/Src/Control_Gaimbal_Task.c:376:5
+	.loc	2 377 5                         @ ../Task/Src/Control_Gaimbal_Task.c:377:5
 	b	.LBB8_5
-.Ltmp87:
+.Ltmp90:
 .LBB8_5:
-	.loc	2 378 9                         @ ../Task/Src/Control_Gaimbal_Task.c:378:9
+	.loc	2 379 9                         @ ../Task/Src/Control_Gaimbal_Task.c:379:9
 	movw	r0, :lower16:yaw_error_count
 	movt	r0, :upper16:yaw_error_count
 	ldrh	r0, [r0]
-.Ltmp88:
-	.loc	2 378 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:378:9
+.Ltmp91:
+	.loc	2 379 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:379:9
 	cmp	r0, #50
 	bne	.LBB8_11
 	b	.LBB8_6
 .LBB8_6:
-.Ltmp89:
-	.loc	2 379 16 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:379:16
+.Ltmp92:
+	.loc	2 380 16 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:380:16
 	ldr	r0, [sp, #8]                    @ 4-byte Reload
 	movw	r1, :lower16:yaw_error_sum
 	movt	r1, :upper16:yaw_error_sum
 	vldr	s0, [r1]
 	vldr	s2, .LCPI8_0
-	.loc	2 379 30 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:379:30
+	.loc	2 380 30 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:380:30
 	vdiv.f32	s0, s0, s2
-	.loc	2 379 14                        @ ../Task/Src/Control_Gaimbal_Task.c:379:14
+	.loc	2 380 14                        @ ../Task/Src/Control_Gaimbal_Task.c:380:14
 	vstr	s0, [r0, #4]
-	.loc	2 380 20 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:380:20
+	.loc	2 381 20 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:381:20
 	movw	r1, :lower16:yaw_error_sum_sq
 	movt	r1, :upper16:yaw_error_sum_sq
 	vldr	s0, [r1]
-	.loc	2 380 37 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:380:37
+	.loc	2 381 37 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:381:37
 	vdiv.f32	s0, s0, s2
-	.loc	2 380 68                        @ ../Task/Src/Control_Gaimbal_Task.c:380:68
+	.loc	2 381 68                        @ ../Task/Src/Control_Gaimbal_Task.c:381:68
 	vldr	s2, [r0, #4]
-	.loc	2 380 66                        @ ../Task/Src/Control_Gaimbal_Task.c:380:66
+	.loc	2 381 66                        @ ../Task/Src/Control_Gaimbal_Task.c:381:66
 	vfms.f32	s0, s2, s2
-	.loc	2 380 18                        @ ../Task/Src/Control_Gaimbal_Task.c:380:18
+	.loc	2 381 18                        @ ../Task/Src/Control_Gaimbal_Task.c:381:18
 	vstr	s0, [r0, #8]
-.Ltmp90:
-	.loc	2 381 13 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:381:13
+.Ltmp93:
+	.loc	2 382 13 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:382:13
 	vldr	s0, [r0, #8]
-.Ltmp91:
-	.loc	2 381 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:381:13
+.Ltmp94:
+	.loc	2 382 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:382:13
 	vcmp.f32	s0, #0
 	vmrs	APSR_nzcv, fpscr
 	bge	.LBB8_8
@@ -1673,31 +1645,31 @@ Yaw_Comp_State_Update:
 .LBB8_7:
 	.loc	2 0 13                          @ ../Task/Src/Control_Gaimbal_Task.c:0:13
 	movs	r0, #0
-.Ltmp92:
-	.loc	2 381 39                        @ ../Task/Src/Control_Gaimbal_Task.c:381:39
+.Ltmp95:
+	.loc	2 382 39                        @ ../Task/Src/Control_Gaimbal_Task.c:382:39
 	str	r0, [sp, #24]
-	.loc	2 381 30                        @ ../Task/Src/Control_Gaimbal_Task.c:381:30
+	.loc	2 382 30                        @ ../Task/Src/Control_Gaimbal_Task.c:382:30
 	b	.LBB8_8
-.Ltmp93:
+.Ltmp96:
 .LBB8_8:
-	.loc	2 383 27 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:383:27
+	.loc	2 384 27 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:384:27
 	ldr	r0, [sp, #8]                    @ 4-byte Reload
 	vldr	s0, [r0, #8]
 	movs	r0, #0
 	vldr	s2, .LCPI8_1
-	.loc	2 383 56 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:383:56
+	.loc	2 384 56 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:384:56
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
 	str	r0, [sp, #4]                    @ 4-byte Spill
 	ble	.LBB8_10
 	b	.LBB8_9
 .LBB8_9:
-	.loc	2 384 27 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:384:27
+	.loc	2 385 27 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:385:27
 	ldr	r0, [sp, #8]                    @ 4-byte Reload
 	vldr	s0, [r0, #8]
 	vldr	s2, .LCPI8_2
 	movs	r0, #0
-	.loc	2 384 36 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:384:36
+	.loc	2 385 36 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:385:36
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
 	it	lt
@@ -1708,356 +1680,356 @@ Yaw_Comp_State_Update:
 	.loc	2 0 0                           @ ../Task/Src/Control_Gaimbal_Task.c:0:0
 	ldr	r1, [sp, #8]                    @ 4-byte Reload
 	ldr	r0, [sp, #4]                    @ 4-byte Reload
-	.loc	2 383 26 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:383:26
+	.loc	2 384 26 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:384:26
 	and	r0, r0, #1
-	.loc	2 383 24 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:383:24
+	.loc	2 384 24 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:384:24
 	strb.w	r0, [sp, #15]
-	.loc	2 385 23 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:385:23
+	.loc	2 386 23 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:386:23
 	vldr	s0, [r1, #8]
 	vmov.f32	s2, #2.000000e+00
 	movs	r0, #0
-	.loc	2 385 32 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:385:32
+	.loc	2 386 32 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:386:32
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
 	mov	r2, r0
 	it	gt
 	movgt	r2, #1
-	.loc	2 385 20                        @ ../Task/Src/Control_Gaimbal_Task.c:385:20
+	.loc	2 386 20                        @ ../Task/Src/Control_Gaimbal_Task.c:386:20
 	strb.w	r2, [sp, #14]
-	.loc	2 386 19 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:386:19
+	.loc	2 387 19 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:387:19
 	vldr	s0, [r1, #8]
 	vldr	s2, .LCPI8_3
-	.loc	2 386 28 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:386:28
+	.loc	2 387 28 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:387:28
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
 	it	lt
 	movlt	r0, #1
-	.loc	2 386 16                        @ ../Task/Src/Control_Gaimbal_Task.c:386:16
+	.loc	2 387 16                        @ ../Task/Src/Control_Gaimbal_Task.c:387:16
 	strb.w	r0, [sp, #13]
-	.loc	2 387 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:387:5
+	.loc	2 388 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:388:5
 	b	.LBB8_11
-.Ltmp94:
+.Ltmp97:
 .LBB8_11:
-	.loc	2 389 9                         @ ../Task/Src/Control_Gaimbal_Task.c:389:9
+	.loc	2 390 9                         @ ../Task/Src/Control_Gaimbal_Task.c:390:9
 	movw	r0, :lower16:yaw_comp_state
 	movt	r0, :upper16:yaw_comp_state
 	ldrb	r0, [r0]
-.Ltmp95:
-	.loc	2 389 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:389:9
+.Ltmp98:
+	.loc	2 390 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:390:9
 	cmp	r0, #0
 	bne	.LBB8_20
 	b	.LBB8_12
 .LBB8_12:
-.Ltmp96:
-	.loc	2 390 27 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:390:27
+.Ltmp99:
+	.loc	2 391 27 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:391:27
 	movw	r1, :lower16:yaw_pi_exit_count
 	movt	r1, :upper16:yaw_pi_exit_count
 	movs	r0, #0
 	strh	r0, [r1]
-.Ltmp97:
-	.loc	2 391 13                        @ ../Task/Src/Control_Gaimbal_Task.c:391:13
+.Ltmp100:
+	.loc	2 392 13                        @ ../Task/Src/Control_Gaimbal_Task.c:392:13
 	ldrb.w	r0, [sp, #15]
-.Ltmp98:
-	.loc	2 391 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:391:13
+.Ltmp101:
+	.loc	2 392 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:392:13
 	cbz	r0, .LBB8_18
 	b	.LBB8_13
 .LBB8_13:
-.Ltmp99:
-	.loc	2 392 17 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:392:17
+.Ltmp102:
+	.loc	2 393 17 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:393:17
 	movw	r0, :lower16:yaw_pi_enter_count
 	movt	r0, :upper16:yaw_pi_enter_count
 	ldrh	r0, [r0]
-.Ltmp100:
-	.loc	2 392 17 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:392:17
+.Ltmp103:
+	.loc	2 393 17 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:393:17
 	lsrs	r0, r0, #2
 	cmp	r0, #74
 	bhi	.LBB8_15
 	b	.LBB8_14
 .LBB8_14:
-.Ltmp101:
-	.loc	2 393 35 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:393:35
+.Ltmp104:
+	.loc	2 394 35 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:394:35
 	movw	r1, :lower16:yaw_pi_enter_count
 	movt	r1, :upper16:yaw_pi_enter_count
 	ldrh	r0, [r1]
 	adds	r0, #1
 	strh	r0, [r1]
-	.loc	2 394 13                        @ ../Task/Src/Control_Gaimbal_Task.c:394:13
+	.loc	2 395 13                        @ ../Task/Src/Control_Gaimbal_Task.c:395:13
 	b	.LBB8_15
-.Ltmp102:
+.Ltmp105:
 .LBB8_15:
-	.loc	2 395 17                        @ ../Task/Src/Control_Gaimbal_Task.c:395:17
+	.loc	2 396 17                        @ ../Task/Src/Control_Gaimbal_Task.c:396:17
 	movw	r0, :lower16:yaw_pi_enter_count
 	movt	r0, :upper16:yaw_pi_enter_count
 	ldrh	r0, [r0]
-.Ltmp103:
-	.loc	2 395 17 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:395:17
+.Ltmp106:
+	.loc	2 396 17 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:396:17
 	cmp.w	r0, #300
 	blo	.LBB8_17
 	b	.LBB8_16
 .LBB8_16:
-.Ltmp104:
-	.loc	2 396 32 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:396:32
+.Ltmp107:
+	.loc	2 397 32 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:397:32
 	movw	r1, :lower16:yaw_comp_state
 	movt	r1, :upper16:yaw_comp_state
 	movs	r0, #1
 	strb	r0, [r1]
-	.loc	2 397 36                        @ ../Task/Src/Control_Gaimbal_Task.c:397:36
+	.loc	2 398 36                        @ ../Task/Src/Control_Gaimbal_Task.c:398:36
 	movw	r1, :lower16:yaw_pi_enter_count
 	movt	r1, :upper16:yaw_pi_enter_count
 	movs	r0, #0
 	strh	r0, [r1]
-	.loc	2 398 38                        @ ../Task/Src/Control_Gaimbal_Task.c:398:38
+	.loc	2 399 38                        @ ../Task/Src/Control_Gaimbal_Task.c:399:38
 	movw	r1, :lower16:yaw_pi_reset_pending
 	movt	r1, :upper16:yaw_pi_reset_pending
 	strb	r0, [r1]
-	.loc	2 399 17                        @ ../Task/Src/Control_Gaimbal_Task.c:399:17
+	.loc	2 400 17                        @ ../Task/Src/Control_Gaimbal_Task.c:400:17
 	movw	r0, :lower16:Yaw_CompSYM_PID
 	movt	r0, :upper16:Yaw_CompSYM_PID
 	movw	r2, :lower16:Yaw_CompSYM_PID_Param
 	movt	r2, :upper16:Yaw_CompSYM_PID_Param
 	movs	r1, #3
 	bl	PID_Init
-	.loc	2 400 13                        @ ../Task/Src/Control_Gaimbal_Task.c:400:13
+	.loc	2 401 13                        @ ../Task/Src/Control_Gaimbal_Task.c:401:13
 	b	.LBB8_17
-.Ltmp105:
-.LBB8_17:
-	.loc	2 401 9                         @ ../Task/Src/Control_Gaimbal_Task.c:401:9
-	b	.LBB8_19
-.Ltmp106:
-.LBB8_18:
-	.loc	2 402 32                        @ ../Task/Src/Control_Gaimbal_Task.c:402:32
-	movw	r1, :lower16:yaw_pi_enter_count
-	movt	r1, :upper16:yaw_pi_enter_count
-	movs	r0, #0
-	strh	r0, [r1]
-	b	.LBB8_19
-.Ltmp107:
-.LBB8_19:
-	.loc	2 404 5                         @ ../Task/Src/Control_Gaimbal_Task.c:404:5
-	b	.LBB8_32
 .Ltmp108:
-.LBB8_20:
-	.loc	2 405 28                        @ ../Task/Src/Control_Gaimbal_Task.c:405:28
+.LBB8_17:
+	.loc	2 402 9                         @ ../Task/Src/Control_Gaimbal_Task.c:402:9
+	b	.LBB8_19
+.Ltmp109:
+.LBB8_18:
+	.loc	2 403 32                        @ ../Task/Src/Control_Gaimbal_Task.c:403:32
 	movw	r1, :lower16:yaw_pi_enter_count
 	movt	r1, :upper16:yaw_pi_enter_count
 	movs	r0, #0
 	strh	r0, [r1]
-.Ltmp109:
-	.loc	2 406 13                        @ ../Task/Src/Control_Gaimbal_Task.c:406:13
+	b	.LBB8_19
+.Ltmp110:
+.LBB8_19:
+	.loc	2 405 5                         @ ../Task/Src/Control_Gaimbal_Task.c:405:5
+	b	.LBB8_32
+.Ltmp111:
+.LBB8_20:
+	.loc	2 406 28                        @ ../Task/Src/Control_Gaimbal_Task.c:406:28
+	movw	r1, :lower16:yaw_pi_enter_count
+	movt	r1, :upper16:yaw_pi_enter_count
+	movs	r0, #0
+	strh	r0, [r1]
+.Ltmp112:
+	.loc	2 407 13                        @ ../Task/Src/Control_Gaimbal_Task.c:407:13
 	ldrb.w	r0, [sp, #14]
-	.loc	2 406 24 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:406:24
+	.loc	2 407 24 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:407:24
 	cbnz	r0, .LBB8_22
 	b	.LBB8_21
 .LBB8_21:
-	.loc	2 406 27                        @ ../Task/Src/Control_Gaimbal_Task.c:406:27
+	.loc	2 407 27                        @ ../Task/Src/Control_Gaimbal_Task.c:407:27
 	ldrb.w	r0, [sp, #13]
-.Ltmp110:
-	.loc	2 406 13                        @ ../Task/Src/Control_Gaimbal_Task.c:406:13
+.Ltmp113:
+	.loc	2 407 13                        @ ../Task/Src/Control_Gaimbal_Task.c:407:13
 	cbz	r0, .LBB8_28
 	b	.LBB8_22
 .LBB8_22:
-.Ltmp111:
-	.loc	2 407 17 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:407:17
+.Ltmp114:
+	.loc	2 408 17 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:408:17
 	ldrb.w	r0, [sp, #14]
-.Ltmp112:
-	.loc	2 407 17 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:407:17
+.Ltmp115:
+	.loc	2 408 17 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:408:17
 	cbz	r0, .LBB8_24
 	b	.LBB8_23
 .LBB8_23:
-.Ltmp113:
-	.loc	2 408 35 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:408:35
+.Ltmp116:
+	.loc	2 409 35 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:409:35
 	movw	r1, :lower16:yaw_pi_exit_count
 	movt	r1, :upper16:yaw_pi_exit_count
 	movs	r0, #25
 	strh	r0, [r1]
-	.loc	2 409 13                        @ ../Task/Src/Control_Gaimbal_Task.c:409:13
+	.loc	2 410 13                        @ ../Task/Src/Control_Gaimbal_Task.c:410:13
 	b	.LBB8_27
-.Ltmp114:
+.Ltmp117:
 .LBB8_24:
-	.loc	2 409 24 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:409:24
+	.loc	2 410 24 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:410:24
 	movw	r0, :lower16:yaw_pi_exit_count
 	movt	r0, :upper16:yaw_pi_exit_count
 	ldrh	r0, [r0]
-.Ltmp115:
-	.loc	2 409 24                        @ ../Task/Src/Control_Gaimbal_Task.c:409:24
+.Ltmp118:
+	.loc	2 410 24                        @ ../Task/Src/Control_Gaimbal_Task.c:410:24
 	cmp	r0, #24
 	bhi	.LBB8_26
 	b	.LBB8_25
 .LBB8_25:
-.Ltmp116:
-	.loc	2 410 34 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:410:34
+.Ltmp119:
+	.loc	2 411 34 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:411:34
 	movw	r1, :lower16:yaw_pi_exit_count
 	movt	r1, :upper16:yaw_pi_exit_count
 	ldrh	r0, [r1]
 	adds	r0, #1
 	strh	r0, [r1]
-	.loc	2 411 13                        @ ../Task/Src/Control_Gaimbal_Task.c:411:13
+	.loc	2 412 13                        @ ../Task/Src/Control_Gaimbal_Task.c:412:13
 	b	.LBB8_26
-.Ltmp117:
+.Ltmp120:
 .LBB8_26:
 	.loc	2 0 13 is_stmt 0                @ ../Task/Src/Control_Gaimbal_Task.c:0:13
 	b	.LBB8_27
 .LBB8_27:
-	.loc	2 412 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:412:9
+	.loc	2 413 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:413:9
 	b	.LBB8_29
-.Ltmp118:
+.Ltmp121:
 .LBB8_28:
-	.loc	2 413 31                        @ ../Task/Src/Control_Gaimbal_Task.c:413:31
+	.loc	2 414 31                        @ ../Task/Src/Control_Gaimbal_Task.c:414:31
 	movw	r1, :lower16:yaw_pi_exit_count
 	movt	r1, :upper16:yaw_pi_exit_count
 	movs	r0, #0
 	strh	r0, [r1]
 	b	.LBB8_29
-.Ltmp119:
+.Ltmp122:
 .LBB8_29:
-	.loc	2 415 13                        @ ../Task/Src/Control_Gaimbal_Task.c:415:13
+	.loc	2 416 13                        @ ../Task/Src/Control_Gaimbal_Task.c:416:13
 	movw	r0, :lower16:yaw_pi_exit_count
 	movt	r0, :upper16:yaw_pi_exit_count
 	ldrh	r0, [r0]
-.Ltmp120:
-	.loc	2 415 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:415:13
+.Ltmp123:
+	.loc	2 416 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:416:13
 	cmp	r0, #25
 	blo	.LBB8_31
 	b	.LBB8_30
 .LBB8_30:
-.Ltmp121:
-	.loc	2 416 28 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:416:28
+.Ltmp124:
+	.loc	2 417 28 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:417:28
 	movw	r1, :lower16:yaw_comp_state
 	movt	r1, :upper16:yaw_comp_state
 	movs	r0, #0
 	strb	r0, [r1]
-	.loc	2 417 31                        @ ../Task/Src/Control_Gaimbal_Task.c:417:31
+	.loc	2 418 31                        @ ../Task/Src/Control_Gaimbal_Task.c:418:31
 	movw	r1, :lower16:yaw_pi_exit_count
 	movt	r1, :upper16:yaw_pi_exit_count
 	strh	r0, [r1]
-	.loc	2 418 34                        @ ../Task/Src/Control_Gaimbal_Task.c:418:34
+	.loc	2 419 34                        @ ../Task/Src/Control_Gaimbal_Task.c:419:34
 	movw	r1, :lower16:yaw_pi_reset_pending
 	movt	r1, :upper16:yaw_pi_reset_pending
 	movs	r0, #1
 	strb	r0, [r1]
-	.loc	2 419 9                         @ ../Task/Src/Control_Gaimbal_Task.c:419:9
+	.loc	2 420 9                         @ ../Task/Src/Control_Gaimbal_Task.c:420:9
 	b	.LBB8_31
-.Ltmp122:
+.Ltmp125:
 .LBB8_31:
 	.loc	2 0 9 is_stmt 0                 @ ../Task/Src/Control_Gaimbal_Task.c:0:9
 	b	.LBB8_32
 .LBB8_32:
-.Ltmp123:
-	.loc	2 422 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:422:9
+.Ltmp126:
+	.loc	2 423 9 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:423:9
 	movw	r0, :lower16:yaw_comp_state
 	movt	r0, :upper16:yaw_comp_state
 	ldrb	r0, [r0]
-.Ltmp124:
-	.loc	2 422 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:422:9
+.Ltmp127:
+	.loc	2 423 9 is_stmt 0               @ ../Task/Src/Control_Gaimbal_Task.c:423:9
 	cmp	r0, #1
 	bne	.LBB8_36
 	b	.LBB8_33
 .LBB8_33:
-.Ltmp125:
-	.loc	2 423 22 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:423:22
+.Ltmp128:
+	.loc	2 424 22 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:424:22
 	movw	r0, :lower16:yaw_pi_blend
 	movt	r0, :upper16:yaw_pi_blend
 	vldr	s0, [r0]
 	vldr	s2, .LCPI8_5
 	vadd.f32	s0, s0, s2
 	vstr	s0, [r0]
-.Ltmp126:
-	.loc	2 424 13                        @ ../Task/Src/Control_Gaimbal_Task.c:424:13
+.Ltmp129:
+	.loc	2 425 13                        @ ../Task/Src/Control_Gaimbal_Task.c:425:13
 	vldr	s0, [r0]
 	vmov.f32	s2, #1.000000e+00
-.Ltmp127:
-	.loc	2 424 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:424:13
+.Ltmp130:
+	.loc	2 425 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:425:13
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
 	ble	.LBB8_35
 	b	.LBB8_34
 .LBB8_34:
-.Ltmp128:
-	.loc	2 424 47                        @ ../Task/Src/Control_Gaimbal_Task.c:424:47
+.Ltmp131:
+	.loc	2 425 47                        @ ../Task/Src/Control_Gaimbal_Task.c:425:47
 	movw	r1, :lower16:yaw_pi_blend
 	movt	r1, :upper16:yaw_pi_blend
 	mov.w	r0, #1065353216
 	str	r0, [r1]
-	.loc	2 424 34                        @ ../Task/Src/Control_Gaimbal_Task.c:424:34
+	.loc	2 425 34                        @ ../Task/Src/Control_Gaimbal_Task.c:425:34
 	b	.LBB8_35
-.Ltmp129:
+.Ltmp132:
 .LBB8_35:
-	.loc	2 425 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:425:5
+	.loc	2 426 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:426:5
 	b	.LBB8_42
-.Ltmp130:
+.Ltmp133:
 .LBB8_36:
-	.loc	2 426 22                        @ ../Task/Src/Control_Gaimbal_Task.c:426:22
+	.loc	2 427 22                        @ ../Task/Src/Control_Gaimbal_Task.c:427:22
 	movw	r0, :lower16:yaw_pi_blend
 	movt	r0, :upper16:yaw_pi_blend
 	vldr	s0, [r0]
 	vldr	s2, .LCPI8_4
 	vadd.f32	s0, s0, s2
 	vstr	s0, [r0]
-.Ltmp131:
-	.loc	2 427 13                        @ ../Task/Src/Control_Gaimbal_Task.c:427:13
+.Ltmp134:
+	.loc	2 428 13                        @ ../Task/Src/Control_Gaimbal_Task.c:428:13
 	vldr	s0, [r0]
-.Ltmp132:
-	.loc	2 427 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:427:13
+.Ltmp135:
+	.loc	2 428 13 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:428:13
 	vcmp.f32	s0, #0
 	vmrs	APSR_nzcv, fpscr
 	bge	.LBB8_38
 	b	.LBB8_37
 .LBB8_37:
-.Ltmp133:
-	.loc	2 427 47                        @ ../Task/Src/Control_Gaimbal_Task.c:427:47
+.Ltmp136:
+	.loc	2 428 47                        @ ../Task/Src/Control_Gaimbal_Task.c:428:47
 	movw	r1, :lower16:yaw_pi_blend
 	movt	r1, :upper16:yaw_pi_blend
 	movs	r0, #0
 	str	r0, [r1]
-	.loc	2 427 34                        @ ../Task/Src/Control_Gaimbal_Task.c:427:34
+	.loc	2 428 34                        @ ../Task/Src/Control_Gaimbal_Task.c:428:34
 	b	.LBB8_38
-.Ltmp134:
+.Ltmp137:
 .LBB8_38:
-	.loc	2 428 13 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:428:13
+	.loc	2 429 13 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:429:13
 	movw	r0, :lower16:yaw_pi_reset_pending
 	movt	r0, :upper16:yaw_pi_reset_pending
 	ldrb	r0, [r0]
-	.loc	2 428 34 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:428:34
+	.loc	2 429 34 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:429:34
 	cbz	r0, .LBB8_41
 	b	.LBB8_39
 .LBB8_39:
-	.loc	2 428 37                        @ ../Task/Src/Control_Gaimbal_Task.c:428:37
+	.loc	2 429 37                        @ ../Task/Src/Control_Gaimbal_Task.c:429:37
 	movw	r0, :lower16:yaw_pi_blend
 	movt	r0, :upper16:yaw_pi_blend
 	vldr	s0, [r0]
-.Ltmp135:
-	.loc	2 428 13                        @ ../Task/Src/Control_Gaimbal_Task.c:428:13
+.Ltmp138:
+	.loc	2 429 13                        @ ../Task/Src/Control_Gaimbal_Task.c:429:13
 	vcmp.f32	s0, #0
 	vmrs	APSR_nzcv, fpscr
 	bne	.LBB8_41
 	b	.LBB8_40
 .LBB8_40:
-.Ltmp136:
-	.loc	2 429 13 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:429:13
+.Ltmp139:
+	.loc	2 430 13 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:430:13
 	movw	r0, :lower16:Yaw_CompSYM_PID
 	movt	r0, :upper16:Yaw_CompSYM_PID
 	movw	r2, :lower16:Yaw_CompSYM_PID_Param
 	movt	r2, :upper16:Yaw_CompSYM_PID_Param
 	movs	r1, #3
 	bl	PID_Init
-	.loc	2 430 34                        @ ../Task/Src/Control_Gaimbal_Task.c:430:34
+	.loc	2 431 34                        @ ../Task/Src/Control_Gaimbal_Task.c:431:34
 	movw	r1, :lower16:yaw_pi_reset_pending
 	movt	r1, :upper16:yaw_pi_reset_pending
 	movs	r0, #0
 	strb	r0, [r1]
-	.loc	2 431 9                         @ ../Task/Src/Control_Gaimbal_Task.c:431:9
+	.loc	2 432 9                         @ ../Task/Src/Control_Gaimbal_Task.c:432:9
 	b	.LBB8_41
-.Ltmp137:
+.Ltmp140:
 .LBB8_41:
 	.loc	2 0 9 is_stmt 0                 @ ../Task/Src/Control_Gaimbal_Task.c:0:9
 	b	.LBB8_42
 .LBB8_42:
-	.loc	2 433 1 epilogue_begin is_stmt 1 @ ../Task/Src/Control_Gaimbal_Task.c:433:1
+	.loc	2 434 1 epilogue_begin is_stmt 1 @ ../Task/Src/Control_Gaimbal_Task.c:434:1
 	add	sp, #40
 	pop	{r7, pc}
-.Ltmp138:
+.Ltmp141:
 	.loc	2 0 1 is_stmt 0                 @ :0:1
-.Ltmp139:
+.Ltmp142:
 	.p2align	2
 @ %bb.43:
 .LCPI8_0:
@@ -2085,7 +2057,7 @@ Yaw_Comp_State_Update:
 	.thumb_func
 Yaw_Wrap_Error:
 .Lfunc_begin9:
-	.loc	2 327 0 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:327:0
+	.loc	2 328 0 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:328:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
@@ -2093,65 +2065,65 @@ Yaw_Wrap_Error:
 	sub	sp, #4
 	.cfi_def_cfa_offset 4
 	vstr	s0, [sp]
-.Ltmp140:
-	.loc	2 328 5 prologue_end            @ ../Task/Src/Control_Gaimbal_Task.c:328:5
+.Ltmp143:
+	.loc	2 329 5 prologue_end            @ ../Task/Src/Control_Gaimbal_Task.c:329:5
 	b	.LBB9_1
 .LBB9_1:                                @ =>This Inner Loop Header: Depth=1
-	.loc	2 328 12 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:328:12
+	.loc	2 329 12 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:329:12
 	vldr	s0, [sp]
 	vldr	s2, .LCPI9_0
-	.loc	2 328 5                         @ ../Task/Src/Control_Gaimbal_Task.c:328:5
+	.loc	2 329 5                         @ ../Task/Src/Control_Gaimbal_Task.c:329:5
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
 	ble	.LBB9_3
 	b	.LBB9_2
 .LBB9_2:                                @   in Loop: Header=BB9_1 Depth=1
-	.loc	2 328 30                        @ ../Task/Src/Control_Gaimbal_Task.c:328:30
+	.loc	2 329 30                        @ ../Task/Src/Control_Gaimbal_Task.c:329:30
 	vldr	s0, [sp]
 	vldr	s2, .LCPI9_3
 	vadd.f32	s0, s0, s2
 	vstr	s0, [sp]
-	.loc	2 328 5                         @ ../Task/Src/Control_Gaimbal_Task.c:328:5
+	.loc	2 329 5                         @ ../Task/Src/Control_Gaimbal_Task.c:329:5
 	b	.LBB9_1
 .LBB9_3:
-	.loc	2 329 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:329:5
+	.loc	2 330 5 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:330:5
 	b	.LBB9_4
 .LBB9_4:                                @ =>This Inner Loop Header: Depth=1
-	.loc	2 329 12 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:329:12
+	.loc	2 330 12 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:330:12
 	vldr	s0, [sp]
 	vldr	s2, .LCPI9_1
-	.loc	2 329 5                         @ ../Task/Src/Control_Gaimbal_Task.c:329:5
+	.loc	2 330 5                         @ ../Task/Src/Control_Gaimbal_Task.c:330:5
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
 	bge	.LBB9_6
 	b	.LBB9_5
 .LBB9_5:                                @   in Loop: Header=BB9_4 Depth=1
-	.loc	2 329 31                        @ ../Task/Src/Control_Gaimbal_Task.c:329:31
+	.loc	2 330 31                        @ ../Task/Src/Control_Gaimbal_Task.c:330:31
 	vldr	s0, [sp]
 	vldr	s2, .LCPI9_2
 	vadd.f32	s0, s0, s2
 	vstr	s0, [sp]
-	.loc	2 329 5                         @ ../Task/Src/Control_Gaimbal_Task.c:329:5
+	.loc	2 330 5                         @ ../Task/Src/Control_Gaimbal_Task.c:330:5
 	b	.LBB9_4
 .LBB9_6:
-	.loc	2 330 12 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:330:12
+	.loc	2 331 12 is_stmt 1              @ ../Task/Src/Control_Gaimbal_Task.c:331:12
 	vldr	s0, [sp]
-	.loc	2 330 5 epilogue_begin is_stmt 0 @ ../Task/Src/Control_Gaimbal_Task.c:330:5
+	.loc	2 331 5 epilogue_begin is_stmt 0 @ ../Task/Src/Control_Gaimbal_Task.c:331:5
 	add	sp, #4
 	bx	lr
-.Ltmp141:
+.Ltmp144:
 	.loc	2 0 5                           @ :0:5
-.Ltmp142:
+.Ltmp145:
 	.p2align	2
 @ %bb.7:
 .LCPI9_0:
-	.long	0x40490fdb                      @ float 3.14159274
+	.long	0x40490fd0                      @ float 3.14159012
 .LCPI9_1:
-	.long	0xc0490fdb                      @ float -3.14159274
+	.long	0xc0490fd0                      @ float -3.14159012
 .LCPI9_2:
-	.long	0x40c90fdb                      @ float 6.28318548
+	.long	0x40c90fd0                      @ float 6.28318023
 .LCPI9_3:
-	.long	0xc0c90fdb                      @ float -6.28318548
+	.long	0xc0c90fd0                      @ float -6.28318023
 .Lfunc_end9:
 	.size	Yaw_Wrap_Error, .Lfunc_end9-Yaw_Wrap_Error
 	.cfi_endproc
@@ -2297,15 +2269,6 @@ Control_Gimbal_Info:
 	.zero	80
 	.size	Control_Gimbal_Info, 80
 
-	.hidden	Pitch_Velocity_PID              @ @Pitch_Velocity_PID
-	.type	Pitch_Velocity_PID,%object
-	.section	.bss.Pitch_Velocity_PID,"aw",%nobits
-	.globl	Pitch_Velocity_PID
-	.p2align	2, 0x0
-Pitch_Velocity_PID:
-	.zero	144
-	.size	Pitch_Velocity_PID, 144
-
 	.type	yaw_error_buf,%object           @ @yaw_error_buf
 	.section	.bss.yaw_error_buf,"aw",%nobits
 	.p2align	2, 0x0
@@ -2382,6 +2345,15 @@ yaw_comp_state:
 Yaw_CompSYM_PID:
 	.zero	144
 	.size	Yaw_CompSYM_PID, 144
+
+	.hidden	Pitch_Velocity_PID              @ @Pitch_Velocity_PID
+	.type	Pitch_Velocity_PID,%object
+	.section	.bss.Pitch_Velocity_PID,"aw",%nobits
+	.globl	Pitch_Velocity_PID
+	.p2align	2, 0x0
+Pitch_Velocity_PID:
+	.zero	144
+	.size	Pitch_Velocity_PID, 144
 
 	.hidden	Yaw_SYM_Velocity_PID            @ @Yaw_SYM_Velocity_PID
 	.type	Yaw_SYM_Velocity_PID,%object
@@ -2526,7 +2498,7 @@ Pitch_MidPoint_MotorAngle:
 	.section	.data.Yaw_MidPoint_MotorAngle,"aw",%progbits
 	.p2align	2, 0x0
 Yaw_MidPoint_MotorAngle:
-	.long	0x3f395834                      @ float 0.724002123
+	.long	0xbf333b10                      @ float -0.700119972
 	.size	Yaw_MidPoint_MotorAngle, 4
 
 	.type	Control_Target_Update.last_type,%object @ @Control_Target_Update.last_type
@@ -2879,21 +2851,6 @@ Control_Mode_Update.last_remote_value:
 	.byte	0                               @ EOM(1)
 	.byte	0                               @ EOM(2)
 	.byte	26                              @ Abbreviation Code
-	.byte	52                              @ DW_TAG_variable
-	.byte	0                               @ DW_CHILDREN_no
-	.byte	2                               @ DW_AT_location
-	.byte	24                              @ DW_FORM_exprloc
-	.byte	3                               @ DW_AT_name
-	.byte	14                              @ DW_FORM_strp
-	.byte	58                              @ DW_AT_decl_file
-	.byte	11                              @ DW_FORM_data1
-	.byte	59                              @ DW_AT_decl_line
-	.byte	5                               @ DW_FORM_data2
-	.byte	73                              @ DW_AT_type
-	.byte	19                              @ DW_FORM_ref4
-	.byte	0                               @ EOM(1)
-	.byte	0                               @ EOM(2)
-	.byte	27                              @ Abbreviation Code
 	.byte	46                              @ DW_TAG_subprogram
 	.byte	1                               @ DW_CHILDREN_yes
 	.byte	17                              @ DW_AT_low_pc
@@ -2912,6 +2869,21 @@ Control_Mode_Update.last_remote_value:
 	.byte	25                              @ DW_FORM_flag_present
 	.byte	63                              @ DW_AT_external
 	.byte	25                              @ DW_FORM_flag_present
+	.byte	0                               @ EOM(1)
+	.byte	0                               @ EOM(2)
+	.byte	27                              @ Abbreviation Code
+	.byte	52                              @ DW_TAG_variable
+	.byte	0                               @ DW_CHILDREN_no
+	.byte	2                               @ DW_AT_location
+	.byte	24                              @ DW_FORM_exprloc
+	.byte	3                               @ DW_AT_name
+	.byte	14                              @ DW_FORM_strp
+	.byte	58                              @ DW_AT_decl_file
+	.byte	11                              @ DW_FORM_data1
+	.byte	59                              @ DW_AT_decl_line
+	.byte	5                               @ DW_FORM_data2
+	.byte	73                              @ DW_AT_type
+	.byte	19                              @ DW_FORM_ref4
 	.byte	0                               @ EOM(1)
 	.byte	0                               @ EOM(2)
 	.byte	28                              @ Abbreviation Code
@@ -2948,7 +2920,7 @@ Control_Mode_Update.last_remote_value:
 	.short	4                               @ DWARF version number
 	.long	.debug_abbrev                   @ Offset Into Abbrev. Section
 	.byte	4                               @ Address Size (in bytes)
-	.byte	1                               @ Abbrev [1] 0xb:0x99b DW_TAG_compile_unit
+	.byte	1                               @ Abbrev [1] 0xb:0x98c DW_TAG_compile_unit
 	.long	.Linfo_string0                  @ DW_AT_producer
 	.short	12                              @ DW_AT_language
 	.long	.Linfo_string1                  @ DW_AT_name
@@ -3816,18 +3788,18 @@ Control_Mode_Update.last_remote_value:
 	.byte	19                              @ Abbrev [19] 0x6a4:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
-	.byte	4
+	.byte	12
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	213                             @ DW_AT_decl_line
-	.long	2464                            @ DW_AT_type
+	.long	2449                            @ DW_AT_type
 	.byte	20                              @ Abbrev [20] 0x6b2:0x18 DW_TAG_lexical_block
 	.long	.Ltmp26                         @ DW_AT_low_pc
-	.long	.Ltmp35-.Ltmp26                 @ DW_AT_high_pc
+	.long	.Ltmp39-.Ltmp26                 @ DW_AT_high_pc
 	.byte	21                              @ Abbrev [21] 0x6bb:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
-	.byte	0
+	.byte	8
 	.long	.Linfo_string152                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	226                             @ DW_AT_decl_line
@@ -3857,13 +3829,13 @@ Control_Mode_Update.last_remote_value:
 	.byte	93
 	.long	.Linfo_string140                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	261                             @ DW_AT_decl_line
+	.short	262                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
 	.byte	23                              @ Abbrev [23] 0x6ff:0x12 DW_TAG_variable
 	.long	.Linfo_string124                @ DW_AT_name
 	.long	1070                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
-	.short	263                             @ DW_AT_decl_line
+	.short	264                             @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Control_Mode_Update.last_remote_value
@@ -3873,8 +3845,8 @@ Control_Mode_Update.last_remote_value:
 	.byte	0
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	261                             @ DW_AT_decl_line
-	.long	2464                            @ DW_AT_type
+	.short	262                             @ DW_AT_decl_line
+	.long	2449                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
 	.byte	9                               @ Abbrev [9] 0x721:0x11 DW_TAG_variable
 	.long	.Linfo_string125                @ DW_AT_name
@@ -3982,7 +3954,7 @@ Control_Mode_Update.last_remote_value:
 	.long	.Linfo_string147                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	117                             @ DW_AT_decl_line
-	.long	2429                            @ DW_AT_type
+	.long	2414                            @ DW_AT_type
 	.byte	21                              @ Abbrev [21] 0x7f9:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
@@ -3990,7 +3962,7 @@ Control_Mode_Update.last_remote_value:
 	.long	.Linfo_string148                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	121                             @ DW_AT_decl_line
-	.long	2435                            @ DW_AT_type
+	.long	2420                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
 	.byte	18                              @ Abbrev [18] 0x808:0x20 DW_TAG_subprogram
 	.long	.Lfunc_begin1                   @ DW_AT_low_pc
@@ -4008,7 +3980,7 @@ Control_Mode_Update.last_remote_value:
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	148                             @ DW_AT_decl_line
-	.long	2464                            @ DW_AT_type
+	.long	2449                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
 	.byte	18                              @ Abbrev [18] 0x828:0x20 DW_TAG_subprogram
 	.long	.Lfunc_begin2                   @ DW_AT_low_pc
@@ -4026,191 +3998,183 @@ Control_Mode_Update.last_remote_value:
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	181                             @ DW_AT_decl_line
-	.long	2464                            @ DW_AT_type
+	.long	2449                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	22                              @ Abbrev [22] 0x848:0x31 DW_TAG_subprogram
+	.byte	22                              @ Abbrev [22] 0x848:0x22 DW_TAG_subprogram
 	.long	.Lfunc_begin5                   @ DW_AT_low_pc
 	.long	.Lfunc_end5-.Lfunc_begin5       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
 	.long	.Linfo_string142                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	291                             @ DW_AT_decl_line
+	.short	292                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
 	.byte	24                              @ Abbrev [24] 0x85a:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
-	.byte	12
+	.byte	4
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	291                             @ DW_AT_decl_line
-	.long	2464                            @ DW_AT_type
-	.byte	26                              @ Abbrev [26] 0x869:0xf DW_TAG_variable
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	8
-	.long	.Linfo_string52                 @ DW_AT_name
-	.byte	2                               @ DW_AT_decl_file
-	.short	314                             @ DW_AT_decl_line
-	.long	131                             @ DW_AT_type
+	.short	292                             @ DW_AT_decl_line
+	.long	2449                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	27                              @ Abbrev [27] 0x879:0x22 DW_TAG_subprogram
+	.byte	26                              @ Abbrev [26] 0x86a:0x22 DW_TAG_subprogram
 	.long	.Lfunc_begin6                   @ DW_AT_low_pc
 	.long	.Lfunc_end6-.Lfunc_begin6       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
 	.long	.Linfo_string143                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	333                             @ DW_AT_decl_line
+	.short	334                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
                                         @ DW_AT_external
-	.byte	26                              @ Abbrev [26] 0x88b:0xf DW_TAG_variable
+	.byte	27                              @ Abbrev [27] 0x87c:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	2
 	.long	.Linfo_string153                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	335                             @ DW_AT_decl_line
+	.short	336                             @ DW_AT_decl_line
 	.long	1328                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	27                              @ Abbrev [27] 0x89b:0x22 DW_TAG_subprogram
+	.byte	26                              @ Abbrev [26] 0x88c:0x22 DW_TAG_subprogram
 	.long	.Lfunc_begin7                   @ DW_AT_low_pc
 	.long	.Lfunc_end7-.Lfunc_begin7       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
 	.long	.Linfo_string144                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	451                             @ DW_AT_decl_line
+	.short	452                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
                                         @ DW_AT_external
-	.byte	24                              @ Abbrev [24] 0x8ad:0xf DW_TAG_formal_parameter
+	.byte	24                              @ Abbrev [24] 0x89e:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	20
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	451                             @ DW_AT_decl_line
-	.long	2464                            @ DW_AT_type
+	.short	452                             @ DW_AT_decl_line
+	.long	2449                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	22                              @ Abbrev [22] 0x8bd:0x9a DW_TAG_subprogram
+	.byte	22                              @ Abbrev [22] 0x8ae:0x9a DW_TAG_subprogram
 	.long	.Lfunc_begin8                   @ DW_AT_low_pc
 	.long	.Lfunc_end8-.Lfunc_begin8       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
 	.long	.Linfo_string145                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	352                             @ DW_AT_decl_line
+	.short	353                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
-	.byte	24                              @ Abbrev [24] 0x8cf:0xf DW_TAG_formal_parameter
+	.byte	24                              @ Abbrev [24] 0x8c0:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	36
 	.long	.Linfo_string154                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	352                             @ DW_AT_decl_line
+	.short	353                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	24                              @ Abbrev [24] 0x8de:0xf DW_TAG_formal_parameter
+	.byte	24                              @ Abbrev [24] 0x8cf:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	32
 	.long	.Linfo_string155                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	352                             @ DW_AT_decl_line
+	.short	353                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	26                              @ Abbrev [26] 0x8ed:0xf DW_TAG_variable
+	.byte	27                              @ Abbrev [27] 0x8de:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	28
 	.long	.Linfo_string156                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	354                             @ DW_AT_decl_line
+	.short	355                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	26                              @ Abbrev [26] 0x8fc:0xf DW_TAG_variable
+	.byte	27                              @ Abbrev [27] 0x8ed:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	24
 	.long	.Linfo_string157                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	355                             @ DW_AT_decl_line
+	.short	356                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	26                              @ Abbrev [26] 0x90b:0xf DW_TAG_variable
+	.byte	27                              @ Abbrev [27] 0x8fc:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	20
 	.long	.Linfo_string158                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	356                             @ DW_AT_decl_line
+	.short	357                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	26                              @ Abbrev [26] 0x91a:0xf DW_TAG_variable
+	.byte	27                              @ Abbrev [27] 0x90b:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	16
 	.long	.Linfo_string159                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	357                             @ DW_AT_decl_line
+	.short	358                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	26                              @ Abbrev [26] 0x929:0xf DW_TAG_variable
+	.byte	27                              @ Abbrev [27] 0x91a:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	15
 	.long	.Linfo_string160                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	358                             @ DW_AT_decl_line
+	.short	359                             @ DW_AT_decl_line
 	.long	1070                            @ DW_AT_type
-	.byte	26                              @ Abbrev [26] 0x938:0xf DW_TAG_variable
+	.byte	27                              @ Abbrev [27] 0x929:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	14
 	.long	.Linfo_string161                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	359                             @ DW_AT_decl_line
+	.short	360                             @ DW_AT_decl_line
 	.long	1070                            @ DW_AT_type
-	.byte	26                              @ Abbrev [26] 0x947:0xf DW_TAG_variable
+	.byte	27                              @ Abbrev [27] 0x938:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	13
 	.long	.Linfo_string162                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	360                             @ DW_AT_decl_line
+	.short	361                             @ DW_AT_decl_line
 	.long	1070                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	28                              @ Abbrev [28] 0x957:0x26 DW_TAG_subprogram
+	.byte	28                              @ Abbrev [28] 0x948:0x26 DW_TAG_subprogram
 	.long	.Lfunc_begin9                   @ DW_AT_low_pc
 	.long	.Lfunc_end9-.Lfunc_begin9       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
 	.long	.Linfo_string146                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	326                             @ DW_AT_decl_line
+	.short	327                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
 	.long	131                             @ DW_AT_type
-	.byte	24                              @ Abbrev [24] 0x96d:0xf DW_TAG_formal_parameter
+	.byte	24                              @ Abbrev [24] 0x95e:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	0
 	.long	.Linfo_string156                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
-	.short	326                             @ DW_AT_decl_line
+	.short	327                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	14                              @ Abbrev [14] 0x97d:0x5 DW_TAG_pointer_type
-	.long	2434                            @ DW_AT_type
-	.byte	29                              @ Abbrev [29] 0x982:0x1 DW_TAG_const_type
-	.byte	3                               @ Abbrev [3] 0x983:0xb DW_TAG_typedef
-	.long	2446                            @ DW_AT_type
+	.byte	14                              @ Abbrev [14] 0x96e:0x5 DW_TAG_pointer_type
+	.long	2419                            @ DW_AT_type
+	.byte	29                              @ Abbrev [29] 0x973:0x1 DW_TAG_const_type
+	.byte	3                               @ Abbrev [3] 0x974:0xb DW_TAG_typedef
+	.long	2431                            @ DW_AT_type
 	.long	.Linfo_string151                @ DW_AT_name
 	.byte	7                               @ DW_AT_decl_file
 	.byte	63                              @ DW_AT_decl_line
-	.byte	3                               @ Abbrev [3] 0x98e:0xb DW_TAG_typedef
-	.long	2457                            @ DW_AT_type
+	.byte	3                               @ Abbrev [3] 0x97f:0xb DW_TAG_typedef
+	.long	2442                            @ DW_AT_type
 	.long	.Linfo_string150                @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	64                              @ DW_AT_decl_line
-	.byte	6                               @ Abbrev [6] 0x999:0x7 DW_TAG_base_type
+	.byte	6                               @ Abbrev [6] 0x98a:0x7 DW_TAG_base_type
 	.long	.Linfo_string149                @ DW_AT_name
 	.byte	7                               @ DW_AT_encoding
 	.byte	4                               @ DW_AT_byte_size
-	.byte	14                              @ Abbrev [14] 0x9a0:0x5 DW_TAG_pointer_type
+	.byte	14                              @ Abbrev [14] 0x991:0x5 DW_TAG_pointer_type
 	.long	308                             @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
 .Ldebug_info_end0:

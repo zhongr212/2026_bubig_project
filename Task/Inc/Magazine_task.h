@@ -57,6 +57,7 @@ typedef struct
 		
 	 float	Magazine_Velocity;
 	 float	Magazine_Angle;
+	  float	Magazine_Angle_last;
 		float Shoot0_Velocity;
 		float Shoot1_Velocity;
 	
@@ -73,4 +74,5 @@ typedef struct
 
 extern Control_Magazine_Info_Typedef Control_Magazine_Info;
 extern int cross_count;
+extern float recover_time;
 #endif

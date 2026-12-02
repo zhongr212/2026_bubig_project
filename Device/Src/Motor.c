@@ -41,7 +41,7 @@ DM_Motor_Info_Typedef DM_Yaw_Motor ={
 
 		  .Control_Mode = MIT,
 			.Param_Range ={
-			   .P_MAX = 3.141593f,
+			   .P_MAX = 3.14159,
 			   .V_MAX = 30.f,
 			   .T_MAX = 10.f		
 			},
