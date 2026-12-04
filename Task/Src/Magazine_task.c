@@ -96,7 +96,7 @@ static void Control_Init(Control_Magazine_Info_Typedef *Control_Magazine_Info){
 
 static void Control_Measure_Update(Control_Magazine_Info_Typedef *Control_Magazine_Info){
 
-	Control_Magazine_Info->Measure.Magazine_Angle = (Magazine_Motor.Data.Angle-Magazine_ZeroPoint_MotorAngle)/360.0f*PI;
+	Control_Magazine_Info->Measure.Magazine_Angle = (Magazine_Motor.Data.Angle-Magazine_ZeroPoint_MotorAngle)/360.0f*2*PI;
   Control_Magazine_Info->Measure.Magazine_Velocity = Magazine_Motor.Data.Velocity/270.0f;//*4.0f/36.0f;// /270µ¥Î»£º·¢/s
 	
 
