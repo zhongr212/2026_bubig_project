@@ -108,8 +108,8 @@ static void Control_Init(Control_Magazine_Info_Typedef *Control_Magazine_Info){
 
 static void Control_Measure_Update(Control_Magazine_Info_Typedef *Control_Magazine_Info){
 
-	Control_Magazine_Info->Measure.Magazine_Angle = (Magazine_Motor.Data.Angle-Magazine_ZeroPoint_MotorAngle)/180.0f*PI;
-  Control_Magazine_Info->Measure.Magazine_Velocity = Magazine_Motor.Data.Velocity/270.0f;//*4.0f/36.0f;// /270µ¥Î»£º·¢/s
+\tControl_Magazine_Info->Measure.Magazine_Angle = (Magazine_Motor.Data.Angle-Magazine_ZeroPoint_MotorAngle)/180.0f*PI;
+  Control_Magazine_Info->Measure.Magazine_Velocity = Magazine_Motor.Data.Velocity/270.0f;//*4.0f/36.0f;// /270ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½/s
 	
 
 	Control_Magazine_Info->Measure.Shoot0_Velocity = Shoot_Motor[0].Data.Velocity;
@@ -146,7 +146,7 @@ static void Control_Mode(Control_Magazine_Info_Typedef *Control_Magazine_Info)
 }
 static void Control_Target_Update(Control_Magazine_Info_Typedef *Control_Magazine_Info){
 	
-Control_Magazine_Info->Target.Magazine_Angle += 0.044f*Control_Magazine_Info->fireRate;//ºóÎªÉäÆµ3£¬0.044ÊÇ¹Ì¶¨ÆæÃîÏµÊý
+Control_Magazine_Info->Target.Magazine_Angle += 0.044f*Control_Magazine_Info->fireRate;//ï¿½ï¿½Îªï¿½ï¿½Æµ3ï¿½ï¿½0.044ï¿½Ç¹Ì¶ï¿½ï¿½ï¿½ï¿½ï¿½Ïµï¿½ï¿½
 if(Control_Magazine_Info->Type == SHOOT_SINGLE)
 {
 	flag___1 = 1;
@@ -243,10 +243,10 @@ float Heat_control(uint16_t Magazine_Velocity)
 	
 	float fire_num = Control_Magazine_Info.Measure.Magazine_Angle*8/(2 *PI);
 	uint16_t recover_heat = Referee_System_Info.robot_status.shooter_barrel_cooling_value;
-	//Ê£ÓàÈÈÁ¿
+	//Ê£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	uint16_t surplus_heat = Referee_System_Info.robot_status.shooter_barrel_heat_limit - fire_num*10 + recover_time/1000*recover_heat;
 	VAL_LIMIT(surplus_heat,0,Referee_System_Info.robot_status.shooter_barrel_heat_limit);
-	float recover_v = recover_heat/10;//»Ö¸´ÈÈÁ¿(·¢)
+	float recover_v = recover_heat/10;//ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½)
 	
 	recover_time = 0;
 	if(surplus_heat <=200)
