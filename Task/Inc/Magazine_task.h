@@ -69,6 +69,14 @@ typedef struct
 	int16_t SendValue[4];
 	
 	uint8_t fire_enable;
+	struct{
+	
+		char fire_block_flag;
+		uint16_t fire_b_time;
+		float block_angle;
+		uint16_t block_time;
+		int16_t exit_out;
+	}block;
 }Control_Magazine_Info_Typedef;
 
 

@@ -30,10 +30,10 @@
  * @note In all modes except GIMBAL_UPPER_COMPUTER, the target values are provided by the remote controller.
  */
 typedef enum{
-		GIMBAL_REMOTE_IMU = 1,      //遥控imu模式         
-    GIMBAL_SLEEP,               //休眠模式 
-//		GIMBAL_REMOTE_JIXIE,        //遥控机械模式
-		GIMBAL_REMOTE_UPPER,          
+	GIMBAL_SLEEP ,         //休眠模式 	
+	GIMBAL_REMOTE_IMU,      //遥控imu模式         
+	GIMBAL_REMOTE_JIXIE,        //遥控机械模式
+	GIMBAL_REMOTE_UPPER,          
 
 	
 }Control_Gimbal_Mode_Type_e;

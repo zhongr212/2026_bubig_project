@@ -30,12 +30,15 @@ static void Control_Target_Update(Control_Magazine_Info_Typedef *Control_Magazin
 static void Control_Magazine_Info_Update(Control_Magazine_Info_Typedef *Control_Magazine_Info);
 static void Control_Mode(Control_Magazine_Info_Typedef *Control_Magazine_Info);
 float Heat_control(uint16_t Magazine_Velocity);
-	
+void block_check(Control_Magazine_Info_Typedef *Control_Magazine_Info);
+void block_deal(Control_Magazine_Info_Typedef *Control_Magazine_Info);
+
+
 Control_Magazine_Info_Typedef Control_Magazine_Info;
 //                                        KP   KI   KD  Alpha Deadband  I_MAX   Output_MAX
 static float Magazine_Angle_PID_Param[7] = {12.6f,0.9f,0.8f, 0.f,  0.f,      1.f,  100.f};
 //                                          KP    KI   KD Alpha Deadband  I_MAX   Output_MAX
-static float Magazine_Velocity_PID_Param[7] = {2000.0f, 0.25f, 5.f, 0.01f, 0.1f, 50.f, 8000.f};
+static float Magazine_Velocity_PID_Param[7] = {3000.0f, 0.25f, 5.f, 0.01f, 0.1f, 50.f, 8000.f};
 
 static float Shoot_Velocity_PID_Param[7] = {65.0f, 0.0f, 0.1f, 0.0f, 0.0f, 0.f, 20000.f};
 
@@ -49,6 +52,10 @@ char frist_flag;
 char pull,last_pull;
 char flag___1;
 float recover_time;
+char fire_block_flag = 0;
+uint16_t fire_b_time = 0;
+char aaa=0;
+
 
 void Magazine_Task(void const * argument)
 {
@@ -63,7 +70,7 @@ void Magazine_Task(void const * argument)
  /* Infinite loop */
 	for(;;)
   {
-		Control_Magazine_Info.Type = SHOOT_SLEEP;
+//		Control_Magazine_Info.Type = SHOOT_SLEEP;
 		Control_Magazine_Info.Measure.Magazine_Angle_last = Control_Magazine_Info.Measure.Magazine_Angle;
 	 	Control_Task_SysTick = osKernelSysTick();
 		Control_Measure_Update(&Control_Magazine_Info);
@@ -84,6 +91,11 @@ static void Control_Init(Control_Magazine_Info_Typedef *Control_Magazine_Info){
   PID_Init(&Shoot0_Velocity_PID,PID_POSITION,Shoot_Velocity_PID_Param);
   PID_Init(&Shoot1_Velocity_PID,PID_POSITION,Shoot_Velocity_PID_Param);
 	
+	
+	Control_Magazine_Info->block.block_time = 0;
+	Control_Magazine_Info->block.fire_block_flag = 0;
+	Control_Magazine_Info->block.fire_b_time = 0;
+	
   Control_Magazine_Info->SendValue[0] = 0;
   Control_Magazine_Info->SendValue[1] = 0;
   Control_Magazine_Info->SendValue[2] = 0;
@@ -96,7 +108,7 @@ static void Control_Init(Control_Magazine_Info_Typedef *Control_Magazine_Info){
 
 static void Control_Measure_Update(Control_Magazine_Info_Typedef *Control_Magazine_Info){
 
-	Control_Magazine_Info->Measure.Magazine_Angle = (Magazine_Motor.Data.Angle-Magazine_ZeroPoint_MotorAngle)/360.0f*PI;
+	Control_Magazine_Info->Measure.Magazine_Angle = (Magazine_Motor.Data.Angle-Magazine_ZeroPoint_MotorAngle)/180.0f*PI;
   Control_Magazine_Info->Measure.Magazine_Velocity = Magazine_Motor.Data.Velocity/270.0f;//*4.0f/36.0f;// /270单位：发/s
 	
 
@@ -108,7 +120,7 @@ static void Control_Measure_Update(Control_Magazine_Info_Typedef *Control_Magazi
 static void Control_Mode(Control_Magazine_Info_Typedef *Control_Magazine_Info)
 {
 	last_pull = pull;
-	pull = remote_ctrl.rc.s[0];
+	pull = remote_ctrl.rc.s[1];
 
 
 		if((last_pull == pull)&&((pull == 3)))
@@ -134,22 +146,22 @@ static void Control_Mode(Control_Magazine_Info_Typedef *Control_Magazine_Info)
 }
 static void Control_Target_Update(Control_Magazine_Info_Typedef *Control_Magazine_Info){
 	
-//Control_Magazine_Info->Target.Magazine_Angle += 0.044f*Control_Magazine_Info->fireRate;//后为射频3，0.044是固定奇妙系数
+Control_Magazine_Info->Target.Magazine_Angle += 0.044f*Control_Magazine_Info->fireRate;//后为射频3，0.044是固定奇妙系数
 if(Control_Magazine_Info->Type == SHOOT_SINGLE)
 {
 	flag___1 = 1;
-Control_Magazine_Info->Target.Magazine_Angle = (Magazine_Motor.Data.Angle-Magazine_ZeroPoint_MotorAngle)/360.0f*PI;
+Control_Magazine_Info->Target.Magazine_Angle = (Magazine_Motor.Data.Angle-Magazine_ZeroPoint_MotorAngle)/180.0f*PI;
 Control_Magazine_Info->Target.Magazine_Angle+=PI/4.0f;
-Control_Magazine_Info->fireSpeed = 4000;
+Control_Magazine_Info->fireSpeed = 6000;
 }
 else if(Control_Magazine_Info->Type == SHOOT_FIRE)
 {
-Control_Magazine_Info->Target.Magazine_Velocity=15;
-Control_Magazine_Info->fireSpeed = 4000;
+Control_Magazine_Info->Target.Magazine_Velocity=12;
+Control_Magazine_Info->fireSpeed = 6000;
 }
 else if(Control_Magazine_Info->Type == SHOOT_BACK)
 {
-Control_Magazine_Info->Target.Magazine_Angle = (Magazine_Motor.Data.Angle-Magazine_ZeroPoint_MotorAngle)/360.0f*PI;
+Control_Magazine_Info->Target.Magazine_Angle = (Magazine_Motor.Data.Angle-Magazine_ZeroPoint_MotorAngle)/180.0f*PI;
 Control_Magazine_Info->Target.Magazine_Angle-=90;
 }
 Control_Magazine_Info->Target.Shoot0_Velocity =   1*Control_Magazine_Info->fireSpeed;
@@ -160,6 +172,7 @@ Control_Magazine_Info->Target.Shoot1_Velocity =  -1*Control_Magazine_Info->fireS
 
 
 static void Control_Magazine_Info_Update(Control_Magazine_Info_Typedef *Control_Magazine_Info){
+	block_check(Control_Magazine_Info);
   if((Control_Magazine_Info->Type == SHOOT_SINGLE)||(Control_Magazine_Info->Type == SHOOT_SINGLE_WAIT))
   {
 	PID_Calculate(&Magazine_Angle_PID,    Control_Magazine_Info->Target.Magazine_Angle, Control_Magazine_Info->Measure.Magazine_Angle);
@@ -174,16 +187,20 @@ static void Control_Magazine_Info_Update(Control_Magazine_Info_Typedef *Control_
 	Control_Magazine_Info->SendValue[1] = (int16_t)(0);
 	Control_Magazine_Info->SendValue[2] = (int16_t)(Shoot0_Velocity_PID.Output);
 	Control_Magazine_Info->SendValue[3] = (int16_t)(Shoot1_Velocity_PID.Output);
-	if(Control_Magazine_Info->Measure.Shoot0_Velocity>=2000)
+	if(Control_Magazine_Info->Measure.Shoot0_Velocity>=3000)
 	{
 	Control_Magazine_Info->SendValue[0] = (int16_t)(Magazine_Velocity_PID.Output);
 	}
-//	if((Control_Magazine_Info->SendValue[0]>6000)&&((Control_Magazine_Info->Measure.Magazine_Angle - Control_Magazine_Info->Measure.Magazine_Angle_last)<=0.001))
-//	{
-//	Control_Magazine_Info->SendValue[0] = 0;//卡弹停止
-//	}
+	if(Control_Magazine_Info->block.fire_block_flag == 1)
+	{
+	block_deal(Control_Magazine_Info);
+	Control_Magazine_Info->SendValue[0] = Control_Magazine_Info->block.exit_out;
+	}
+
+	
 //	USART_Vofa_Justfloat_Transmit(Control_Magazine_Info->Target.Magazine_Angle,Control_Magazine_Info->Measure.Magazine_Angle,0);
 	if(Control_Magazine_Info->Type == SHOOT_SLEEP){
+		Control_Magazine_Info->Target.Magazine_Velocity = 0;
 		Control_Magazine_Info->SendValue[0] = (int16_t)0;
 		Control_Magazine_Info->SendValue[1] = (int16_t)0;
 		Control_Magazine_Info->SendValue[2] = (int16_t)0;
@@ -191,7 +208,35 @@ static void Control_Magazine_Info_Update(Control_Magazine_Info_Typedef *Control_
 	}
 }
 
+void block_check(Control_Magazine_Info_Typedef *Control_Magazine_Info)
+{
+	
+if((Control_Magazine_Info->Target.Magazine_Velocity>0)&&(Control_Magazine_Info->Measure.Magazine_Velocity<=2)&&(Control_Magazine_Info->block.fire_block_flag == 0))
+	{
+		Control_Magazine_Info->block.fire_b_time++;
+		if((Control_Magazine_Info->block.fire_b_time>=100)&&(Control_Magazine_Info->block.fire_block_flag == 0))
+		{
+		Control_Magazine_Info->block.block_angle = Control_Magazine_Info->Measure.Magazine_Angle;
+		Control_Magazine_Info->block.fire_b_time = 0;
+		Control_Magazine_Info->block.fire_block_flag = 1;
+		}
+	}
+	else{
+	Control_Magazine_Info->block.fire_b_time = 0;
+	}
+}
 
+void block_deal(Control_Magazine_Info_Typedef *Control_Magazine_Info)
+{
+	Control_Magazine_Info->block.block_time++;
+	Control_Magazine_Info->block.exit_out = PID_Calculate(&Magazine_Velocity_PID, Control_Magazine_Info->block.block_angle - 14.92257f ,Control_Magazine_Info->Measure.Magazine_Angle);
+	if((Control_Magazine_Info->Measure .Magazine_Angle< Control_Magazine_Info->block.block_angle -  7.46128f)||(Control_Magazine_Info->block.block_time>=100))
+	{
+	Control_Magazine_Info->block.fire_block_flag = 0;
+	Control_Magazine_Info->block.block_time = 0;
+	}
+
+}
 
 float Heat_control(uint16_t Magazine_Velocity)
 {

@@ -36,16 +36,20 @@ float ds;
 }SMC;
 
 extern void YawSMC(SMC* SMC_control,float c1,float c2,float k,float target,float error_eps,float q,float p,float u_max,float J,float epsilon );
-extern void SMC_task_t(SMC* SMC_control,
+extern void SMC_task_all(SMC* SMC_control,
                      float angle_now,
                      float angle_vel,
                      float target_vel,
                      float target_acc);
 extern void SMC_task(SMC* SMC_control,float angle_now,float angle_vel);
+extern void SMC_task_yaw_linear(SMC *control, float angle_now, float angle_vel,
+                                float target_vel, float target_acc);
+extern void SMC_task_yaw_hybrid(SMC *control, float angle_now, float angle_vel,
+                                float target_vel, float target_acc);
 extern SMC SMC_control_yaw;
 extern SMC SMC_control_pitch;
 extern SMC SMC_control_yaw_t;										 
-
+extern SMC SMC_control_yaw_alone;
 
 
 

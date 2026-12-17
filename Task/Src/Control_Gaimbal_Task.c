@@ -17,7 +17,7 @@
 /* Internal Control Function Prototypes --------------------------------------*/
 static void Control_Init(Control_Gimbal_Info_Typedef *Control_Gimbal_Info);
 static void Control_Measure_Update(Control_Gimbal_Info_Typedef *Control_Gimbal_Info);
-static void Control_Target_Update(Control_Gimbal_Info_Typedef *Control_Gimbal_Info);
+static void Control_Target_Update(Control_Gimbal_Info_Typedef *Control_Gimbal_Info, float dt);
 static void Control_Mode_Update(Control_Gimbal_Info_Typedef *Control_Gimbal_Info);
 static void Control_Gimbal_Info_Update(Control_Gimbal_Info_Typedef *Control_Gimbal_Info);
 
@@ -57,6 +57,8 @@ static float Yaw_CompSYM_PID_Param[10] = {6.f, 4.f, 0.f, 0.0f, 4.0f,5.0f, 0.0f, 
 #define YAW_PI_ENTER_WINDOWS      300U  /* 300 ms at 1 kHz */
 #define YAW_PI_EXIT_WINDOWS       25U   /* 25 ms at 1 kHz */
 #define YAW_PI_BLEND_STEP         0.01f
+#define YAW_RC_STEP_PER_COUNT     (-0.000005f)  /* rad per update per RC count */
+#define YAW_RC_RATE_FILTER_TAU    0.020f     /* s */
 
 typedef enum {
     YAW_COMP_SMC_ONLY = 0,
@@ -118,24 +120,29 @@ void Control_GIMBAL_Task(void const * argument)
 {
     /* USER CODE BEGIN Control_Task */
     vTaskDelay(1000);  // Initial delay for system stabilization
-    TickType_t Control_Task_SysTick = 0;
+    TickType_t last_tick;
     Control_Init(&Control_Gimbal_Info);  // Initialize gimbal control system
 //		YawSMC(&SMC_control_yaw,580,0,34,0,0.0002,21,27,2,0.0000177,5400); // c  k  ref error_esp q p u_max j epsilon
 //			YawSMC(&SMC_control_yaw,72,0,415,0,0.000008,21,27,2,0.0000177,6000); // c  k  ref error_esp q p u_max j epsilon
 	YawSMC(&SMC_control_yaw,1080,0,1060,0,0.000008,21,27,15,0.0000177,1000); // c  k  ref error_esp q p u_max j epsilon  ²âÊÔËÙ¿Ø
 	YawSMC(&SMC_control_pitch,120,0,50,0,0.000008,21,27,15,0.003,0); // c  k  ref error_esp q p u_max j epsilon 
 	YawSMC(&SMC_control_yaw_t,37.f,5.5f,10.,0.0f,0.001f,20.0f,27.0f,12.0f,0.01f,1.5f); // c  k  ref error_esp q p u_max j epsilon 
+	YawSMC(&SMC_control_yaw_alone,14.f,0.f,21.f,0.0f,0.0001f,21.0f,27.0f,10.0f,0.0408f,10.0f);
+    last_tick = osKernelSysTick() - 1U;
+	
 			/* Infinite control loop */
     for(;;) 
     {
-        Control_Task_SysTick = osKernelSysTick();  // Get current system tick
-//				Control_Gimbal_Info.Type = GIMBAL_REMOTE_IMU;
+        const TickType_t now = osKernelSysTick();
+        const float dt = (float)(now - last_tick) / (float)configTICK_RATE_HZ;
+        last_tick = now;
+//				Control_Gimbal_Info.Type = GIMBAL_SLEEP;
         // Execute control loop sequence
         Control_Measure_Update(&Control_Gimbal_Info);     // Update sensor measurements with filtering
         Control_Mode_Update(&Control_Gimbal_Info);        // Update control mode based on RC input
-        Control_Target_Update(&Control_Gimbal_Info);      // Update target positions and velocities
+        Control_Target_Update(&Control_Gimbal_Info, dt);  // Update target positions and velocities
         Control_Gimbal_Info_Update(&Control_Gimbal_Info); // Calculate and update motor outputs
-//				USART_Vofa_Justfloat_Transmit(Control_Gimbal_Info.Target.Yaw_Angle,Control_Gimbal_Info.Measure.Yaw_IMU_Angle, Pitch_Velocity_PID.Output);
+				USART_Vofa_Justfloat_Transmit(Control_Gimbal_Info.Target.Yaw_Angle,Control_Gimbal_Info.Measure.Yaw_IMU_Angle, SMC_control_yaw_alone.u);
         osDelay(1);  // 1ms delay for 1kHz control frequency
     }
 }
@@ -210,7 +217,7 @@ static void Control_Measure_Update(Control_Gimbal_Info_Typedef *Control_Gimbal_I
  * @param Control_Gimbal_Info Pointer to gimbal control information structure
  * @retval None
  */
-static void Control_Target_Update(Control_Gimbal_Info_Typedef *Control_Gimbal_Info) 
+static void Control_Target_Update(Control_Gimbal_Info_Typedef *Control_Gimbal_Info, float dt)
 {
     static Control_Gimbal_Mode_Type_e last_type = GIMBAL_SLEEP;
 
@@ -223,15 +230,24 @@ static void Control_Target_Update(Control_Gimbal_Info_Typedef *Control_Gimbal_In
 
     else if (Control_Gimbal_Info->Type == GIMBAL_REMOTE_IMU) 
     {
+        int yaw_rc = remote_ctrl.rc.ch[0];
+        float yaw_step = (abs(yaw_rc) < 10) ? 0.0f : yaw_rc * YAW_RC_STEP_PER_COUNT;
+        float yaw_rate_command = yaw_step / dt;
+        float yaw_rate = (last_type == GIMBAL_REMOTE_IMU)
+                         ? Control_Gimbal_Info->Target.Yaw_Velocity : 0.0f;
 				float pitch_add;
 				pitch_add = vtm_rc_data.mouse.y*-0.000050733f;
         // Remote control mode: use RC channel inputs
         Control_Gimbal_Info->Target.Pitch_Angle = remote_ctrl.rc.ch[1] * 0.0007f ; 
 				Control_Gimbal_Info->Target.Pitch_Angle += pitch_add;
-			if(abs(remote_ctrl.rc.ch[0])<10)remote_ctrl.rc.ch[0] = 0;
-        Control_Gimbal_Info->Target.Yaw_Angle +=remote_ctrl.rc.ch[0] * -0.000005f;
-//				Control_Gimbal_Info->Target.Yaw_Angle =TriangleWave_GetValue();
-			 VAL_LIMIT(Control_Gimbal_Info->Target.Pitch_Angle, Pitch_LimitMin_Angle,Pitch_LimitMax_Angle );
+        // Preserve the RC angle mapping. Filter only the internal reference velocity.
+        Control_Gimbal_Info->Target.Yaw_Angle += yaw_step;
+        yaw_rate += (dt / (YAW_RC_RATE_FILTER_TAU + dt)) * (yaw_rate_command - yaw_rate);
+        Control_Gimbal_Info->Target.Yaw_Velocity = yaw_rate;
+        Control_Gimbal_Info->Target.Yaw_Acceleration = 0.0f;
+				VAL_LIMIT(Control_Gimbal_Info->Target.Pitch_Angle, Pitch_LimitMin_Angle,Pitch_LimitMax_Angle );
+			
+				
 				SMC_control_yaw.target = Control_Gimbal_Info->Target.Yaw_Angle;
 				SMC_control_pitch.target = Control_Gimbal_Info->Target.Pitch_Angle;
     }
@@ -296,24 +312,20 @@ static void Control_Gimbal_Info_Update(Control_Gimbal_Info_Typedef *Control_Gimb
 	3		GIMBAL_REMOTE_JIXIE
 	2   GIMBAL_SLEEP
 	*/
-		    switch (Control_Gimbal_Info->Type) 
-    {
-        case GIMBAL_SLEEP:
-            // No active control in sleep mode
-            break;
-        case GIMBAL_REMOTE_UPPER:
-            Control_Gimbal_Remote(Control_Gimbal_Info);
-						break;
-				case GIMBAL_REMOTE_IMU:
-            Control_Gimbal_Remote(Control_Gimbal_Info);
-						break;
-      
-    }
+	
+	if((Control_Gimbal_Info->Type == GIMBAL_REMOTE_IMU)||(Control_Gimbal_Info->Type == GIMBAL_REMOTE_JIXIE)||(Control_Gimbal_Info->Type == GIMBAL_REMOTE_UPPER))
+	{
+	Control_Gimbal_Remote(Control_Gimbal_Info);
+	}
+		   
     // Set output values from PID controllers
     Control_Gimbal_Info->SendValue_pitch =Pitch_Velocity_PID.Output;//(Pitch_Velocity_PID.Output); SMC_control_pitch.u
-    Control_Gimbal_Info->SendValue_yaw =Yaw_SYM_Velocity_PID.Output;//Yaw_Velocity_PID.Output ;//+ Yaw_Velocity_PID.Output;//(SMC_control_yaw.u);//(Yaw_Velocity_PID.Output);
-//    float SendValue_yaw= SMC_control_yaw_t.u+Yaw_CompSYM_PID.Output+0.17*Control_Gimbal_Info->Target.Yaw_Velocity-0.1*Control_Gimbal_Info->Measure.Yaw_IMU_Gyro;
-//    Control_Gimbal_Info->SendValue_yaw =SendValue_yaw;//Yaw_Velocity_PID.Output ;//+ Yaw_Velocity_PID.Output;//(SMC_control_yaw.u);//(Yaw_Velocity_PID.Output);
+  if(Control_Gimbal_Info->Type == GIMBAL_REMOTE_IMU){Control_Gimbal_Info->SendValue_yaw =SMC_control_yaw_alone.u;}//Yaw_Velocity_PID.Output ;//+ Yaw_Velocity_PID.Output;//(SMC_control_yaw.u);//(Yaw_Velocity_PID.Output);
+	else if(Control_Gimbal_Info->Type == GIMBAL_REMOTE_UPPER)
+	{    
+		float SendValue_yaw= SMC_control_yaw_t.u+Yaw_CompSYM_PID.Output+0.17*Control_Gimbal_Info->Target.Yaw_Velocity-0.1*Control_Gimbal_Info->Measure.Yaw_IMU_Gyro;
+    Control_Gimbal_Info->SendValue_yaw =SendValue_yaw;
+	}
     
     // Zero outputs in sleep mode for safety
     if (Control_Gimbal_Info->Type == GIMBAL_SLEEP) 
@@ -454,10 +466,10 @@ void Control_Gimbal_Remote(Control_Gimbal_Info_Typedef *Control_Gimbal_Info)
 if (Control_Gimbal_Info->Type == GIMBAL_REMOTE_UPPER) 
 {
 	// Lower yaw axis cascade control (motor encoder based)
-	   SMC_task(&SMC_control_pitch,Control_Gimbal_Info->Measure.Pitch_Motor_Angle, Control_Gimbal_Info->Measure.Pitch_Motor_Gyro);   
-		PID_Calculate(&Pitch_Velocity_PID, SMC_control_pitch.u,
+			SMC_task(&SMC_control_pitch,Control_Gimbal_Info->Measure.Pitch_Motor_Angle, Control_Gimbal_Info->Measure.Pitch_Motor_Gyro);   
+			PID_Calculate(&Pitch_Velocity_PID, SMC_control_pitch.u,
                   Control_Gimbal_Info->Measure.Pitch_Motor_Gyro);
-		SMC_task_t(&SMC_control_yaw_t,
+			SMC_task_all(&SMC_control_yaw_t,
                      Control_Gimbal_Info->Measure.Yaw_IMU_Angle,
                      Control_Gimbal_Info->Measure.Yaw_IMU_Gyro,
                      Control_Gimbal_Info->Target.Yaw_Velocity,
@@ -466,12 +478,12 @@ if (Control_Gimbal_Info->Type == GIMBAL_REMOTE_UPPER)
 			Yaw_Comp_State_Update(Control_Gimbal_Info->Target.Yaw_Angle,
 			                     Control_Gimbal_Info->Measure.Yaw_IMU_Angle);
 			if (yaw_pi_blend > 0.0f) {
-				PID_Calculate(&Yaw_CompSYM_PID,
+			PID_Calculate(&Yaw_CompSYM_PID,
 				              Control_Gimbal_Info->Target.Yaw_Angle,
 				              Control_Gimbal_Info->Measure.Yaw_IMU_Angle);
-				Yaw_CompSYM_PID.Output *= yaw_pi_blend;
+			Yaw_CompSYM_PID.Output *= yaw_pi_blend;
 			} else {
-				Yaw_CompSYM_PID.Output = 0.0f;
+			Yaw_CompSYM_PID.Output = 0.0f;
 			}
 	
 	
@@ -481,10 +493,15 @@ if (Control_Gimbal_Info->Type == GIMBAL_REMOTE_UPPER)
 if (Control_Gimbal_Info->Type == GIMBAL_REMOTE_IMU) 
 {
 	// Lower yaw axis cascade control (motor encoder based)
-	   SMC_task(&SMC_control_pitch,Control_Gimbal_Info->Measure.Pitch_Motor_Angle, Control_Gimbal_Info->Measure.Pitch_Motor_Gyro);   
+	  SMC_task(&SMC_control_pitch,Control_Gimbal_Info->Measure.Pitch_Motor_Angle, Control_Gimbal_Info->Measure.Pitch_Motor_Gyro);   
 		PID_Calculate(&Pitch_Velocity_PID, SMC_control_pitch.u,
                   Control_Gimbal_Info->Measure.Pitch_Motor_Gyro);
-		SMC_task(&SMC_control_yaw,Control_Gimbal_Info->Measure.Yaw_Motor_Angle, Control_Gimbal_Info->Measure.Yaw_Motor_Gyro);   
+        SMC_control_yaw_alone.target = Control_Gimbal_Info->Target.Yaw_Angle;
+        SMC_task_yaw_hybrid(&SMC_control_yaw_alone,
+                            Control_Gimbal_Info->Measure.Yaw_IMU_Angle,
+                            Control_Gimbal_Info->Measure.Yaw_Motor_Gyro,
+                            Control_Gimbal_Info->Target.Yaw_Velocity,
+                            Control_Gimbal_Info->Target.Yaw_Acceleration);
 //	
 		PID_Calculate(&Yaw_SYM_Velocity_PID, SMC_control_yaw.u ,Control_Gimbal_Info->Measure.Yaw_Motor_Gyro);
 	
