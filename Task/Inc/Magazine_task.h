@@ -77,6 +77,12 @@ typedef struct
 		uint16_t block_time;
 		int16_t exit_out;
 	}block;
+	struct{
+		float fire_num;
+		uint16_t recover_heat;
+		uint16_t surplus_heat;
+	
+	}Heart;
 }Control_Magazine_Info_Typedef;
 
 

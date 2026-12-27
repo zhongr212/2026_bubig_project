@@ -229,25 +229,25 @@ Control_Measure_Update:
 	.cfi_def_cfa_offset 4
 	str	r0, [sp]
 .Ltmp6:
-	.loc	1 111 71 prologue_end           @ ../Task/Src/Magazine_task.c:111:71
+	.loc	1 111 72 prologue_end           @ ../Task/Src/Magazine_task.c:111:72
 	movw	r0, :lower16:Magazine_Motor
 	movt	r0, :upper16:Magazine_Motor
 	vldr	s0, [r0, #28]
-	.loc	1 111 77 is_stmt 0              @ ../Task/Src/Magazine_task.c:111:77
+	.loc	1 111 78 is_stmt 0              @ ../Task/Src/Magazine_task.c:111:78
 	movw	r1, :lower16:Magazine_ZeroPoint_MotorAngle
 	movt	r1, :upper16:Magazine_ZeroPoint_MotorAngle
 	vldr	s2, [r1]
-	.loc	1 111 76                        @ ../Task/Src/Magazine_task.c:111:76
+	.loc	1 111 77                        @ ../Task/Src/Magazine_task.c:111:77
 	vsub.f32	s0, s0, s2
 	vldr	s2, .LCPI2_0
-	.loc	1 111 107                       @ ../Task/Src/Magazine_task.c:111:107
+	.loc	1 111 108                       @ ../Task/Src/Magazine_task.c:111:108
 	vdiv.f32	s0, s0, s2
 	vldr	s2, .LCPI2_1
-	.loc	1 111 114                       @ ../Task/Src/Magazine_task.c:111:114
+	.loc	1 111 115                       @ ../Task/Src/Magazine_task.c:111:115
 	vmul.f32	s0, s0, s2
-	.loc	1 111 2                         @ ../Task/Src/Magazine_task.c:111:2
+	.loc	1 111 3                         @ ../Task/Src/Magazine_task.c:111:3
 	ldr	r1, [sp]
-	.loc	1 111 48                        @ ../Task/Src/Magazine_task.c:111:48
+	.loc	1 111 49                        @ ../Task/Src/Magazine_task.c:111:49
 	vstr	s0, [r1, #20]
 	.loc	1 112 74 is_stmt 1              @ ../Task/Src/Magazine_task.c:112:74
 	ldrsh.w	r0, [r0, #22]
@@ -317,30 +317,17 @@ Control_Target_Update:
 	.cfi_def_cfa_offset 4
 	str	r0, [sp]
 .Ltmp9:
-	.loc	1 149 56 prologue_end           @ ../Task/Src/Magazine_task.c:149:56
-	ldr	r0, [sp]
-	.loc	1 149 79 is_stmt 0              @ ../Task/Src/Magazine_task.c:149:79
-	ldrsh.w	r1, [r0, #38]
-	.loc	1 149 56                        @ ../Task/Src/Magazine_task.c:149:56
-	vmov	s0, r1
-	vcvt.f32.s32	s2, s0
-	.loc	1 149 46                        @ ../Task/Src/Magazine_task.c:149:46
-	vldr	s0, [r0, #4]
-	vldr	s4, .LCPI3_0
-	vfma.f32	s0, s2, s4
-	vstr	s0, [r0, #4]
-.Ltmp10:
-	.loc	1 150 4 is_stmt 1               @ ../Task/Src/Magazine_task.c:150:4
+	.loc	1 150 4 prologue_end            @ ../Task/Src/Magazine_task.c:150:4
 	ldr	r0, [sp]
 	.loc	1 150 27 is_stmt 0              @ ../Task/Src/Magazine_task.c:150:27
 	ldrb.w	r0, [r0, #36]
-.Ltmp11:
+.Ltmp10:
 	.loc	1 150 4                         @ ../Task/Src/Magazine_task.c:150:4
 	cmp	r0, #1
 	bne	.LBB3_2
 	b	.LBB3_1
 .LBB3_1:
-.Ltmp12:
+.Ltmp11:
 	.loc	1 152 11 is_stmt 1              @ ../Task/Src/Magazine_task.c:152:11
 	movw	r1, :lower16:flag___1
 	movt	r1, :upper16:flag___1
@@ -356,10 +343,10 @@ Control_Target_Update:
 	vldr	s2, [r0]
 	.loc	1 153 74                        @ ../Task/Src/Magazine_task.c:153:74
 	vsub.f32	s0, s0, s2
-	vldr	s2, .LCPI3_1
+	vldr	s2, .LCPI3_0
 	.loc	1 153 105                       @ ../Task/Src/Magazine_task.c:153:105
 	vdiv.f32	s0, s0, s2
-	vldr	s2, .LCPI3_2
+	vldr	s2, .LCPI3_1
 	.loc	1 153 112                       @ ../Task/Src/Magazine_task.c:153:112
 	vmul.f32	s0, s0, s2
 	.loc	1 153 1                         @ ../Task/Src/Magazine_task.c:153:1
@@ -370,7 +357,7 @@ Control_Target_Update:
 	ldr	r0, [sp]
 	.loc	1 154 45 is_stmt 0              @ ../Task/Src/Magazine_task.c:154:45
 	vldr	s0, [r0, #4]
-	vldr	s2, .LCPI3_4
+	vldr	s2, .LCPI3_3
 	vadd.f32	s0, s0, s2
 	vstr	s0, [r0, #4]
 	.loc	1 155 1 is_stmt 1               @ ../Task/Src/Magazine_task.c:155:1
@@ -380,19 +367,19 @@ Control_Target_Update:
 	strh	r0, [r1, #40]
 	.loc	1 156 1 is_stmt 1               @ ../Task/Src/Magazine_task.c:156:1
 	b	.LBB3_8
-.Ltmp13:
+.Ltmp12:
 .LBB3_2:
 	.loc	1 157 9                         @ ../Task/Src/Magazine_task.c:157:9
 	ldr	r0, [sp]
 	.loc	1 157 32 is_stmt 0              @ ../Task/Src/Magazine_task.c:157:32
 	ldrb.w	r0, [r0, #36]
-.Ltmp14:
+.Ltmp13:
 	.loc	1 157 9                         @ ../Task/Src/Magazine_task.c:157:9
 	cmp	r0, #3
 	bne	.LBB3_4
 	b	.LBB3_3
 .LBB3_3:
-.Ltmp15:
+.Ltmp14:
 	.loc	1 159 1 is_stmt 1               @ ../Task/Src/Magazine_task.c:159:1
 	ldr	r1, [sp]
 	movs	r0, #0
@@ -404,94 +391,92 @@ Control_Target_Update:
 	movw	r0, #6000
 	.loc	1 160 34 is_stmt 0              @ ../Task/Src/Magazine_task.c:160:34
 	strh	r0, [r1, #40]
-	.loc	1 161 1 is_stmt 1               @ ../Task/Src/Magazine_task.c:161:1
+	.loc	1 162 1 is_stmt 1               @ ../Task/Src/Magazine_task.c:162:1
 	b	.LBB3_7
-.Ltmp16:
+.Ltmp15:
 .LBB3_4:
-	.loc	1 162 9                         @ ../Task/Src/Magazine_task.c:162:9
+	.loc	1 163 9                         @ ../Task/Src/Magazine_task.c:163:9
 	ldr	r0, [sp]
-	.loc	1 162 32 is_stmt 0              @ ../Task/Src/Magazine_task.c:162:32
+	.loc	1 163 32 is_stmt 0              @ ../Task/Src/Magazine_task.c:163:32
 	ldrb.w	r0, [r0, #36]
-.Ltmp17:
-	.loc	1 162 9                         @ ../Task/Src/Magazine_task.c:162:9
+.Ltmp16:
+	.loc	1 163 9                         @ ../Task/Src/Magazine_task.c:163:9
 	cmp	r0, #4
 	bne	.LBB3_6
 	b	.LBB3_5
 .LBB3_5:
-.Ltmp18:
-	.loc	1 164 69 is_stmt 1              @ ../Task/Src/Magazine_task.c:164:69
+.Ltmp17:
+	.loc	1 165 69 is_stmt 1              @ ../Task/Src/Magazine_task.c:165:69
 	movw	r0, :lower16:Magazine_Motor
 	movt	r0, :upper16:Magazine_Motor
 	vldr	s0, [r0, #28]
-	.loc	1 164 75 is_stmt 0              @ ../Task/Src/Magazine_task.c:164:75
+	.loc	1 165 75 is_stmt 0              @ ../Task/Src/Magazine_task.c:165:75
 	movw	r0, :lower16:Magazine_ZeroPoint_MotorAngle
 	movt	r0, :upper16:Magazine_ZeroPoint_MotorAngle
 	vldr	s2, [r0]
-	.loc	1 164 74                        @ ../Task/Src/Magazine_task.c:164:74
+	.loc	1 165 74                        @ ../Task/Src/Magazine_task.c:165:74
 	vsub.f32	s0, s0, s2
-	vldr	s2, .LCPI3_1
-	.loc	1 164 105                       @ ../Task/Src/Magazine_task.c:164:105
+	vldr	s2, .LCPI3_0
+	.loc	1 165 105                       @ ../Task/Src/Magazine_task.c:165:105
 	vdiv.f32	s0, s0, s2
-	vldr	s2, .LCPI3_2
-	.loc	1 164 112                       @ ../Task/Src/Magazine_task.c:164:112
+	vldr	s2, .LCPI3_1
+	.loc	1 165 112                       @ ../Task/Src/Magazine_task.c:165:112
 	vmul.f32	s0, s0, s2
-	.loc	1 164 1                         @ ../Task/Src/Magazine_task.c:164:1
+	.loc	1 165 1                         @ ../Task/Src/Magazine_task.c:165:1
 	ldr	r0, [sp]
-	.loc	1 164 46                        @ ../Task/Src/Magazine_task.c:164:46
-	vstr	s0, [r0, #4]
-	.loc	1 165 1 is_stmt 1               @ ../Task/Src/Magazine_task.c:165:1
-	ldr	r0, [sp]
-	.loc	1 165 45 is_stmt 0              @ ../Task/Src/Magazine_task.c:165:45
-	vldr	s0, [r0, #4]
-	vldr	s2, .LCPI3_3
-	vadd.f32	s0, s0, s2
+	.loc	1 165 46                        @ ../Task/Src/Magazine_task.c:165:46
 	vstr	s0, [r0, #4]
 	.loc	1 166 1 is_stmt 1               @ ../Task/Src/Magazine_task.c:166:1
+	ldr	r0, [sp]
+	.loc	1 166 45 is_stmt 0              @ ../Task/Src/Magazine_task.c:166:45
+	vldr	s0, [r0, #4]
+	vldr	s2, .LCPI3_2
+	vadd.f32	s0, s0, s2
+	vstr	s0, [r0, #4]
+	.loc	1 167 1 is_stmt 1               @ ../Task/Src/Magazine_task.c:167:1
 	b	.LBB3_6
-.Ltmp19:
+.Ltmp18:
 .LBB3_6:
 	.loc	1 0 1 is_stmt 0                 @ ../Task/Src/Magazine_task.c:0:1
 	b	.LBB3_7
 .LBB3_7:
 	b	.LBB3_8
 .LBB3_8:
-	.loc	1 167 53 is_stmt 1              @ ../Task/Src/Magazine_task.c:167:53
-	ldr	r0, [sp]
-	.loc	1 167 76 is_stmt 0              @ ../Task/Src/Magazine_task.c:167:76
-	ldrsh.w	r1, [r0, #40]
-	.loc	1 167 51                        @ ../Task/Src/Magazine_task.c:167:51
-	vmov	s0, r1
-	vcvt.f32.s32	s0, s0
-	.loc	1 167 47                        @ ../Task/Src/Magazine_task.c:167:47
-	vstr	s0, [r0, #8]
 	.loc	1 168 53 is_stmt 1              @ ../Task/Src/Magazine_task.c:168:53
 	ldr	r0, [sp]
 	.loc	1 168 76 is_stmt 0              @ ../Task/Src/Magazine_task.c:168:76
 	ldrsh.w	r1, [r0, #40]
-	.loc	1 168 52                        @ ../Task/Src/Magazine_task.c:168:52
-	rsbs	r1, r1, #0
-	.loc	1 168 50                        @ ../Task/Src/Magazine_task.c:168:50
+	.loc	1 168 51                        @ ../Task/Src/Magazine_task.c:168:51
 	vmov	s0, r1
 	vcvt.f32.s32	s0, s0
 	.loc	1 168 47                        @ ../Task/Src/Magazine_task.c:168:47
+	vstr	s0, [r0, #8]
+	.loc	1 169 53 is_stmt 1              @ ../Task/Src/Magazine_task.c:169:53
+	ldr	r0, [sp]
+	.loc	1 169 76 is_stmt 0              @ ../Task/Src/Magazine_task.c:169:76
+	ldrsh.w	r1, [r0, #40]
+	.loc	1 169 52                        @ ../Task/Src/Magazine_task.c:169:52
+	rsbs	r1, r1, #0
+	.loc	1 169 50                        @ ../Task/Src/Magazine_task.c:169:50
+	vmov	s0, r1
+	vcvt.f32.s32	s0, s0
+	.loc	1 169 47                        @ ../Task/Src/Magazine_task.c:169:47
 	vstr	s0, [r0, #12]
-	.loc	1 170 1 epilogue_begin is_stmt 1 @ ../Task/Src/Magazine_task.c:170:1
+	.loc	1 172 1 epilogue_begin is_stmt 1 @ ../Task/Src/Magazine_task.c:172:1
 	add	sp, #4
 	bx	lr
-.Ltmp20:
+.Ltmp19:
 	.loc	1 0 1 is_stmt 0                 @ :0:1
-.Ltmp21:
+.Ltmp20:
 	.p2align	2
 @ %bb.9:
 .LCPI3_0:
-	.long	0x3d343958                      @ float 0.0439999998
-.LCPI3_1:
 	.long	0x43340000                      @ float 180
-.LCPI3_2:
+.LCPI3_1:
 	.long	0x40490fd0                      @ float 3.14159012
-.LCPI3_3:
+.LCPI3_2:
 	.long	0xc2b40000                      @ float -90
-.LCPI3_4:
+.LCPI3_3:
 	.long	0x3f490fd0                      @ float 0.785397529
 .Lfunc_end3:
 	.size	Control_Target_Update, .Lfunc_end3-Control_Target_Update
@@ -506,7 +491,7 @@ Control_Target_Update:
 	.thumb_func
 Control_Magazine_Info_Update:
 .Lfunc_begin4:
-	.loc	1 174 0 is_stmt 1               @ ../Task/Src/Magazine_task.c:174:0
+	.loc	1 176 0 is_stmt 1               @ ../Task/Src/Magazine_task.c:176:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
@@ -519,228 +504,228 @@ Control_Magazine_Info_Update:
 	sub	sp, #16
 	.cfi_def_cfa_offset 24
 	str	r0, [sp, #12]
-.Ltmp22:
-	.loc	1 175 14 prologue_end           @ ../Task/Src/Magazine_task.c:175:14
+.Ltmp21:
+	.loc	1 177 14 prologue_end           @ ../Task/Src/Magazine_task.c:177:14
 	ldr	r0, [sp, #12]
-	.loc	1 175 2 is_stmt 0               @ ../Task/Src/Magazine_task.c:175:2
+	.loc	1 177 2 is_stmt 0               @ ../Task/Src/Magazine_task.c:177:2
 	bl	block_check
-.Ltmp23:
-	.loc	1 176 7 is_stmt 1               @ ../Task/Src/Magazine_task.c:176:7
+.Ltmp22:
+	.loc	1 178 7 is_stmt 1               @ ../Task/Src/Magazine_task.c:178:7
 	ldr	r0, [sp, #12]
-	.loc	1 176 30 is_stmt 0              @ ../Task/Src/Magazine_task.c:176:30
+	.loc	1 178 30 is_stmt 0              @ ../Task/Src/Magazine_task.c:178:30
 	ldrb.w	r0, [r0, #36]
-	.loc	1 176 51                        @ ../Task/Src/Magazine_task.c:176:51
+	.loc	1 178 51                        @ ../Task/Src/Magazine_task.c:178:51
 	cmp	r0, #1
 	beq	.LBB4_2
 	b	.LBB4_1
 .LBB4_1:
-	.loc	1 176 54                        @ ../Task/Src/Magazine_task.c:176:54
+	.loc	1 178 54                        @ ../Task/Src/Magazine_task.c:178:54
 	ldr	r0, [sp, #12]
-	.loc	1 176 77                        @ ../Task/Src/Magazine_task.c:176:77
+	.loc	1 178 77                        @ ../Task/Src/Magazine_task.c:178:77
 	ldrb.w	r0, [r0, #36]
-.Ltmp24:
-	.loc	1 176 6                         @ ../Task/Src/Magazine_task.c:176:6
+.Ltmp23:
+	.loc	1 178 6                         @ ../Task/Src/Magazine_task.c:178:6
 	cmp	r0, #2
 	bne	.LBB4_3
 	b	.LBB4_2
 .LBB4_2:
-.Ltmp25:
-	.loc	1 178 40 is_stmt 1              @ ../Task/Src/Magazine_task.c:178:40
+.Ltmp24:
+	.loc	1 180 40 is_stmt 1              @ ../Task/Src/Magazine_task.c:180:40
 	ldr	r0, [sp, #12]
-	.loc	1 178 70 is_stmt 0              @ ../Task/Src/Magazine_task.c:178:70
+	.loc	1 180 70 is_stmt 0              @ ../Task/Src/Magazine_task.c:180:70
 	vldr	s0, [r0, #4]
-	.loc	1 178 117                       @ ../Task/Src/Magazine_task.c:178:117
+	.loc	1 180 117                       @ ../Task/Src/Magazine_task.c:180:117
 	vldr	s1, [r0, #20]
-	.loc	1 178 2                         @ ../Task/Src/Magazine_task.c:178:2
+	.loc	1 180 2                         @ ../Task/Src/Magazine_task.c:180:2
 	movw	r0, :lower16:Magazine_Angle_PID
 	movt	r0, :upper16:Magazine_Angle_PID
 	str	r0, [sp, #8]                    @ 4-byte Spill
 	bl	PID_Calculate
 	ldr	r0, [sp, #8]                    @ 4-byte Reload
-	.loc	1 179 60 is_stmt 1              @ ../Task/Src/Magazine_task.c:179:60
+	.loc	1 181 60 is_stmt 1              @ ../Task/Src/Magazine_task.c:181:60
 	vldr	s0, [r0, #52]
-	.loc	1 179 86 is_stmt 0              @ ../Task/Src/Magazine_task.c:179:86
+	.loc	1 181 86 is_stmt 0              @ ../Task/Src/Magazine_task.c:181:86
 	ldr	r0, [sp, #12]
-	.loc	1 179 117                       @ ../Task/Src/Magazine_task.c:179:117
+	.loc	1 181 117                       @ ../Task/Src/Magazine_task.c:181:117
 	vldr	s1, [r0, #16]
-	.loc	1 179 3                         @ ../Task/Src/Magazine_task.c:179:3
+	.loc	1 181 3                         @ ../Task/Src/Magazine_task.c:181:3
 	movw	r0, :lower16:Magazine_Velocity_PID
 	movt	r0, :upper16:Magazine_Velocity_PID
 	bl	PID_Calculate
-	.loc	1 180 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:180:2
+	.loc	1 182 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:182:2
 	b	.LBB4_6
-.Ltmp26:
+.Ltmp25:
 .LBB4_3:
-	.loc	1 181 10                        @ ../Task/Src/Magazine_task.c:181:10
+	.loc	1 183 10                        @ ../Task/Src/Magazine_task.c:183:10
 	ldr	r0, [sp, #12]
-	.loc	1 181 33 is_stmt 0              @ ../Task/Src/Magazine_task.c:181:33
+	.loc	1 183 33 is_stmt 0              @ ../Task/Src/Magazine_task.c:183:33
 	ldrb.w	r0, [r0, #36]
-.Ltmp27:
-	.loc	1 181 10                        @ ../Task/Src/Magazine_task.c:181:10
+.Ltmp26:
+	.loc	1 183 10                        @ ../Task/Src/Magazine_task.c:183:10
 	cmp	r0, #3
 	bne	.LBB4_5
 	b	.LBB4_4
 .LBB4_4:
-.Ltmp28:
-	.loc	1 183 40 is_stmt 1              @ ../Task/Src/Magazine_task.c:183:40
+.Ltmp27:
+	.loc	1 185 40 is_stmt 1              @ ../Task/Src/Magazine_task.c:185:40
 	ldr	r0, [sp, #12]
-	.loc	1 183 70 is_stmt 0              @ ../Task/Src/Magazine_task.c:183:70
+	.loc	1 185 70 is_stmt 0              @ ../Task/Src/Magazine_task.c:185:70
 	vldr	s0, [r0]
-	.loc	1 183 119                       @ ../Task/Src/Magazine_task.c:183:119
+	.loc	1 185 119                       @ ../Task/Src/Magazine_task.c:185:119
 	vldr	s1, [r0, #16]
-	.loc	1 183 2                         @ ../Task/Src/Magazine_task.c:183:2
+	.loc	1 185 2                         @ ../Task/Src/Magazine_task.c:185:2
 	movw	r0, :lower16:Magazine_Velocity_PID
 	movt	r0, :upper16:Magazine_Velocity_PID
 	bl	PID_Calculate
-	.loc	1 184 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:184:2
+	.loc	1 186 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:186:2
 	b	.LBB4_5
-.Ltmp29:
+.Ltmp28:
 .LBB4_5:
 	.loc	1 0 2 is_stmt 0                 @ ../Task/Src/Magazine_task.c:0:2
 	b	.LBB4_6
 .LBB4_6:
-	.loc	1 185 39 is_stmt 1              @ ../Task/Src/Magazine_task.c:185:39
+	.loc	1 187 39 is_stmt 1              @ ../Task/Src/Magazine_task.c:187:39
 	ldr	r0, [sp, #12]
-	.loc	1 185 69 is_stmt 0              @ ../Task/Src/Magazine_task.c:185:69
+	.loc	1 187 69 is_stmt 0              @ ../Task/Src/Magazine_task.c:187:69
 	vldr	s0, [r0, #8]
-	.loc	1 185 119                       @ ../Task/Src/Magazine_task.c:185:119
+	.loc	1 187 119                       @ ../Task/Src/Magazine_task.c:187:119
 	vldr	s1, [r0, #28]
-	.loc	1 185 3                         @ ../Task/Src/Magazine_task.c:185:3
+	.loc	1 187 3                         @ ../Task/Src/Magazine_task.c:187:3
 	movw	r0, :lower16:Shoot0_Velocity_PID
 	movt	r0, :upper16:Shoot0_Velocity_PID
 	str	r0, [sp]                        @ 4-byte Spill
 	bl	PID_Calculate
-	.loc	1 186 39 is_stmt 1              @ ../Task/Src/Magazine_task.c:186:39
+	.loc	1 188 39 is_stmt 1              @ ../Task/Src/Magazine_task.c:188:39
 	ldr	r0, [sp, #12]
-	.loc	1 186 69 is_stmt 0              @ ../Task/Src/Magazine_task.c:186:69
+	.loc	1 188 69 is_stmt 0              @ ../Task/Src/Magazine_task.c:188:69
 	vldr	s0, [r0, #12]
-	.loc	1 186 119                       @ ../Task/Src/Magazine_task.c:186:119
+	.loc	1 188 119                       @ ../Task/Src/Magazine_task.c:188:119
 	vldr	s1, [r0, #32]
-	.loc	1 186 3                         @ ../Task/Src/Magazine_task.c:186:3
+	.loc	1 188 3                         @ ../Task/Src/Magazine_task.c:188:3
 	movw	r0, :lower16:Shoot1_Velocity_PID
 	movt	r0, :upper16:Shoot1_Velocity_PID
 	str	r0, [sp, #4]                    @ 4-byte Spill
 	bl	PID_Calculate
 	ldr	r1, [sp]                        @ 4-byte Reload
 	ldr	r0, [sp, #4]                    @ 4-byte Reload
-	.loc	1 187 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:187:2
+	.loc	1 189 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:189:2
 	ldr	r3, [sp, #12]
 	movs	r2, #0
-	.loc	1 187 38 is_stmt 0              @ ../Task/Src/Magazine_task.c:187:38
+	.loc	1 189 38 is_stmt 0              @ ../Task/Src/Magazine_task.c:189:38
 	strh	r2, [r3, #44]
-	.loc	1 188 70 is_stmt 1              @ ../Task/Src/Magazine_task.c:188:70
+	.loc	1 190 70 is_stmt 1              @ ../Task/Src/Magazine_task.c:190:70
 	vldr	s0, [r1, #52]
-	.loc	1 188 40 is_stmt 0              @ ../Task/Src/Magazine_task.c:188:40
+	.loc	1 190 40 is_stmt 0              @ ../Task/Src/Magazine_task.c:190:40
 	vcvt.s32.f32	s0, s0
 	vmov	r1, s0
-	.loc	1 188 2                         @ ../Task/Src/Magazine_task.c:188:2
+	.loc	1 190 2                         @ ../Task/Src/Magazine_task.c:190:2
 	ldr	r2, [sp, #12]
-	.loc	1 188 38                        @ ../Task/Src/Magazine_task.c:188:38
+	.loc	1 190 38                        @ ../Task/Src/Magazine_task.c:190:38
 	strh	r1, [r2, #46]
-	.loc	1 189 70 is_stmt 1              @ ../Task/Src/Magazine_task.c:189:70
+	.loc	1 191 70 is_stmt 1              @ ../Task/Src/Magazine_task.c:191:70
 	vldr	s0, [r0, #52]
-	.loc	1 189 40 is_stmt 0              @ ../Task/Src/Magazine_task.c:189:40
+	.loc	1 191 40 is_stmt 0              @ ../Task/Src/Magazine_task.c:191:40
 	vcvt.s32.f32	s0, s0
 	vmov	r0, s0
-	.loc	1 189 2                         @ ../Task/Src/Magazine_task.c:189:2
+	.loc	1 191 2                         @ ../Task/Src/Magazine_task.c:191:2
 	ldr	r1, [sp, #12]
-	.loc	1 189 38                        @ ../Task/Src/Magazine_task.c:189:38
+	.loc	1 191 38                        @ ../Task/Src/Magazine_task.c:191:38
 	strh	r0, [r1, #48]
-.Ltmp30:
-	.loc	1 190 5 is_stmt 1               @ ../Task/Src/Magazine_task.c:190:5
+.Ltmp29:
+	.loc	1 192 5 is_stmt 1               @ ../Task/Src/Magazine_task.c:192:5
 	ldr	r0, [sp, #12]
-	.loc	1 190 36 is_stmt 0              @ ../Task/Src/Magazine_task.c:190:36
+	.loc	1 192 36 is_stmt 0              @ ../Task/Src/Magazine_task.c:192:36
 	vldr	s0, [r0, #28]
 	vldr	s2, .LCPI4_0
-.Ltmp31:
-	.loc	1 190 5                         @ ../Task/Src/Magazine_task.c:190:5
+.Ltmp30:
+	.loc	1 192 5                         @ ../Task/Src/Magazine_task.c:192:5
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
 	blt	.LBB4_8
 	b	.LBB4_7
 .LBB4_7:
-.Ltmp32:
-	.loc	1 192 72 is_stmt 1              @ ../Task/Src/Magazine_task.c:192:72
+.Ltmp31:
+	.loc	1 194 72 is_stmt 1              @ ../Task/Src/Magazine_task.c:194:72
 	movw	r0, :lower16:Magazine_Velocity_PID
 	movt	r0, :upper16:Magazine_Velocity_PID
 	vldr	s0, [r0, #52]
-	.loc	1 192 40 is_stmt 0              @ ../Task/Src/Magazine_task.c:192:40
+	.loc	1 194 40 is_stmt 0              @ ../Task/Src/Magazine_task.c:194:40
 	vcvt.s32.f32	s0, s0
 	vmov	r0, s0
-	.loc	1 192 2                         @ ../Task/Src/Magazine_task.c:192:2
+	.loc	1 194 2                         @ ../Task/Src/Magazine_task.c:194:2
 	ldr	r1, [sp, #12]
-	.loc	1 192 38                        @ ../Task/Src/Magazine_task.c:192:38
+	.loc	1 194 38                        @ ../Task/Src/Magazine_task.c:194:38
 	strh	r0, [r1, #42]
-	.loc	1 193 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:193:2
+	.loc	1 195 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:195:2
 	b	.LBB4_8
-.Ltmp33:
+.Ltmp32:
 .LBB4_8:
-	.loc	1 194 5                         @ ../Task/Src/Magazine_task.c:194:5
+	.loc	1 196 5                         @ ../Task/Src/Magazine_task.c:196:5
 	ldr	r0, [sp, #12]
-	.loc	1 194 34 is_stmt 0              @ ../Task/Src/Magazine_task.c:194:34
+	.loc	1 196 34 is_stmt 0              @ ../Task/Src/Magazine_task.c:196:34
 	ldrb.w	r0, [r0, #52]
-.Ltmp34:
-	.loc	1 194 5                         @ ../Task/Src/Magazine_task.c:194:5
+.Ltmp33:
+	.loc	1 196 5                         @ ../Task/Src/Magazine_task.c:196:5
 	cmp	r0, #1
 	bne	.LBB4_10
 	b	.LBB4_9
 .LBB4_9:
-.Ltmp35:
-	.loc	1 196 13 is_stmt 1              @ ../Task/Src/Magazine_task.c:196:13
+.Ltmp34:
+	.loc	1 198 13 is_stmt 1              @ ../Task/Src/Magazine_task.c:198:13
 	ldr	r0, [sp, #12]
-	.loc	1 196 2 is_stmt 0               @ ../Task/Src/Magazine_task.c:196:2
+	.loc	1 198 2 is_stmt 0               @ ../Task/Src/Magazine_task.c:198:2
 	bl	block_deal
-	.loc	1 197 40 is_stmt 1              @ ../Task/Src/Magazine_task.c:197:40
+	.loc	1 199 40 is_stmt 1              @ ../Task/Src/Magazine_task.c:199:40
 	ldr	r1, [sp, #12]
-	.loc	1 197 69 is_stmt 0              @ ../Task/Src/Magazine_task.c:197:69
+	.loc	1 199 69 is_stmt 0              @ ../Task/Src/Magazine_task.c:199:69
 	ldrh	r0, [r1, #62]
-	.loc	1 197 38                        @ ../Task/Src/Magazine_task.c:197:38
+	.loc	1 199 38                        @ ../Task/Src/Magazine_task.c:199:38
 	strh	r0, [r1, #42]
-	.loc	1 198 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:198:2
+	.loc	1 200 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:200:2
 	b	.LBB4_10
-.Ltmp36:
+.Ltmp35:
 .LBB4_10:
-	.loc	1 202 5                         @ ../Task/Src/Magazine_task.c:202:5
+	.loc	1 204 5                         @ ../Task/Src/Magazine_task.c:204:5
 	ldr	r0, [sp, #12]
-	.loc	1 202 28 is_stmt 0              @ ../Task/Src/Magazine_task.c:202:28
+	.loc	1 204 28 is_stmt 0              @ ../Task/Src/Magazine_task.c:204:28
 	ldrb.w	r0, [r0, #36]
-.Ltmp37:
-	.loc	1 202 5                         @ ../Task/Src/Magazine_task.c:202:5
+.Ltmp36:
+	.loc	1 204 5                         @ ../Task/Src/Magazine_task.c:204:5
 	cbnz	r0, .LBB4_12
 	b	.LBB4_11
 .LBB4_11:
-.Ltmp38:
-	.loc	1 203 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:203:3
-	ldr	r1, [sp, #12]
-	movs	r0, #0
-	.loc	1 203 51 is_stmt 0              @ ../Task/Src/Magazine_task.c:203:51
-	str	r0, [r1]
-	.loc	1 204 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:204:3
-	ldr	r1, [sp, #12]
-	.loc	1 204 39 is_stmt 0              @ ../Task/Src/Magazine_task.c:204:39
-	strh	r0, [r1, #42]
+.Ltmp37:
 	.loc	1 205 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:205:3
 	ldr	r1, [sp, #12]
-	.loc	1 205 39 is_stmt 0              @ ../Task/Src/Magazine_task.c:205:39
-	strh	r0, [r1, #44]
+	movs	r0, #0
+	.loc	1 205 51 is_stmt 0              @ ../Task/Src/Magazine_task.c:205:51
+	str	r0, [r1]
 	.loc	1 206 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:206:3
 	ldr	r1, [sp, #12]
 	.loc	1 206 39 is_stmt 0              @ ../Task/Src/Magazine_task.c:206:39
-	strh	r0, [r1, #46]
+	strh	r0, [r1, #42]
 	.loc	1 207 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:207:3
 	ldr	r1, [sp, #12]
 	.loc	1 207 39 is_stmt 0              @ ../Task/Src/Magazine_task.c:207:39
+	strh	r0, [r1, #44]
+	.loc	1 208 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:208:3
+	ldr	r1, [sp, #12]
+	.loc	1 208 39 is_stmt 0              @ ../Task/Src/Magazine_task.c:208:39
+	strh	r0, [r1, #46]
+	.loc	1 209 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:209:3
+	ldr	r1, [sp, #12]
+	.loc	1 209 39 is_stmt 0              @ ../Task/Src/Magazine_task.c:209:39
 	strh	r0, [r1, #48]
-	.loc	1 208 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:208:2
+	.loc	1 210 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:210:2
 	b	.LBB4_12
-.Ltmp39:
+.Ltmp38:
 .LBB4_12:
-	.loc	1 209 1 epilogue_begin          @ ../Task/Src/Magazine_task.c:209:1
+	.loc	1 211 1 epilogue_begin          @ ../Task/Src/Magazine_task.c:211:1
 	add	sp, #16
 	pop	{r7, pc}
-.Ltmp40:
+.Ltmp39:
 	.loc	1 0 1 is_stmt 0                 @ :0:1
-.Ltmp41:
+.Ltmp40:
 	.p2align	2
 @ %bb.13:
 .LCPI4_0:
@@ -760,7 +745,7 @@ Control_Magazine_Info_Update:
 	.thumb_func
 block_check:
 .Lfunc_begin5:
-	.loc	1 212 0 is_stmt 1               @ ../Task/Src/Magazine_task.c:212:0
+	.loc	1 214 0 is_stmt 1               @ ../Task/Src/Magazine_task.c:214:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
@@ -768,100 +753,102 @@ block_check:
 	sub	sp, #4
 	.cfi_def_cfa_offset 4
 	str	r0, [sp]
-.Ltmp42:
-	.loc	1 214 5 prologue_end            @ ../Task/Src/Magazine_task.c:214:5
+.Ltmp41:
+	.loc	1 216 5 prologue_end            @ ../Task/Src/Magazine_task.c:216:5
 	ldr	r0, [sp]
-	.loc	1 214 35 is_stmt 0              @ ../Task/Src/Magazine_task.c:214:35
+	.loc	1 216 35 is_stmt 0              @ ../Task/Src/Magazine_task.c:216:35
 	vldr	s0, [r0]
-	.loc	1 214 55                        @ ../Task/Src/Magazine_task.c:214:55
+	.loc	1 216 55                        @ ../Task/Src/Magazine_task.c:216:55
 	vcmp.f32	s0, #0
 	vmrs	APSR_nzcv, fpscr
 	ble	.LBB5_7
 	b	.LBB5_1
 .LBB5_1:
-	.loc	1 214 58                        @ ../Task/Src/Magazine_task.c:214:58
+	.loc	1 216 58                        @ ../Task/Src/Magazine_task.c:216:58
 	ldr	r0, [sp]
-	.loc	1 214 89                        @ ../Task/Src/Magazine_task.c:214:89
+	.loc	1 216 89                        @ ../Task/Src/Magazine_task.c:216:89
 	vldr	s0, [r0, #16]
-	vmov.f32	s2, #2.000000e+00
-	.loc	1 214 110                       @ ../Task/Src/Magazine_task.c:214:110
-	vcmp.f32	s0, s2
+	.loc	1 216 58                        @ ../Task/Src/Magazine_task.c:216:58
+	vcvt.f64.f32	d0, s0
+	vmov.f64	d1, #5.000000e-01
+	.loc	1 216 112                       @ ../Task/Src/Magazine_task.c:216:112
+	vcmp.f64	d0, d1
 	vmrs	APSR_nzcv, fpscr
 	bgt	.LBB5_7
 	b	.LBB5_2
 .LBB5_2:
-	.loc	1 214 113                       @ ../Task/Src/Magazine_task.c:214:113
+	.loc	1 216 115                       @ ../Task/Src/Magazine_task.c:216:115
 	ldr	r0, [sp]
-	.loc	1 214 142                       @ ../Task/Src/Magazine_task.c:214:142
+	.loc	1 216 144                       @ ../Task/Src/Magazine_task.c:216:144
 	ldrb.w	r0, [r0, #52]
-.Ltmp43:
-	.loc	1 214 4                         @ ../Task/Src/Magazine_task.c:214:4
+.Ltmp42:
+	.loc	1 216 4                         @ ../Task/Src/Magazine_task.c:216:4
 	cbnz	r0, .LBB5_7
 	b	.LBB5_3
 .LBB5_3:
-.Ltmp44:
-	.loc	1 216 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:216:3
+.Ltmp43:
+	.loc	1 218 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:218:3
 	ldr	r1, [sp]
-	.loc	1 216 43 is_stmt 0              @ ../Task/Src/Magazine_task.c:216:43
+	.loc	1 218 43 is_stmt 0              @ ../Task/Src/Magazine_task.c:218:43
 	ldrh	r0, [r1, #54]
 	adds	r0, #1
 	strh	r0, [r1, #54]
-.Ltmp45:
-	.loc	1 217 7 is_stmt 1               @ ../Task/Src/Magazine_task.c:217:7
+.Ltmp44:
+	.loc	1 219 7 is_stmt 1               @ ../Task/Src/Magazine_task.c:219:7
 	ldr	r0, [sp]
-	.loc	1 217 36 is_stmt 0              @ ../Task/Src/Magazine_task.c:217:36
+	.loc	1 219 36 is_stmt 0              @ ../Task/Src/Magazine_task.c:219:36
 	ldrh	r0, [r0, #54]
-	.loc	1 217 53                        @ ../Task/Src/Magazine_task.c:217:53
-	cmp	r0, #100
+	.loc	1 219 53                        @ ../Task/Src/Magazine_task.c:219:53
+	cmp	r0, #200
 	blt	.LBB5_6
 	b	.LBB5_4
 .LBB5_4:
-	.loc	1 217 56                        @ ../Task/Src/Magazine_task.c:217:56
+	.loc	1 219 56                        @ ../Task/Src/Magazine_task.c:219:56
 	ldr	r0, [sp]
-	.loc	1 217 85                        @ ../Task/Src/Magazine_task.c:217:85
+	.loc	1 219 85                        @ ../Task/Src/Magazine_task.c:219:85
 	ldrb.w	r0, [r0, #52]
-.Ltmp46:
-	.loc	1 217 6                         @ ../Task/Src/Magazine_task.c:217:6
+.Ltmp45:
+	.loc	1 219 6                         @ ../Task/Src/Magazine_task.c:219:6
 	cbnz	r0, .LBB5_6
 	b	.LBB5_5
 .LBB5_5:
-.Ltmp47:
-	.loc	1 219 46 is_stmt 1              @ ../Task/Src/Magazine_task.c:219:46
+.Ltmp46:
+	.loc	1 221 46 is_stmt 1              @ ../Task/Src/Magazine_task.c:221:46
 	ldr	r1, [sp]
-	.loc	1 219 77 is_stmt 0              @ ../Task/Src/Magazine_task.c:219:77
+	.loc	1 221 77 is_stmt 0              @ ../Task/Src/Magazine_task.c:221:77
 	ldr	r0, [r1, #20]
-	.loc	1 219 44                        @ ../Task/Src/Magazine_task.c:219:44
+	.loc	1 221 44                        @ ../Task/Src/Magazine_task.c:221:44
 	str	r0, [r1, #56]
-	.loc	1 220 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:220:3
+	.loc	1 222 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:222:3
 	ldr	r1, [sp]
 	movs	r0, #0
-	.loc	1 220 44 is_stmt 0              @ ../Task/Src/Magazine_task.c:220:44
+	.loc	1 222 44 is_stmt 0              @ ../Task/Src/Magazine_task.c:222:44
 	strh	r0, [r1, #54]
-	.loc	1 221 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:221:3
+	.loc	1 223 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:223:3
 	ldr	r1, [sp]
 	movs	r0, #1
-	.loc	1 221 48 is_stmt 0              @ ../Task/Src/Magazine_task.c:221:48
+	.loc	1 223 48 is_stmt 0              @ ../Task/Src/Magazine_task.c:223:48
 	strb.w	r0, [r1, #52]
-	.loc	1 222 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:222:3
+	.loc	1 224 3 is_stmt 1               @ ../Task/Src/Magazine_task.c:224:3
 	b	.LBB5_6
-.Ltmp48:
+.Ltmp47:
 .LBB5_6:
-	.loc	1 223 2                         @ ../Task/Src/Magazine_task.c:223:2
-	b	.LBB5_8
-.Ltmp49:
-.LBB5_7:
 	.loc	1 225 2                         @ ../Task/Src/Magazine_task.c:225:2
+	b	.LBB5_8
+.Ltmp48:
+.LBB5_7:
+	.loc	1 227 2                         @ ../Task/Src/Magazine_task.c:227:2
 	ldr	r1, [sp]
 	movs	r0, #0
-	.loc	1 225 43 is_stmt 0              @ ../Task/Src/Magazine_task.c:225:43
+	.loc	1 227 43 is_stmt 0              @ ../Task/Src/Magazine_task.c:227:43
 	strh	r0, [r1, #54]
 	b	.LBB5_8
-.Ltmp50:
+.Ltmp49:
 .LBB5_8:
-	.loc	1 227 1 epilogue_begin is_stmt 1 @ ../Task/Src/Magazine_task.c:227:1
+	.loc	1 229 1 epilogue_begin is_stmt 1 @ ../Task/Src/Magazine_task.c:229:1
 	add	sp, #4
 	bx	lr
-.Ltmp51:
+.Ltmp50:
 .Lfunc_end5:
 	.size	block_check, .Lfunc_end5-block_check
 	.cfi_endproc
@@ -877,7 +864,7 @@ block_check:
 	.thumb_func
 block_deal:
 .Lfunc_begin6:
-	.loc	1 230 0                         @ ../Task/Src/Magazine_task.c:230:0
+	.loc	1 232 0                         @ ../Task/Src/Magazine_task.c:232:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
@@ -890,78 +877,78 @@ block_deal:
 	sub	sp, #8
 	.cfi_def_cfa_offset 16
 	str	r0, [sp, #4]
-.Ltmp52:
-	.loc	1 231 2 prologue_end            @ ../Task/Src/Magazine_task.c:231:2
+.Ltmp51:
+	.loc	1 233 2 prologue_end            @ ../Task/Src/Magazine_task.c:233:2
 	ldr	r1, [sp, #4]
-	.loc	1 231 41 is_stmt 0              @ ../Task/Src/Magazine_task.c:231:41
+	.loc	1 233 41 is_stmt 0              @ ../Task/Src/Magazine_task.c:233:41
 	ldrh	r0, [r1, #60]
 	adds	r0, #1
 	strh	r0, [r1, #60]
-	.loc	1 232 80 is_stmt 1              @ ../Task/Src/Magazine_task.c:232:80
+	.loc	1 234 80 is_stmt 1              @ ../Task/Src/Magazine_task.c:234:80
 	ldr	r0, [sp, #4]
-	.loc	1 232 165 is_stmt 0             @ ../Task/Src/Magazine_task.c:232:165
+	.loc	1 234 165 is_stmt 0             @ ../Task/Src/Magazine_task.c:234:165
 	vldr	s1, [r0, #20]
-	.loc	1 232 109                       @ ../Task/Src/Magazine_task.c:232:109
+	.loc	1 234 109                       @ ../Task/Src/Magazine_task.c:234:109
 	vldr	s0, [r0, #56]
 	vldr	s2, .LCPI6_0
-	.loc	1 232 121                       @ ../Task/Src/Magazine_task.c:232:121
+	.loc	1 234 121                       @ ../Task/Src/Magazine_task.c:234:121
 	vadd.f32	s0, s0, s2
-	.loc	1 232 42                        @ ../Task/Src/Magazine_task.c:232:42
+	.loc	1 234 42                        @ ../Task/Src/Magazine_task.c:234:42
 	movw	r0, :lower16:Magazine_Velocity_PID
 	movt	r0, :upper16:Magazine_Velocity_PID
 	bl	PID_Calculate
 	vcvt.s32.f32	s0, s0
 	vmov	r0, s0
-	.loc	1 232 2                         @ ../Task/Src/Magazine_task.c:232:2
+	.loc	1 234 2                         @ ../Task/Src/Magazine_task.c:234:2
 	ldr	r1, [sp, #4]
-	.loc	1 232 40                        @ ../Task/Src/Magazine_task.c:232:40
+	.loc	1 234 40                        @ ../Task/Src/Magazine_task.c:234:40
 	strh	r0, [r1, #62]
-.Ltmp53:
-	.loc	1 233 6 is_stmt 1               @ ../Task/Src/Magazine_task.c:233:6
+.Ltmp52:
+	.loc	1 235 6 is_stmt 1               @ ../Task/Src/Magazine_task.c:235:6
 	ldr	r0, [sp, #4]
-	.loc	1 233 38 is_stmt 0              @ ../Task/Src/Magazine_task.c:233:38
+	.loc	1 235 38 is_stmt 0              @ ../Task/Src/Magazine_task.c:235:38
 	vldr	s0, [r0, #20]
-	.loc	1 233 83                        @ ../Task/Src/Magazine_task.c:233:83
+	.loc	1 235 83                        @ ../Task/Src/Magazine_task.c:235:83
 	vldr	s2, [r0, #56]
 	vldr	s4, .LCPI6_1
-	.loc	1 233 95                        @ ../Task/Src/Magazine_task.c:233:95
+	.loc	1 235 95                        @ ../Task/Src/Magazine_task.c:235:95
 	vadd.f32	s2, s2, s4
-	.loc	1 233 107                       @ ../Task/Src/Magazine_task.c:233:107
+	.loc	1 235 107                       @ ../Task/Src/Magazine_task.c:235:107
 	vcmp.f32	s0, s2
 	vmrs	APSR_nzcv, fpscr
 	blt	.LBB6_2
 	b	.LBB6_1
 .LBB6_1:
-	.loc	1 233 110                       @ ../Task/Src/Magazine_task.c:233:110
+	.loc	1 235 110                       @ ../Task/Src/Magazine_task.c:235:110
 	ldr	r0, [sp, #4]
-	.loc	1 233 139                       @ ../Task/Src/Magazine_task.c:233:139
+	.loc	1 235 139                       @ ../Task/Src/Magazine_task.c:235:139
 	ldrh	r0, [r0, #60]
-.Ltmp54:
-	.loc	1 233 5                         @ ../Task/Src/Magazine_task.c:233:5
+.Ltmp53:
+	.loc	1 235 5                         @ ../Task/Src/Magazine_task.c:235:5
 	cmp	r0, #100
 	blt	.LBB6_3
 	b	.LBB6_2
 .LBB6_2:
-.Ltmp55:
-	.loc	1 235 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:235:2
+.Ltmp54:
+	.loc	1 237 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:237:2
 	ldr	r1, [sp, #4]
 	movs	r0, #0
-	.loc	1 235 47 is_stmt 0              @ ../Task/Src/Magazine_task.c:235:47
+	.loc	1 237 47 is_stmt 0              @ ../Task/Src/Magazine_task.c:237:47
 	strb.w	r0, [r1, #52]
-	.loc	1 236 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:236:2
+	.loc	1 238 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:238:2
 	ldr	r1, [sp, #4]
-	.loc	1 236 42 is_stmt 0              @ ../Task/Src/Magazine_task.c:236:42
+	.loc	1 238 42 is_stmt 0              @ ../Task/Src/Magazine_task.c:238:42
 	strh	r0, [r1, #60]
-	.loc	1 237 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:237:2
+	.loc	1 239 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:239:2
 	b	.LBB6_3
-.Ltmp56:
+.Ltmp55:
 .LBB6_3:
-	.loc	1 239 1 epilogue_begin          @ ../Task/Src/Magazine_task.c:239:1
+	.loc	1 241 1 epilogue_begin          @ ../Task/Src/Magazine_task.c:241:1
 	add	sp, #8
 	pop	{r7, pc}
-.Ltmp57:
+.Ltmp56:
 	.loc	1 0 1 is_stmt 0                 @ :0:1
-.Ltmp58:
+.Ltmp57:
 	.p2align	2
 @ %bb.4:
 .LCPI6_0:
@@ -983,222 +970,234 @@ block_deal:
 	.thumb_func
 Heat_control:
 .Lfunc_begin7:
-	.loc	1 242 0 is_stmt 1               @ ../Task/Src/Magazine_task.c:242:0
+	.loc	1 244 0 is_stmt 1               @ ../Task/Src/Magazine_task.c:244:0
 	.fnstart
 	.cfi_startproc
 @ %bb.0:
-	.pad	#16
-	sub	sp, #16
-	.cfi_def_cfa_offset 16
+	.pad	#8
+	sub	sp, #8
+	.cfi_def_cfa_offset 8
                                         @ kill: def $r1 killed $r0
-	strh.w	r0, [sp, #14]
-.Ltmp59:
-	.loc	1 244 49 prologue_end           @ ../Task/Src/Magazine_task.c:244:49
-	movw	r0, :lower16:Control_Magazine_Info
-	movt	r0, :upper16:Control_Magazine_Info
-	vldr	s0, [r0, #20]
+	strh.w	r0, [sp, #6]
+.Ltmp58:
+	.loc	1 246 71 prologue_end           @ ../Task/Src/Magazine_task.c:246:71
+	movw	r1, :lower16:Control_Magazine_Info
+	movt	r1, :upper16:Control_Magazine_Info
+	vldr	s0, [r1, #20]
 	vmov.f32	s2, #8.000000e+00
-	.loc	1 244 63 is_stmt 0              @ ../Task/Src/Magazine_task.c:244:63
+	.loc	1 246 85 is_stmt 0              @ ../Task/Src/Magazine_task.c:246:85
 	vmul.f32	s0, s0, s2
 	vldr	s2, .LCPI7_0
-	.loc	1 244 65                        @ ../Task/Src/Magazine_task.c:244:65
+	.loc	1 246 87                        @ ../Task/Src/Magazine_task.c:246:87
 	vdiv.f32	s0, s0, s2
-	.loc	1 244 8                         @ ../Task/Src/Magazine_task.c:244:8
-	vstr	s0, [sp, #8]
-	.loc	1 245 59 is_stmt 1              @ ../Task/Src/Magazine_task.c:245:59
+	.loc	1 246 39                        @ ../Task/Src/Magazine_task.c:246:39
+	vstr	s0, [r1, #64]
+	.loc	1 247 78 is_stmt 1              @ ../Task/Src/Magazine_task.c:247:78
 	movw	r0, :lower16:Referee_System_Info
 	movt	r0, :upper16:Referee_System_Info
-	ldrh.w	r1, [r0, #63]
-	.loc	1 245 11 is_stmt 0              @ ../Task/Src/Magazine_task.c:245:11
-	strh.w	r1, [sp, #6]
-	.loc	1 247 59 is_stmt 1              @ ../Task/Src/Magazine_task.c:247:59
+	ldrh.w	r2, [r0, #63]
+	.loc	1 247 43 is_stmt 0              @ ../Task/Src/Magazine_task.c:247:43
+	strh.w	r2, [r1, #68]
+	.loc	1 249 78 is_stmt 1              @ ../Task/Src/Magazine_task.c:249:78
 	ldrh.w	r0, [r0, #65]
-	.loc	1 247 26 is_stmt 0              @ ../Task/Src/Magazine_task.c:247:26
+	.loc	1 249 45 is_stmt 0              @ ../Task/Src/Magazine_task.c:249:45
 	vmov	s0, r0
 	vcvt.f32.s32	s0, s0
-	.loc	1 247 87                        @ ../Task/Src/Magazine_task.c:247:87
-	vldr	s2, [sp, #8]
+	.loc	1 249 134                       @ ../Task/Src/Magazine_task.c:249:134
+	vldr	s2, [r1, #64]
 	vmov.f32	s4, #-1.000000e+01
-	.loc	1 247 85                        @ ../Task/Src/Magazine_task.c:247:85
+	.loc	1 249 104                       @ ../Task/Src/Magazine_task.c:249:104
 	vfma.f32	s0, s2, s4
-	.loc	1 247 101                       @ ../Task/Src/Magazine_task.c:247:101
+	.loc	1 249 148                       @ ../Task/Src/Magazine_task.c:249:148
 	movw	r0, :lower16:recover_time
 	movt	r0, :upper16:recover_time
 	vldr	s2, [r0]
 	vldr	s4, .LCPI7_1
-	.loc	1 247 113                       @ ../Task/Src/Magazine_task.c:247:113
+	.loc	1 249 160                       @ ../Task/Src/Magazine_task.c:249:160
 	vdiv.f32	s2, s2, s4
-	.loc	1 247 119                       @ ../Task/Src/Magazine_task.c:247:119
-	ldrh.w	r0, [sp, #6]
+	.loc	1 249 194                       @ ../Task/Src/Magazine_task.c:249:194
+	ldrh.w	r0, [r1, #68]
+	.loc	1 249 166                       @ ../Task/Src/Magazine_task.c:249:166
 	vmov	s4, r0
 	vcvt.f32.s32	s4, s4
-	.loc	1 247 99                        @ ../Task/Src/Magazine_task.c:247:99
+	.loc	1 249 146                       @ ../Task/Src/Magazine_task.c:249:146
 	vfma.f32	s0, s2, s4
-	.loc	1 247 26                        @ ../Task/Src/Magazine_task.c:247:26
+	.loc	1 249 45                        @ ../Task/Src/Magazine_task.c:249:45
 	vcvt.u32.f32	s0, s0
 	vmov	r0, s0
-	.loc	1 247 11                        @ ../Task/Src/Magazine_task.c:247:11
-	strh.w	r0, [sp, #4]
-	.loc	1 248 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:248:2
+	.loc	1 249 43                        @ ../Task/Src/Magazine_task.c:249:43
+	strh.w	r0, [r1, #70]
+	.loc	1 250 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:250:2
 	b	.LBB7_1
 .LBB7_1:
-.Ltmp60:
-	.loc	1 248 2 is_stmt 0               @ ../Task/Src/Magazine_task.c:248:2
-	ldrh.w	r0, [sp, #4]
+.Ltmp59:
+	.loc	1 250 2 is_stmt 0               @ ../Task/Src/Magazine_task.c:250:2
+	movw	r0, :lower16:Control_Magazine_Info
+	movt	r0, :upper16:Control_Magazine_Info
+	ldrh.w	r0, [r0, #70]
 	movw	r1, :lower16:Referee_System_Info
 	movt	r1, :upper16:Referee_System_Info
 	ldrh.w	r1, [r1, #65]
-.Ltmp61:
-	.loc	1 248 2                         @ ../Task/Src/Magazine_task.c:248:2
+.Ltmp60:
+	.loc	1 250 2                         @ ../Task/Src/Magazine_task.c:250:2
 	cmp	r0, r1
 	ble	.LBB7_3
 	b	.LBB7_2
 .LBB7_2:
-.Ltmp62:
-	.loc	1 248 2                         @ ../Task/Src/Magazine_task.c:248:2
+.Ltmp61:
+	.loc	1 250 2                         @ ../Task/Src/Magazine_task.c:250:2
 	movw	r0, :lower16:Referee_System_Info
 	movt	r0, :upper16:Referee_System_Info
 	ldrh.w	r0, [r0, #65]
-	strh.w	r0, [sp, #4]
+	movw	r1, :lower16:Control_Magazine_Info
+	movt	r1, :upper16:Control_Magazine_Info
+	strh.w	r0, [r1, #70]
 	b	.LBB7_6
-.Ltmp63:
+.Ltmp62:
 .LBB7_3:
-	.loc	1 248 2                         @ ../Task/Src/Magazine_task.c:248:2
-	ldrh.w	r0, [sp, #4]
-.Ltmp64:
-	.loc	1 248 2                         @ ../Task/Src/Magazine_task.c:248:2
+	.loc	1 250 2                         @ ../Task/Src/Magazine_task.c:250:2
+	movw	r0, :lower16:Control_Magazine_Info
+	movt	r0, :upper16:Control_Magazine_Info
+	ldrh.w	r0, [r0, #70]
+.Ltmp63:
+	.loc	1 250 2                         @ ../Task/Src/Magazine_task.c:250:2
 	cmp.w	r0, #-1
 	bgt	.LBB7_5
 	b	.LBB7_4
 .LBB7_4:
-	.loc	1 0 2                           @ ../Task/Src/Magazine_task.c:0:2
+.Ltmp64:
+	.loc	1 250 2                         @ ../Task/Src/Magazine_task.c:250:2
+	movw	r1, :lower16:Control_Magazine_Info
+	movt	r1, :upper16:Control_Magazine_Info
 	movs	r0, #0
-.Ltmp65:
-	.loc	1 248 2                         @ ../Task/Src/Magazine_task.c:248:2
-	strh.w	r0, [sp, #4]
+	strh.w	r0, [r1, #70]
 	b	.LBB7_5
-.Ltmp66:
+.Ltmp65:
 .LBB7_5:
 	.loc	1 0 2                           @ ../Task/Src/Magazine_task.c:0:2
 	b	.LBB7_6
 .LBB7_6:
-	.loc	1 248 2                         @ ../Task/Src/Magazine_task.c:248:2
+	.loc	1 250 2                         @ ../Task/Src/Magazine_task.c:250:2
 	b	.LBB7_7
-.Ltmp67:
+.Ltmp66:
 .LBB7_7:
-	.loc	1 249 20 is_stmt 1              @ ../Task/Src/Magazine_task.c:249:20
-	ldrh.w	r0, [sp, #6]
-	movw	r1, #39322
-	movt	r1, #6553
-	.loc	1 249 32 is_stmt 0              @ ../Task/Src/Magazine_task.c:249:32
-	umull	r1, r0, r0, r1
-	.loc	1 249 20                        @ ../Task/Src/Magazine_task.c:249:20
-	vmov	s0, r0
+	.loc	1 251 48 is_stmt 1              @ ../Task/Src/Magazine_task.c:251:48
+	movw	r0, :lower16:Control_Magazine_Info
+	movt	r0, :upper16:Control_Magazine_Info
+	ldrh.w	r1, [r0, #68]
+	movw	r2, #39322
+	movt	r2, #6553
+	.loc	1 251 60 is_stmt 0              @ ../Task/Src/Magazine_task.c:251:60
+	umull	r2, r1, r1, r2
+	.loc	1 251 20                        @ ../Task/Src/Magazine_task.c:251:20
+	vmov	s0, r1
 	vcvt.f32.s32	s0, s0
-	.loc	1 249 8                         @ ../Task/Src/Magazine_task.c:249:8
+	.loc	1 251 8                         @ ../Task/Src/Magazine_task.c:251:8
 	vstr	s0, [sp]
-	.loc	1 251 15 is_stmt 1              @ ../Task/Src/Magazine_task.c:251:15
-	movw	r1, :lower16:recover_time
-	movt	r1, :upper16:recover_time
-	movs	r0, #0
-	str	r0, [r1]
+.Ltmp67:
+	.loc	1 254 33 is_stmt 1              @ ../Task/Src/Magazine_task.c:254:33
+	ldrh.w	r0, [r0, #70]
 .Ltmp68:
-	.loc	1 252 5                         @ ../Task/Src/Magazine_task.c:252:5
-	ldrh.w	r0, [sp, #4]
-.Ltmp69:
-	.loc	1 252 5 is_stmt 0               @ ../Task/Src/Magazine_task.c:252:5
+	.loc	1 254 5 is_stmt 0               @ ../Task/Src/Magazine_task.c:254:5
 	cmp	r0, #200
 	bgt	.LBB7_9
 	b	.LBB7_8
 .LBB7_8:
-.Ltmp70:
-	.loc	1 254 34 is_stmt 1              @ ../Task/Src/Magazine_task.c:254:34
-	ldrh.w	r0, [sp, #14]
+.Ltmp69:
+	.loc	1 256 34 is_stmt 1              @ ../Task/Src/Magazine_task.c:256:34
+	ldrh.w	r0, [sp, #6]
 	vmov	s0, r0
 	vcvt.f32.s32	s0, s0
-	.loc	1 254 54 is_stmt 0              @ ../Task/Src/Magazine_task.c:254:54
+	.loc	1 256 54 is_stmt 0              @ ../Task/Src/Magazine_task.c:256:54
 	vldr	s6, [sp]
-	.loc	1 254 52                        @ ../Task/Src/Magazine_task.c:254:52
+	.loc	1 256 52                        @ ../Task/Src/Magazine_task.c:256:52
 	vsub.f32	s2, s0, s6
-	.loc	1 254 33                        @ ../Task/Src/Magazine_task.c:254:33
+	.loc	1 256 33                        @ ../Task/Src/Magazine_task.c:256:33
 	vcvt.f64.f32	d1, s2
 	vldr	d2, .LCPI7_2
-	.loc	1 254 64                        @ ../Task/Src/Magazine_task.c:254:64
+	.loc	1 256 64                        @ ../Task/Src/Magazine_task.c:256:64
 	vdiv.f64	d1, d1, d2
-	.loc	1 254 71                        @ ../Task/Src/Magazine_task.c:254:71
-	ldrh.w	r0, [sp, #4]
+	.loc	1 256 99                        @ ../Task/Src/Magazine_task.c:256:99
+	movw	r0, :lower16:Control_Magazine_Info
+	movt	r0, :upper16:Control_Magazine_Info
+	ldrh.w	r0, [r0, #70]
+	.loc	1 256 71                        @ ../Task/Src/Magazine_task.c:256:71
 	vmov	s4, r0
 	vcvt.f64.s32	d2, s4
 	vmov.f32	s8, #-4.000000e+00
-	.loc	1 254 96                        @ ../Task/Src/Magazine_task.c:254:96
+	.loc	1 256 124                       @ ../Task/Src/Magazine_task.c:256:124
 	vfma.f32	s0, s6, s8
-	.loc	1 254 84                        @ ../Task/Src/Magazine_task.c:254:84
+	.loc	1 256 112                       @ ../Task/Src/Magazine_task.c:256:112
 	vcvt.f64.f32	d0, s0
 	vmov.f64	d3, #-3.000000e+00
-	.loc	1 254 115                       @ ../Task/Src/Magazine_task.c:254:115
+	.loc	1 256 143                       @ ../Task/Src/Magazine_task.c:256:143
 	vdiv.f64	d0, d0, d3
-	.loc	1 254 83                        @ ../Task/Src/Magazine_task.c:254:83
+	.loc	1 256 111                       @ ../Task/Src/Magazine_task.c:256:111
 	vfma.f64	d0, d1, d2
-	.loc	1 254 22                        @ ../Task/Src/Magazine_task.c:254:22
+	.loc	1 256 22                        @ ../Task/Src/Magazine_task.c:256:22
 	vcvt.u32.f64	s0, d0
 	vmov	r0, s0
-	.loc	1 254 21                        @ ../Task/Src/Magazine_task.c:254:21
-	strh.w	r0, [sp, #14]
-	.loc	1 255 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:255:2
+	.loc	1 256 21                        @ ../Task/Src/Magazine_task.c:256:21
+	strh.w	r0, [sp, #6]
+	.loc	1 257 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:257:2
 	b	.LBB7_15
-.Ltmp71:
+.Ltmp70:
 .LBB7_9:
-	.loc	1 256 10                        @ ../Task/Src/Magazine_task.c:256:10
-	ldrh.w	r0, [sp, #4]
-.Ltmp72:
-	.loc	1 256 10 is_stmt 0              @ ../Task/Src/Magazine_task.c:256:10
+	.loc	1 258 38                        @ ../Task/Src/Magazine_task.c:258:38
+	movw	r0, :lower16:Control_Magazine_Info
+	movt	r0, :upper16:Control_Magazine_Info
+	ldrh.w	r0, [r0, #70]
+.Ltmp71:
+	.loc	1 258 10 is_stmt 0              @ ../Task/Src/Magazine_task.c:258:10
 	cmp	r0, #50
 	bgt	.LBB7_11
 	b	.LBB7_10
 .LBB7_10:
-.Ltmp73:
-	.loc	1 258 23 is_stmt 1              @ ../Task/Src/Magazine_task.c:258:23
+.Ltmp72:
+	.loc	1 260 23 is_stmt 1              @ ../Task/Src/Magazine_task.c:260:23
 	vldr	s0, [sp]
 	vcvt.u32.f32	s0, s0
 	vmov	r0, s0
-	.loc	1 258 21 is_stmt 0              @ ../Task/Src/Magazine_task.c:258:21
-	strh.w	r0, [sp, #14]
-	.loc	1 259 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:259:2
+	.loc	1 260 21 is_stmt 0              @ ../Task/Src/Magazine_task.c:260:21
+	strh.w	r0, [sp, #6]
+	.loc	1 261 2 is_stmt 1               @ ../Task/Src/Magazine_task.c:261:2
 	b	.LBB7_14
-.Ltmp74:
+.Ltmp73:
 .LBB7_11:
-	.loc	1 260 10                        @ ../Task/Src/Magazine_task.c:260:10
-	ldrh.w	r0, [sp, #4]
-.Ltmp75:
-	.loc	1 260 10 is_stmt 0              @ ../Task/Src/Magazine_task.c:260:10
+	.loc	1 262 38                        @ ../Task/Src/Magazine_task.c:262:38
+	movw	r0, :lower16:Control_Magazine_Info
+	movt	r0, :upper16:Control_Magazine_Info
+	ldrh.w	r0, [r0, #70]
+.Ltmp74:
+	.loc	1 262 10 is_stmt 0              @ ../Task/Src/Magazine_task.c:262:10
 	cmp	r0, #20
 	bgt	.LBB7_13
 	b	.LBB7_12
 .LBB7_12:
 	.loc	1 0 10                          @ ../Task/Src/Magazine_task.c:0:10
 	movs	r0, #0
-.Ltmp76:
-	.loc	1 262 21 is_stmt 1              @ ../Task/Src/Magazine_task.c:262:21
-	strh.w	r0, [sp, #14]
-	.loc	1 263 2                         @ ../Task/Src/Magazine_task.c:263:2
+.Ltmp75:
+	.loc	1 264 21 is_stmt 1              @ ../Task/Src/Magazine_task.c:264:21
+	strh.w	r0, [sp, #6]
+	.loc	1 265 2                         @ ../Task/Src/Magazine_task.c:265:2
 	b	.LBB7_13
-.Ltmp77:
+.Ltmp76:
 .LBB7_13:
 	.loc	1 0 2 is_stmt 0                 @ ../Task/Src/Magazine_task.c:0:2
 	b	.LBB7_14
 .LBB7_14:
 	b	.LBB7_15
 .LBB7_15:
-	.loc	1 264 9 is_stmt 1               @ ../Task/Src/Magazine_task.c:264:9
-	ldrh.w	r0, [sp, #14]
+	.loc	1 266 9 is_stmt 1               @ ../Task/Src/Magazine_task.c:266:9
+	ldrh.w	r0, [sp, #6]
 	vmov	s0, r0
 	vcvt.f32.u32	s0, s0
-	.loc	1 264 2 epilogue_begin is_stmt 0 @ ../Task/Src/Magazine_task.c:264:2
-	add	sp, #16
+	.loc	1 266 2 epilogue_begin is_stmt 0 @ ../Task/Src/Magazine_task.c:266:2
+	add	sp, #8
 	bx	lr
-.Ltmp78:
+.Ltmp77:
 	.loc	1 0 2                           @ :0:2
-.Ltmp79:
+.Ltmp78:
 	.p2align	3
 @ %bb.16:
 .LCPI7_2:
@@ -1245,8 +1244,8 @@ aaa:
 	.globl	Control_Magazine_Info
 	.p2align	2, 0x0
 Control_Magazine_Info:
-	.zero	64
-	.size	Control_Magazine_Info, 64
+	.zero	72
+	.size	Control_Magazine_Info, 72
 
 	.hidden	pull                            @ @pull
 	.type	pull,%object
@@ -1349,7 +1348,7 @@ last_pull:
 Magazine_Velocity_PID_Param:
 	.long	0x453b8000                      @ float 3000
 	.long	0x3e800000                      @ float 0.25
-	.long	0x40a00000                      @ float 5
+	.long	0x40800000                      @ float 4
 	.long	0x3c23d70a                      @ float 0.00999999977
 	.long	0x3dcccccd                      @ float 0.100000001
 	.long	0x42480000                      @ float 50
@@ -1683,7 +1682,7 @@ Shoot_Velocity_PID_Param:
 	.short	4                               @ DWARF version number
 	.long	.debug_abbrev                   @ Offset Into Abbrev. Section
 	.byte	4                               @ Address Size (in bytes)
-	.byte	1                               @ Abbrev [1] 0xb:0x706 DW_TAG_compile_unit
+	.byte	1                               @ Abbrev [1] 0xb:0x711 DW_TAG_compile_unit
 	.long	.Linfo_string0                  @ DW_AT_producer
 	.short	12                              @ DW_AT_language
 	.long	.Linfo_string1                  @ DW_AT_name
@@ -1742,11 +1741,11 @@ Shoot_Velocity_PID_Param:
 	.long	Control_Magazine_Info
 	.byte	4                               @ Abbrev [4] 0x83:0xb DW_TAG_typedef
 	.long	142                             @ DW_AT_type
-	.long	.Linfo_string38                 @ DW_AT_name
+	.long	.Linfo_string42                 @ DW_AT_name
 	.byte	3                               @ DW_AT_decl_file
-	.byte	80                              @ DW_AT_decl_line
-	.byte	5                               @ Abbrev [5] 0x8e:0x11c DW_TAG_structure_type
-	.byte	64                              @ DW_AT_byte_size
+	.byte	86                              @ DW_AT_decl_line
+	.byte	5                               @ Abbrev [5] 0x8e:0x151 DW_TAG_structure_type
+	.byte	72                              @ DW_AT_byte_size
 	.byte	3                               @ DW_AT_decl_file
 	.byte	44                              @ DW_AT_decl_line
 	.byte	6                               @ Abbrev [6] 0x92:0xc DW_TAG_member
@@ -1761,25 +1760,25 @@ Shoot_Velocity_PID_Param:
 	.byte	47                              @ DW_AT_decl_line
 	.byte	6                               @ Abbrev [6] 0xa2:0xc DW_TAG_member
 	.long	.Linfo_string11                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.long	479                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	49                              @ DW_AT_decl_line
 	.byte	0                               @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0xae:0xc DW_TAG_member
 	.long	.Linfo_string13                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.long	479                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	50                              @ DW_AT_decl_line
 	.byte	4                               @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0xba:0xc DW_TAG_member
 	.long	.Linfo_string14                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.long	479                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	51                              @ DW_AT_decl_line
 	.byte	8                               @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0xc6:0xc DW_TAG_member
 	.long	.Linfo_string15                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.long	479                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	52                              @ DW_AT_decl_line
 	.byte	12                              @ DW_AT_data_member_location
@@ -1796,62 +1795,62 @@ Shoot_Velocity_PID_Param:
 	.byte	56                              @ DW_AT_decl_line
 	.byte	6                               @ Abbrev [6] 0xe3:0xc DW_TAG_member
 	.long	.Linfo_string11                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.long	479                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	58                              @ DW_AT_decl_line
 	.byte	0                               @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0xef:0xc DW_TAG_member
 	.long	.Linfo_string13                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.long	479                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	59                              @ DW_AT_decl_line
 	.byte	4                               @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0xfb:0xc DW_TAG_member
 	.long	.Linfo_string17                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.long	479                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	60                              @ DW_AT_decl_line
 	.byte	8                               @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0x107:0xc DW_TAG_member
 	.long	.Linfo_string14                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.long	479                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	61                              @ DW_AT_decl_line
 	.byte	12                              @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0x113:0xc DW_TAG_member
 	.long	.Linfo_string15                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.long	479                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	62                              @ DW_AT_decl_line
 	.byte	16                              @ DW_AT_data_member_location
 	.byte	0                               @ End Of Children Mark
 	.byte	6                               @ Abbrev [6] 0x120:0xc DW_TAG_member
 	.long	.Linfo_string18                 @ DW_AT_name
-	.long	433                             @ DW_AT_type
+	.long	486                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	66                              @ DW_AT_decl_line
 	.byte	36                              @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0x12c:0xc DW_TAG_member
 	.long	.Linfo_string26                 @ DW_AT_name
-	.long	490                             @ DW_AT_type
+	.long	543                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	67                              @ DW_AT_decl_line
 	.byte	38                              @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0x138:0xc DW_TAG_member
 	.long	.Linfo_string29                 @ DW_AT_name
-	.long	490                             @ DW_AT_type
+	.long	543                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	68                              @ DW_AT_decl_line
 	.byte	40                              @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0x144:0xc DW_TAG_member
 	.long	.Linfo_string30                 @ DW_AT_name
-	.long	508                             @ DW_AT_type
+	.long	561                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	69                              @ DW_AT_decl_line
 	.byte	42                              @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0x150:0xc DW_TAG_member
 	.long	.Linfo_string32                 @ DW_AT_name
-	.long	527                             @ DW_AT_type
+	.long	580                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	71                              @ DW_AT_decl_line
 	.byte	50                              @ DW_AT_data_member_location
@@ -1879,7 +1878,7 @@ Shoot_Velocity_PID_Param:
 	.byte	2                               @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0x184:0xc DW_TAG_member
 	.long	.Linfo_string35                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.long	479                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	76                              @ DW_AT_decl_line
 	.byte	4                               @ DW_AT_data_member_location
@@ -1891,451 +1890,480 @@ Shoot_Velocity_PID_Param:
 	.byte	8                               @ DW_AT_data_member_location
 	.byte	6                               @ Abbrev [6] 0x19c:0xc DW_TAG_member
 	.long	.Linfo_string37                 @ DW_AT_name
-	.long	490                             @ DW_AT_type
+	.long	543                             @ DW_AT_type
 	.byte	3                               @ DW_AT_decl_file
 	.byte	78                              @ DW_AT_decl_line
 	.byte	10                              @ DW_AT_data_member_location
 	.byte	0                               @ End Of Children Mark
+	.byte	6                               @ Abbrev [6] 0x1a9:0xc DW_TAG_member
+	.long	.Linfo_string38                 @ DW_AT_name
+	.long	437                             @ DW_AT_type
+	.byte	3                               @ DW_AT_decl_file
+	.byte	85                              @ DW_AT_decl_line
+	.byte	64                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x1b5:0x29 DW_TAG_structure_type
+	.byte	8                               @ DW_AT_byte_size
+	.byte	3                               @ DW_AT_decl_file
+	.byte	80                              @ DW_AT_decl_line
+	.byte	6                               @ Abbrev [6] 0x1b9:0xc DW_TAG_member
+	.long	.Linfo_string39                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
+	.byte	3                               @ DW_AT_decl_file
+	.byte	81                              @ DW_AT_decl_line
+	.byte	0                               @ DW_AT_data_member_location
+	.byte	6                               @ Abbrev [6] 0x1c5:0xc DW_TAG_member
+	.long	.Linfo_string40                 @ DW_AT_name
+	.long	79                              @ DW_AT_type
+	.byte	3                               @ DW_AT_decl_file
+	.byte	82                              @ DW_AT_decl_line
+	.byte	4                               @ DW_AT_data_member_location
+	.byte	6                               @ Abbrev [6] 0x1d1:0xc DW_TAG_member
+	.long	.Linfo_string41                 @ DW_AT_name
+	.long	79                              @ DW_AT_type
+	.byte	3                               @ DW_AT_decl_file
+	.byte	83                              @ DW_AT_decl_line
+	.byte	6                               @ DW_AT_data_member_location
 	.byte	0                               @ End Of Children Mark
-	.byte	3                               @ Abbrev [3] 0x1aa:0x7 DW_TAG_base_type
+	.byte	0                               @ End Of Children Mark
+	.byte	3                               @ Abbrev [3] 0x1df:0x7 DW_TAG_base_type
 	.long	.Linfo_string12                 @ DW_AT_name
 	.byte	4                               @ DW_AT_encoding
 	.byte	4                               @ DW_AT_byte_size
-	.byte	4                               @ Abbrev [4] 0x1b1:0xb DW_TAG_typedef
-	.long	444                             @ DW_AT_type
+	.byte	4                               @ Abbrev [4] 0x1e6:0xb DW_TAG_typedef
+	.long	497                             @ DW_AT_type
 	.long	.Linfo_string25                 @ DW_AT_name
 	.byte	3                               @ DW_AT_decl_file
 	.byte	32                              @ DW_AT_decl_line
-	.byte	7                               @ Abbrev [7] 0x1bc:0x27 DW_TAG_enumeration_type
-	.long	483                             @ DW_AT_type
+	.byte	7                               @ Abbrev [7] 0x1f1:0x27 DW_TAG_enumeration_type
+	.long	536                             @ DW_AT_type
 	.byte	1                               @ DW_AT_byte_size
 	.byte	3                               @ DW_AT_decl_file
 	.byte	26                              @ DW_AT_decl_line
-	.byte	8                               @ Abbrev [8] 0x1c4:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x1f9:0x6 DW_TAG_enumerator
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	0                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x1ca:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x1ff:0x6 DW_TAG_enumerator
 	.long	.Linfo_string21                 @ DW_AT_name
 	.byte	1                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x1d0:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x205:0x6 DW_TAG_enumerator
 	.long	.Linfo_string22                 @ DW_AT_name
 	.byte	2                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x1d6:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x20b:0x6 DW_TAG_enumerator
 	.long	.Linfo_string23                 @ DW_AT_name
 	.byte	3                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x1dc:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x211:0x6 DW_TAG_enumerator
 	.long	.Linfo_string24                 @ DW_AT_name
 	.byte	4                               @ DW_AT_const_value
 	.byte	0                               @ End Of Children Mark
-	.byte	3                               @ Abbrev [3] 0x1e3:0x7 DW_TAG_base_type
+	.byte	3                               @ Abbrev [3] 0x218:0x7 DW_TAG_base_type
 	.long	.Linfo_string19                 @ DW_AT_name
 	.byte	8                               @ DW_AT_encoding
 	.byte	1                               @ DW_AT_byte_size
-	.byte	4                               @ Abbrev [4] 0x1ea:0xb DW_TAG_typedef
-	.long	501                             @ DW_AT_type
+	.byte	4                               @ Abbrev [4] 0x21f:0xb DW_TAG_typedef
+	.long	554                             @ DW_AT_type
 	.long	.Linfo_string28                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	57                              @ DW_AT_decl_line
-	.byte	3                               @ Abbrev [3] 0x1f5:0x7 DW_TAG_base_type
+	.byte	3                               @ Abbrev [3] 0x22a:0x7 DW_TAG_base_type
 	.long	.Linfo_string27                 @ DW_AT_name
 	.byte	5                               @ DW_AT_encoding
 	.byte	2                               @ DW_AT_byte_size
-	.byte	9                               @ Abbrev [9] 0x1fc:0xc DW_TAG_array_type
-	.long	490                             @ DW_AT_type
-	.byte	10                              @ Abbrev [10] 0x201:0x6 DW_TAG_subrange_type
-	.long	520                             @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x231:0xc DW_TAG_array_type
+	.long	543                             @ DW_AT_type
+	.byte	10                              @ Abbrev [10] 0x236:0x6 DW_TAG_subrange_type
+	.long	573                             @ DW_AT_type
 	.byte	4                               @ DW_AT_count
 	.byte	0                               @ End Of Children Mark
-	.byte	11                              @ Abbrev [11] 0x208:0x7 DW_TAG_base_type
+	.byte	11                              @ Abbrev [11] 0x23d:0x7 DW_TAG_base_type
 	.long	.Linfo_string31                 @ DW_AT_name
 	.byte	8                               @ DW_AT_byte_size
 	.byte	7                               @ DW_AT_encoding
-	.byte	4                               @ Abbrev [4] 0x20f:0xb DW_TAG_typedef
-	.long	483                             @ DW_AT_type
+	.byte	4                               @ Abbrev [4] 0x244:0xb DW_TAG_typedef
+	.long	536                             @ DW_AT_type
 	.long	.Linfo_string33                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	62                              @ DW_AT_decl_line
-	.byte	2                               @ Abbrev [2] 0x21a:0x11 DW_TAG_variable
-	.long	.Linfo_string39                 @ DW_AT_name
-	.long	555                             @ DW_AT_type
+	.byte	2                               @ Abbrev [2] 0x24f:0x11 DW_TAG_variable
+	.long	.Linfo_string43                 @ DW_AT_name
+	.long	608                             @ DW_AT_type
                                         @ DW_AT_external
 	.byte	1                               @ DW_AT_decl_file
 	.byte	45                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Magazine_Angle_PID
-	.byte	4                               @ Abbrev [4] 0x22b:0xb DW_TAG_typedef
-	.long	566                             @ DW_AT_type
-	.long	.Linfo_string88                 @ DW_AT_name
+	.byte	4                               @ Abbrev [4] 0x260:0xb DW_TAG_typedef
+	.long	619                             @ DW_AT_type
+	.long	.Linfo_string92                 @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	131                             @ DW_AT_decl_line
-	.byte	12                              @ Abbrev [12] 0x236:0xe1 DW_TAG_structure_type
-	.long	.Linfo_string87                 @ DW_AT_name
+	.byte	12                              @ Abbrev [12] 0x26b:0xe1 DW_TAG_structure_type
+	.long	.Linfo_string91                 @ DW_AT_name
 	.byte	144                             @ DW_AT_byte_size
 	.byte	4                               @ DW_AT_decl_file
 	.byte	92                              @ DW_AT_decl_line
-	.byte	6                               @ Abbrev [6] 0x23e:0xc DW_TAG_member
+	.byte	6                               @ Abbrev [6] 0x273:0xc DW_TAG_member
 	.long	.Linfo_string18                 @ DW_AT_name
-	.long	791                             @ DW_AT_type
+	.long	844                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	94                              @ DW_AT_decl_line
 	.byte	0                               @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x24a:0xc DW_TAG_member
+	.byte	6                               @ Abbrev [6] 0x27f:0xc DW_TAG_member
 	.long	.Linfo_string10                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	96                              @ DW_AT_decl_line
 	.byte	4                               @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x256:0xc DW_TAG_member
+	.byte	6                               @ Abbrev [6] 0x28b:0xc DW_TAG_member
 	.long	.Linfo_string16                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	97                              @ DW_AT_decl_line
 	.byte	8                               @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x262:0xc DW_TAG_member
-	.long	.Linfo_string49                 @ DW_AT_name
-	.long	859                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x297:0xc DW_TAG_member
+	.long	.Linfo_string53                 @ DW_AT_name
+	.long	912                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	99                              @ DW_AT_decl_line
 	.byte	12                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x26e:0xc DW_TAG_member
-	.long	.Linfo_string50                 @ DW_AT_name
-	.long	859                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x2a3:0xc DW_TAG_member
+	.long	.Linfo_string54                 @ DW_AT_name
+	.long	912                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	100                             @ DW_AT_decl_line
 	.byte	24                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x27a:0xc DW_TAG_member
-	.long	.Linfo_string51                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x2af:0xc DW_TAG_member
+	.long	.Linfo_string55                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	101                             @ DW_AT_decl_line
 	.byte	36                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x286:0xc DW_TAG_member
-	.long	.Linfo_string52                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x2bb:0xc DW_TAG_member
+	.long	.Linfo_string56                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	102                             @ DW_AT_decl_line
 	.byte	40                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x292:0xc DW_TAG_member
-	.long	.Linfo_string53                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x2c7:0xc DW_TAG_member
+	.long	.Linfo_string57                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	103                             @ DW_AT_decl_line
 	.byte	44                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x29e:0xc DW_TAG_member
-	.long	.Linfo_string54                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x2d3:0xc DW_TAG_member
+	.long	.Linfo_string58                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	104                             @ DW_AT_decl_line
 	.byte	48                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x2aa:0xc DW_TAG_member
-	.long	.Linfo_string55                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x2df:0xc DW_TAG_member
+	.long	.Linfo_string59                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	105                             @ DW_AT_decl_line
 	.byte	52                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x2b6:0xc DW_TAG_member
-	.long	.Linfo_string56                 @ DW_AT_name
-	.long	859                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x2eb:0xc DW_TAG_member
+	.long	.Linfo_string60                 @ DW_AT_name
+	.long	912                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	107                             @ DW_AT_decl_line
 	.byte	56                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x2c2:0xc DW_TAG_member
-	.long	.Linfo_string57                 @ DW_AT_name
-	.long	527                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x2f7:0xc DW_TAG_member
+	.long	.Linfo_string61                 @ DW_AT_name
+	.long	580                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	108                             @ DW_AT_decl_line
 	.byte	68                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x2ce:0xc DW_TAG_member
-	.long	.Linfo_string58                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x303:0xc DW_TAG_member
+	.long	.Linfo_string62                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	109                             @ DW_AT_decl_line
 	.byte	72                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x2da:0xc DW_TAG_member
-	.long	.Linfo_string59                 @ DW_AT_name
-	.long	871                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x30f:0xc DW_TAG_member
+	.long	.Linfo_string63                 @ DW_AT_name
+	.long	924                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	110                             @ DW_AT_decl_line
 	.byte	76                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x2e6:0xc DW_TAG_member
-	.long	.Linfo_string65                 @ DW_AT_name
-	.long	942                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x31b:0xc DW_TAG_member
+	.long	.Linfo_string69                 @ DW_AT_name
+	.long	995                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	113                             @ DW_AT_decl_line
 	.byte	92                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x2f2:0xc DW_TAG_member
-	.long	.Linfo_string76                 @ DW_AT_name
-	.long	1078                            @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x327:0xc DW_TAG_member
+	.long	.Linfo_string80                 @ DW_AT_name
+	.long	1131                            @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	114                             @ DW_AT_decl_line
 	.byte	132                             @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x2fe:0xc DW_TAG_member
-	.long	.Linfo_string85                 @ DW_AT_name
-	.long	1162                            @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x333:0xc DW_TAG_member
+	.long	.Linfo_string89                 @ DW_AT_name
+	.long	1215                            @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	122                             @ DW_AT_decl_line
 	.byte	136                             @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x30a:0xc DW_TAG_member
-	.long	.Linfo_string86                 @ DW_AT_name
-	.long	1193                            @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x33f:0xc DW_TAG_member
+	.long	.Linfo_string90                 @ DW_AT_name
+	.long	1246                            @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	129                             @ DW_AT_decl_line
 	.byte	140                             @ DW_AT_data_member_location
 	.byte	0                               @ End Of Children Mark
-	.byte	4                               @ Abbrev [4] 0x317:0xb DW_TAG_typedef
-	.long	802                             @ DW_AT_type
-	.long	.Linfo_string48                 @ DW_AT_name
+	.byte	4                               @ Abbrev [4] 0x34c:0xb DW_TAG_typedef
+	.long	855                             @ DW_AT_type
+	.long	.Linfo_string52                 @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	58                              @ DW_AT_decl_line
-	.byte	7                               @ Abbrev [7] 0x322:0x39 DW_TAG_enumeration_type
-	.long	483                             @ DW_AT_type
+	.byte	7                               @ Abbrev [7] 0x357:0x39 DW_TAG_enumeration_type
+	.long	536                             @ DW_AT_type
 	.byte	1                               @ DW_AT_byte_size
 	.byte	4                               @ DW_AT_decl_file
 	.byte	48                              @ DW_AT_decl_line
-	.byte	8                               @ Abbrev [8] 0x32a:0x6 DW_TAG_enumerator
-	.long	.Linfo_string40                 @ DW_AT_name
-	.byte	0                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x330:0x6 DW_TAG_enumerator
-	.long	.Linfo_string41                 @ DW_AT_name
-	.byte	1                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x336:0x6 DW_TAG_enumerator
-	.long	.Linfo_string42                 @ DW_AT_name
-	.byte	2                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x33c:0x6 DW_TAG_enumerator
-	.long	.Linfo_string43                 @ DW_AT_name
-	.byte	3                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x342:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x35f:0x6 DW_TAG_enumerator
 	.long	.Linfo_string44                 @ DW_AT_name
-	.byte	4                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x348:0x6 DW_TAG_enumerator
+	.byte	0                               @ DW_AT_const_value
+	.byte	8                               @ Abbrev [8] 0x365:0x6 DW_TAG_enumerator
 	.long	.Linfo_string45                 @ DW_AT_name
-	.byte	5                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x34e:0x6 DW_TAG_enumerator
+	.byte	1                               @ DW_AT_const_value
+	.byte	8                               @ Abbrev [8] 0x36b:0x6 DW_TAG_enumerator
 	.long	.Linfo_string46                 @ DW_AT_name
-	.byte	6                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x354:0x6 DW_TAG_enumerator
+	.byte	2                               @ DW_AT_const_value
+	.byte	8                               @ Abbrev [8] 0x371:0x6 DW_TAG_enumerator
 	.long	.Linfo_string47                 @ DW_AT_name
+	.byte	3                               @ DW_AT_const_value
+	.byte	8                               @ Abbrev [8] 0x377:0x6 DW_TAG_enumerator
+	.long	.Linfo_string48                 @ DW_AT_name
+	.byte	4                               @ DW_AT_const_value
+	.byte	8                               @ Abbrev [8] 0x37d:0x6 DW_TAG_enumerator
+	.long	.Linfo_string49                 @ DW_AT_name
+	.byte	5                               @ DW_AT_const_value
+	.byte	8                               @ Abbrev [8] 0x383:0x6 DW_TAG_enumerator
+	.long	.Linfo_string50                 @ DW_AT_name
+	.byte	6                               @ DW_AT_const_value
+	.byte	8                               @ Abbrev [8] 0x389:0x6 DW_TAG_enumerator
+	.long	.Linfo_string51                 @ DW_AT_name
 	.byte	7                               @ DW_AT_const_value
 	.byte	0                               @ End Of Children Mark
-	.byte	9                               @ Abbrev [9] 0x35b:0xc DW_TAG_array_type
-	.long	426                             @ DW_AT_type
-	.byte	10                              @ Abbrev [10] 0x360:0x6 DW_TAG_subrange_type
-	.long	520                             @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x390:0xc DW_TAG_array_type
+	.long	479                             @ DW_AT_type
+	.byte	10                              @ Abbrev [10] 0x395:0x6 DW_TAG_subrange_type
+	.long	573                             @ DW_AT_type
 	.byte	3                               @ DW_AT_count
 	.byte	0                               @ End Of Children Mark
-	.byte	4                               @ Abbrev [4] 0x367:0xb DW_TAG_typedef
-	.long	882                             @ DW_AT_type
-	.long	.Linfo_string64                 @ DW_AT_name
+	.byte	4                               @ Abbrev [4] 0x39c:0xb DW_TAG_typedef
+	.long	935                             @ DW_AT_type
+	.long	.Linfo_string68                 @ DW_AT_name
 	.byte	5                               @ DW_AT_decl_file
 	.byte	36                              @ DW_AT_decl_line
-	.byte	5                               @ Abbrev [5] 0x372:0x35 DW_TAG_structure_type
+	.byte	5                               @ Abbrev [5] 0x3a7:0x35 DW_TAG_structure_type
 	.byte	16                              @ DW_AT_byte_size
 	.byte	5                               @ DW_AT_decl_file
 	.byte	30                              @ DW_AT_decl_line
-	.byte	6                               @ Abbrev [6] 0x376:0xc DW_TAG_member
-	.long	.Linfo_string60                 @ DW_AT_name
-	.long	935                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x3ab:0xc DW_TAG_member
+	.long	.Linfo_string64                 @ DW_AT_name
+	.long	988                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
 	.byte	32                              @ DW_AT_decl_line
 	.byte	0                               @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x382:0xc DW_TAG_member
-	.long	.Linfo_string62                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x3b7:0xc DW_TAG_member
+	.long	.Linfo_string66                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
 	.byte	33                              @ DW_AT_decl_line
 	.byte	4                               @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x38e:0xc DW_TAG_member
-	.long	.Linfo_string55                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x3c3:0xc DW_TAG_member
+	.long	.Linfo_string59                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
 	.byte	34                              @ DW_AT_decl_line
 	.byte	8                               @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x39a:0xc DW_TAG_member
-	.long	.Linfo_string63                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x3cf:0xc DW_TAG_member
+	.long	.Linfo_string67                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
 	.byte	35                              @ DW_AT_decl_line
 	.byte	12                              @ DW_AT_data_member_location
 	.byte	0                               @ End Of Children Mark
-	.byte	3                               @ Abbrev [3] 0x3a7:0x7 DW_TAG_base_type
-	.long	.Linfo_string61                 @ DW_AT_name
+	.byte	3                               @ Abbrev [3] 0x3dc:0x7 DW_TAG_base_type
+	.long	.Linfo_string65                 @ DW_AT_name
 	.byte	2                               @ DW_AT_encoding
 	.byte	1                               @ DW_AT_byte_size
-	.byte	4                               @ Abbrev [4] 0x3ae:0xb DW_TAG_typedef
-	.long	953                             @ DW_AT_type
-	.long	.Linfo_string75                 @ DW_AT_name
+	.byte	4                               @ Abbrev [4] 0x3e3:0xb DW_TAG_typedef
+	.long	1006                            @ DW_AT_type
+	.long	.Linfo_string79                 @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	87                              @ DW_AT_decl_line
-	.byte	5                               @ Abbrev [5] 0x3b9:0x7d DW_TAG_structure_type
+	.byte	5                               @ Abbrev [5] 0x3ee:0x7d DW_TAG_structure_type
 	.byte	40                              @ DW_AT_byte_size
 	.byte	4                               @ DW_AT_decl_file
 	.byte	72                              @ DW_AT_decl_line
-	.byte	6                               @ Abbrev [6] 0x3bd:0xc DW_TAG_member
-	.long	.Linfo_string66                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x3f2:0xc DW_TAG_member
+	.long	.Linfo_string70                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	74                              @ DW_AT_decl_line
 	.byte	0                               @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x3c9:0xc DW_TAG_member
-	.long	.Linfo_string67                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x3fe:0xc DW_TAG_member
+	.long	.Linfo_string71                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	75                              @ DW_AT_decl_line
 	.byte	4                               @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x3d5:0xc DW_TAG_member
-	.long	.Linfo_string68                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x40a:0xc DW_TAG_member
+	.long	.Linfo_string72                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	76                              @ DW_AT_decl_line
 	.byte	8                               @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x3e1:0xc DW_TAG_member
-	.long	.Linfo_string63                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x416:0xc DW_TAG_member
+	.long	.Linfo_string67                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	77                              @ DW_AT_decl_line
 	.byte	12                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x3ed:0xc DW_TAG_member
-	.long	.Linfo_string69                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x422:0xc DW_TAG_member
+	.long	.Linfo_string73                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	78                              @ DW_AT_decl_line
 	.byte	16                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x3f9:0xc DW_TAG_member
-	.long	.Linfo_string70                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x42e:0xc DW_TAG_member
+	.long	.Linfo_string74                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	79                              @ DW_AT_decl_line
 	.byte	20                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x405:0xc DW_TAG_member
-	.long	.Linfo_string71                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x43a:0xc DW_TAG_member
+	.long	.Linfo_string75                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	80                              @ DW_AT_decl_line
 	.byte	24                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x411:0xc DW_TAG_member
-	.long	.Linfo_string72                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x446:0xc DW_TAG_member
+	.long	.Linfo_string76                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	82                              @ DW_AT_decl_line
 	.byte	28                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x41d:0xc DW_TAG_member
-	.long	.Linfo_string73                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x452:0xc DW_TAG_member
+	.long	.Linfo_string77                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	83                              @ DW_AT_decl_line
 	.byte	32                              @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x429:0xc DW_TAG_member
-	.long	.Linfo_string74                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x45e:0xc DW_TAG_member
+	.long	.Linfo_string78                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	86                              @ DW_AT_decl_line
 	.byte	36                              @ DW_AT_data_member_location
 	.byte	0                               @ End Of Children Mark
-	.byte	4                               @ Abbrev [4] 0x436:0xb DW_TAG_typedef
-	.long	1089                            @ DW_AT_type
-	.long	.Linfo_string84                 @ DW_AT_name
+	.byte	4                               @ Abbrev [4] 0x46b:0xb DW_TAG_typedef
+	.long	1142                            @ DW_AT_type
+	.long	.Linfo_string88                 @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	67                              @ DW_AT_decl_line
-	.byte	5                               @ Abbrev [5] 0x441:0x1d DW_TAG_structure_type
+	.byte	5                               @ Abbrev [5] 0x476:0x1d DW_TAG_structure_type
 	.byte	4                               @ DW_AT_byte_size
 	.byte	4                               @ DW_AT_decl_file
 	.byte	63                              @ DW_AT_decl_line
-	.byte	6                               @ Abbrev [6] 0x445:0xc DW_TAG_member
-	.long	.Linfo_string77                 @ DW_AT_name
+	.byte	6                               @ Abbrev [6] 0x47a:0xc DW_TAG_member
+	.long	.Linfo_string81                 @ DW_AT_name
 	.long	79                              @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	65                              @ DW_AT_decl_line
 	.byte	0                               @ DW_AT_data_member_location
-	.byte	6                               @ Abbrev [6] 0x451:0xc DW_TAG_member
-	.long	.Linfo_string78                 @ DW_AT_name
-	.long	1118                            @ DW_AT_type
+	.byte	6                               @ Abbrev [6] 0x486:0xc DW_TAG_member
+	.long	.Linfo_string82                 @ DW_AT_name
+	.long	1171                            @ DW_AT_type
 	.byte	4                               @ DW_AT_decl_file
 	.byte	66                              @ DW_AT_decl_line
 	.byte	2                               @ DW_AT_data_member_location
 	.byte	0                               @ End Of Children Mark
-	.byte	4                               @ Abbrev [4] 0x45e:0xb DW_TAG_typedef
-	.long	1129                            @ DW_AT_type
-	.long	.Linfo_string83                 @ DW_AT_name
+	.byte	4                               @ Abbrev [4] 0x493:0xb DW_TAG_typedef
+	.long	1182                            @ DW_AT_type
+	.long	.Linfo_string87                 @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	43                              @ DW_AT_decl_line
-	.byte	7                               @ Abbrev [7] 0x469:0x21 DW_TAG_enumeration_type
-	.long	483                             @ DW_AT_type
+	.byte	7                               @ Abbrev [7] 0x49e:0x21 DW_TAG_enumeration_type
+	.long	536                             @ DW_AT_type
 	.byte	1                               @ DW_AT_byte_size
 	.byte	4                               @ DW_AT_decl_file
 	.byte	37                              @ DW_AT_decl_line
-	.byte	8                               @ Abbrev [8] 0x471:0x6 DW_TAG_enumerator
-	.long	.Linfo_string79                 @ DW_AT_name
+	.byte	8                               @ Abbrev [8] 0x4a6:0x6 DW_TAG_enumerator
+	.long	.Linfo_string83                 @ DW_AT_name
 	.byte	0                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x477:0x6 DW_TAG_enumerator
-	.long	.Linfo_string80                 @ DW_AT_name
+	.byte	8                               @ Abbrev [8] 0x4ac:0x6 DW_TAG_enumerator
+	.long	.Linfo_string84                 @ DW_AT_name
 	.byte	1                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x47d:0x6 DW_TAG_enumerator
-	.long	.Linfo_string81                 @ DW_AT_name
+	.byte	8                               @ Abbrev [8] 0x4b2:0x6 DW_TAG_enumerator
+	.long	.Linfo_string85                 @ DW_AT_name
 	.byte	2                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x483:0x6 DW_TAG_enumerator
-	.long	.Linfo_string82                 @ DW_AT_name
+	.byte	8                               @ Abbrev [8] 0x4b8:0x6 DW_TAG_enumerator
+	.long	.Linfo_string86                 @ DW_AT_name
 	.byte	3                               @ DW_AT_const_value
 	.byte	0                               @ End Of Children Mark
-	.byte	13                              @ Abbrev [13] 0x48a:0x5 DW_TAG_pointer_type
-	.long	1167                            @ DW_AT_type
-	.byte	14                              @ Abbrev [14] 0x48f:0x10 DW_TAG_subroutine_type
-	.long	1118                            @ DW_AT_type
+	.byte	13                              @ Abbrev [13] 0x4bf:0x5 DW_TAG_pointer_type
+	.long	1220                            @ DW_AT_type
+	.byte	14                              @ Abbrev [14] 0x4c4:0x10 DW_TAG_subroutine_type
+	.long	1171                            @ DW_AT_type
                                         @ DW_AT_prototyped
-	.byte	15                              @ Abbrev [15] 0x494:0x5 DW_TAG_formal_parameter
-	.long	1183                            @ DW_AT_type
-	.byte	15                              @ Abbrev [15] 0x499:0x5 DW_TAG_formal_parameter
-	.long	1188                            @ DW_AT_type
+	.byte	15                              @ Abbrev [15] 0x4c9:0x5 DW_TAG_formal_parameter
+	.long	1236                            @ DW_AT_type
+	.byte	15                              @ Abbrev [15] 0x4ce:0x5 DW_TAG_formal_parameter
+	.long	1241                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	13                              @ Abbrev [13] 0x49f:0x5 DW_TAG_pointer_type
-	.long	566                             @ DW_AT_type
-	.byte	13                              @ Abbrev [13] 0x4a4:0x5 DW_TAG_pointer_type
-	.long	426                             @ DW_AT_type
-	.byte	13                              @ Abbrev [13] 0x4a9:0x5 DW_TAG_pointer_type
-	.long	1198                            @ DW_AT_type
-	.byte	16                              @ Abbrev [16] 0x4ae:0x7 DW_TAG_subroutine_type
+	.byte	13                              @ Abbrev [13] 0x4d4:0x5 DW_TAG_pointer_type
+	.long	619                             @ DW_AT_type
+	.byte	13                              @ Abbrev [13] 0x4d9:0x5 DW_TAG_pointer_type
+	.long	479                             @ DW_AT_type
+	.byte	13                              @ Abbrev [13] 0x4de:0x5 DW_TAG_pointer_type
+	.long	1251                            @ DW_AT_type
+	.byte	16                              @ Abbrev [16] 0x4e3:0x7 DW_TAG_subroutine_type
                                         @ DW_AT_prototyped
-	.byte	15                              @ Abbrev [15] 0x4af:0x5 DW_TAG_formal_parameter
-	.long	1183                            @ DW_AT_type
+	.byte	15                              @ Abbrev [15] 0x4e4:0x5 DW_TAG_formal_parameter
+	.long	1236                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	2                               @ Abbrev [2] 0x4b5:0x11 DW_TAG_variable
-	.long	.Linfo_string89                 @ DW_AT_name
-	.long	555                             @ DW_AT_type
+	.byte	2                               @ Abbrev [2] 0x4ea:0x11 DW_TAG_variable
+	.long	.Linfo_string93                 @ DW_AT_name
+	.long	608                             @ DW_AT_type
                                         @ DW_AT_external
 	.byte	1                               @ DW_AT_decl_file
 	.byte	46                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Magazine_Velocity_PID
-	.byte	2                               @ Abbrev [2] 0x4c6:0x11 DW_TAG_variable
-	.long	.Linfo_string90                 @ DW_AT_name
-	.long	555                             @ DW_AT_type
+	.byte	2                               @ Abbrev [2] 0x4fb:0x11 DW_TAG_variable
+	.long	.Linfo_string94                 @ DW_AT_name
+	.long	608                             @ DW_AT_type
                                         @ DW_AT_external
 	.byte	1                               @ DW_AT_decl_file
 	.byte	47                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Shoot0_Velocity_PID
-	.byte	2                               @ Abbrev [2] 0x4d7:0x11 DW_TAG_variable
-	.long	.Linfo_string91                 @ DW_AT_name
-	.long	555                             @ DW_AT_type
+	.byte	2                               @ Abbrev [2] 0x50c:0x11 DW_TAG_variable
+	.long	.Linfo_string95                 @ DW_AT_name
+	.long	608                             @ DW_AT_type
                                         @ DW_AT_external
 	.byte	1                               @ DW_AT_decl_file
 	.byte	48                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Shoot1_Velocity_PID
-	.byte	2                               @ Abbrev [2] 0x4e8:0x11 DW_TAG_variable
-	.long	.Linfo_string92                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	2                               @ Abbrev [2] 0x51d:0x11 DW_TAG_variable
+	.long	.Linfo_string96                 @ DW_AT_name
+	.long	479                             @ DW_AT_type
                                         @ DW_AT_external
 	.byte	1                               @ DW_AT_decl_file
 	.byte	49                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Magazine_ZeroPoint_MotorAngle
-	.byte	2                               @ Abbrev [2] 0x4f9:0x11 DW_TAG_variable
-	.long	.Linfo_string93                 @ DW_AT_name
+	.byte	2                               @ Abbrev [2] 0x52e:0x11 DW_TAG_variable
+	.long	.Linfo_string97                 @ DW_AT_name
 	.long	79                              @ DW_AT_type
                                         @ DW_AT_external
 	.byte	1                               @ DW_AT_decl_file
@@ -2343,8 +2371,8 @@ Shoot_Velocity_PID_Param:
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	time_flag_1
-	.byte	2                               @ Abbrev [2] 0x50a:0x11 DW_TAG_variable
-	.long	.Linfo_string94                 @ DW_AT_name
+	.byte	2                               @ Abbrev [2] 0x53f:0x11 DW_TAG_variable
+	.long	.Linfo_string98                 @ DW_AT_name
 	.long	55                              @ DW_AT_type
                                         @ DW_AT_external
 	.byte	1                               @ DW_AT_decl_file
@@ -2352,8 +2380,8 @@ Shoot_Velocity_PID_Param:
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	frist_flag
-	.byte	2                               @ Abbrev [2] 0x51b:0x11 DW_TAG_variable
-	.long	.Linfo_string95                 @ DW_AT_name
+	.byte	2                               @ Abbrev [2] 0x550:0x11 DW_TAG_variable
+	.long	.Linfo_string99                 @ DW_AT_name
 	.long	55                              @ DW_AT_type
                                         @ DW_AT_external
 	.byte	1                               @ DW_AT_decl_file
@@ -2361,8 +2389,8 @@ Shoot_Velocity_PID_Param:
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	pull
-	.byte	2                               @ Abbrev [2] 0x52c:0x11 DW_TAG_variable
-	.long	.Linfo_string96                 @ DW_AT_name
+	.byte	2                               @ Abbrev [2] 0x561:0x11 DW_TAG_variable
+	.long	.Linfo_string100                @ DW_AT_name
 	.long	55                              @ DW_AT_type
                                         @ DW_AT_external
 	.byte	1                               @ DW_AT_decl_file
@@ -2370,8 +2398,8 @@ Shoot_Velocity_PID_Param:
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	last_pull
-	.byte	2                               @ Abbrev [2] 0x53d:0x11 DW_TAG_variable
-	.long	.Linfo_string97                 @ DW_AT_name
+	.byte	2                               @ Abbrev [2] 0x572:0x11 DW_TAG_variable
+	.long	.Linfo_string101                @ DW_AT_name
 	.long	55                              @ DW_AT_type
                                         @ DW_AT_external
 	.byte	1                               @ DW_AT_decl_file
@@ -2379,252 +2407,228 @@ Shoot_Velocity_PID_Param:
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	flag___1
-	.byte	2                               @ Abbrev [2] 0x54e:0x11 DW_TAG_variable
-	.long	.Linfo_string98                 @ DW_AT_name
-	.long	426                             @ DW_AT_type
+	.byte	2                               @ Abbrev [2] 0x583:0x11 DW_TAG_variable
+	.long	.Linfo_string102                @ DW_AT_name
+	.long	479                             @ DW_AT_type
                                         @ DW_AT_external
 	.byte	1                               @ DW_AT_decl_file
 	.byte	54                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	recover_time
-	.byte	17                              @ Abbrev [17] 0x55f:0x11 DW_TAG_variable
-	.long	.Linfo_string99                 @ DW_AT_name
-	.long	1392                            @ DW_AT_type
+	.byte	17                              @ Abbrev [17] 0x594:0x11 DW_TAG_variable
+	.long	.Linfo_string103                @ DW_AT_name
+	.long	1445                            @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
 	.byte	41                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Magazine_Velocity_PID_Param
-	.byte	9                               @ Abbrev [9] 0x570:0xc DW_TAG_array_type
-	.long	426                             @ DW_AT_type
-	.byte	10                              @ Abbrev [10] 0x575:0x6 DW_TAG_subrange_type
-	.long	520                             @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x5a5:0xc DW_TAG_array_type
+	.long	479                             @ DW_AT_type
+	.byte	10                              @ Abbrev [10] 0x5aa:0x6 DW_TAG_subrange_type
+	.long	573                             @ DW_AT_type
 	.byte	7                               @ DW_AT_count
 	.byte	0                               @ End Of Children Mark
-	.byte	17                              @ Abbrev [17] 0x57c:0x11 DW_TAG_variable
-	.long	.Linfo_string100                @ DW_AT_name
-	.long	1392                            @ DW_AT_type
+	.byte	17                              @ Abbrev [17] 0x5b1:0x11 DW_TAG_variable
+	.long	.Linfo_string104                @ DW_AT_name
+	.long	1445                            @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
 	.byte	39                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Magazine_Angle_PID_Param
-	.byte	17                              @ Abbrev [17] 0x58d:0x11 DW_TAG_variable
-	.long	.Linfo_string101                @ DW_AT_name
-	.long	1392                            @ DW_AT_type
+	.byte	17                              @ Abbrev [17] 0x5c2:0x11 DW_TAG_variable
+	.long	.Linfo_string105                @ DW_AT_name
+	.long	1445                            @ DW_AT_type
 	.byte	1                               @ DW_AT_decl_file
 	.byte	43                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Shoot_Velocity_PID_Param
-	.byte	18                              @ Abbrev [18] 0x59e:0x2e DW_TAG_subprogram
+	.byte	18                              @ Abbrev [18] 0x5d3:0x2e DW_TAG_subprogram
 	.long	.Lfunc_begin0                   @ DW_AT_low_pc
 	.long	.Lfunc_end0-.Lfunc_begin0       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string102                @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	60                              @ DW_AT_decl_line
-                                        @ DW_AT_prototyped
-                                        @ DW_AT_external
-	.byte	19                              @ Abbrev [19] 0x5af:0xe DW_TAG_formal_parameter
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	12
-	.long	.Linfo_string110                @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	60                              @ DW_AT_decl_line
-	.long	1768                            @ DW_AT_type
-	.byte	20                              @ Abbrev [20] 0x5bd:0xe DW_TAG_variable
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	8
-	.long	.Linfo_string111                @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	64                              @ DW_AT_decl_line
-	.long	1774                            @ DW_AT_type
-	.byte	0                               @ End Of Children Mark
-	.byte	21                              @ Abbrev [21] 0x5cc:0x20 DW_TAG_subprogram
-	.long	.Lfunc_begin1                   @ DW_AT_low_pc
-	.long	.Lfunc_end1-.Lfunc_begin1       @ DW_AT_high_pc
-	.byte	1                               @ DW_AT_frame_base
-	.byte	93
-	.long	.Linfo_string103                @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	86                              @ DW_AT_decl_line
-                                        @ DW_AT_prototyped
-	.byte	19                              @ Abbrev [19] 0x5dd:0xe DW_TAG_formal_parameter
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	12
-	.long	.Linfo_string9                  @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	86                              @ DW_AT_decl_line
-	.long	1803                            @ DW_AT_type
-	.byte	0                               @ End Of Children Mark
-	.byte	21                              @ Abbrev [21] 0x5ec:0x20 DW_TAG_subprogram
-	.long	.Lfunc_begin2                   @ DW_AT_low_pc
-	.long	.Lfunc_end2-.Lfunc_begin2       @ DW_AT_high_pc
-	.byte	1                               @ DW_AT_frame_base
-	.byte	93
-	.long	.Linfo_string104                @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	109                             @ DW_AT_decl_line
-                                        @ DW_AT_prototyped
-	.byte	19                              @ Abbrev [19] 0x5fd:0xe DW_TAG_formal_parameter
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	0
-	.long	.Linfo_string9                  @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	109                             @ DW_AT_decl_line
-	.long	1803                            @ DW_AT_type
-	.byte	0                               @ End Of Children Mark
-	.byte	21                              @ Abbrev [21] 0x60c:0x20 DW_TAG_subprogram
-	.long	.Lfunc_begin3                   @ DW_AT_low_pc
-	.long	.Lfunc_end3-.Lfunc_begin3       @ DW_AT_high_pc
-	.byte	1                               @ DW_AT_frame_base
-	.byte	93
-	.long	.Linfo_string105                @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	147                             @ DW_AT_decl_line
-                                        @ DW_AT_prototyped
-	.byte	19                              @ Abbrev [19] 0x61d:0xe DW_TAG_formal_parameter
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	0
-	.long	.Linfo_string9                  @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	147                             @ DW_AT_decl_line
-	.long	1803                            @ DW_AT_type
-	.byte	0                               @ End Of Children Mark
-	.byte	21                              @ Abbrev [21] 0x62c:0x20 DW_TAG_subprogram
-	.long	.Lfunc_begin4                   @ DW_AT_low_pc
-	.long	.Lfunc_end4-.Lfunc_begin4       @ DW_AT_high_pc
-	.byte	1                               @ DW_AT_frame_base
-	.byte	93
 	.long	.Linfo_string106                @ DW_AT_name
 	.byte	1                               @ DW_AT_decl_file
-	.byte	174                             @ DW_AT_decl_line
+	.byte	60                              @ DW_AT_decl_line
                                         @ DW_AT_prototyped
-	.byte	19                              @ Abbrev [19] 0x63d:0xe DW_TAG_formal_parameter
+                                        @ DW_AT_external
+	.byte	19                              @ Abbrev [19] 0x5e4:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	12
-	.long	.Linfo_string9                  @ DW_AT_name
+	.long	.Linfo_string114                @ DW_AT_name
 	.byte	1                               @ DW_AT_decl_file
-	.byte	174                             @ DW_AT_decl_line
-	.long	1803                            @ DW_AT_type
-	.byte	0                               @ End Of Children Mark
-	.byte	18                              @ Abbrev [18] 0x64c:0x20 DW_TAG_subprogram
-	.long	.Lfunc_begin5                   @ DW_AT_low_pc
-	.long	.Lfunc_end5-.Lfunc_begin5       @ DW_AT_high_pc
-	.byte	1                               @ DW_AT_frame_base
-	.byte	93
-	.long	.Linfo_string107                @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	211                             @ DW_AT_decl_line
-                                        @ DW_AT_prototyped
-                                        @ DW_AT_external
-	.byte	19                              @ Abbrev [19] 0x65d:0xe DW_TAG_formal_parameter
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	0
-	.long	.Linfo_string9                  @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	211                             @ DW_AT_decl_line
-	.long	1803                            @ DW_AT_type
-	.byte	0                               @ End Of Children Mark
-	.byte	18                              @ Abbrev [18] 0x66c:0x20 DW_TAG_subprogram
-	.long	.Lfunc_begin6                   @ DW_AT_low_pc
-	.long	.Lfunc_end6-.Lfunc_begin6       @ DW_AT_high_pc
-	.byte	1                               @ DW_AT_frame_base
-	.byte	93
-	.long	.Linfo_string108                @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	229                             @ DW_AT_decl_line
-                                        @ DW_AT_prototyped
-                                        @ DW_AT_external
-	.byte	19                              @ Abbrev [19] 0x67d:0xe DW_TAG_formal_parameter
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	4
-	.long	.Linfo_string9                  @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	229                             @ DW_AT_decl_line
-	.long	1803                            @ DW_AT_type
-	.byte	0                               @ End Of Children Mark
-	.byte	22                              @ Abbrev [22] 0x68c:0x5c DW_TAG_subprogram
-	.long	.Lfunc_begin7                   @ DW_AT_low_pc
-	.long	.Lfunc_end7-.Lfunc_begin7       @ DW_AT_high_pc
-	.byte	1                               @ DW_AT_frame_base
-	.byte	93
-	.long	.Linfo_string109                @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	241                             @ DW_AT_decl_line
-                                        @ DW_AT_prototyped
-	.long	426                             @ DW_AT_type
-                                        @ DW_AT_external
-	.byte	19                              @ Abbrev [19] 0x6a1:0xe DW_TAG_formal_parameter
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	14
-	.long	.Linfo_string11                 @ DW_AT_name
-	.byte	1                               @ DW_AT_decl_file
-	.byte	241                             @ DW_AT_decl_line
-	.long	79                              @ DW_AT_type
-	.byte	20                              @ Abbrev [20] 0x6af:0xe DW_TAG_variable
+	.byte	60                              @ DW_AT_decl_line
+	.long	1779                            @ DW_AT_type
+	.byte	20                              @ Abbrev [20] 0x5f2:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	8
 	.long	.Linfo_string115                @ DW_AT_name
 	.byte	1                               @ DW_AT_decl_file
-	.byte	244                             @ DW_AT_decl_line
-	.long	426                             @ DW_AT_type
-	.byte	20                              @ Abbrev [20] 0x6bd:0xe DW_TAG_variable
+	.byte	64                              @ DW_AT_decl_line
+	.long	1785                            @ DW_AT_type
+	.byte	0                               @ End Of Children Mark
+	.byte	21                              @ Abbrev [21] 0x601:0x20 DW_TAG_subprogram
+	.long	.Lfunc_begin1                   @ DW_AT_low_pc
+	.long	.Lfunc_end1-.Lfunc_begin1       @ DW_AT_high_pc
+	.byte	1                               @ DW_AT_frame_base
+	.byte	93
+	.long	.Linfo_string107                @ DW_AT_name
+	.byte	1                               @ DW_AT_decl_file
+	.byte	86                              @ DW_AT_decl_line
+                                        @ DW_AT_prototyped
+	.byte	19                              @ Abbrev [19] 0x612:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
-	.byte	6
-	.long	.Linfo_string116                @ DW_AT_name
+	.byte	12
+	.long	.Linfo_string9                  @ DW_AT_name
 	.byte	1                               @ DW_AT_decl_file
-	.byte	245                             @ DW_AT_decl_line
-	.long	79                              @ DW_AT_type
-	.byte	20                              @ Abbrev [20] 0x6cb:0xe DW_TAG_variable
-	.byte	2                               @ DW_AT_location
-	.byte	145
-	.byte	4
-	.long	.Linfo_string117                @ DW_AT_name
+	.byte	86                              @ DW_AT_decl_line
+	.long	1814                            @ DW_AT_type
+	.byte	0                               @ End Of Children Mark
+	.byte	21                              @ Abbrev [21] 0x621:0x20 DW_TAG_subprogram
+	.long	.Lfunc_begin2                   @ DW_AT_low_pc
+	.long	.Lfunc_end2-.Lfunc_begin2       @ DW_AT_high_pc
+	.byte	1                               @ DW_AT_frame_base
+	.byte	93
+	.long	.Linfo_string108                @ DW_AT_name
 	.byte	1                               @ DW_AT_decl_file
-	.byte	247                             @ DW_AT_decl_line
-	.long	79                              @ DW_AT_type
-	.byte	20                              @ Abbrev [20] 0x6d9:0xe DW_TAG_variable
+	.byte	109                             @ DW_AT_decl_line
+                                        @ DW_AT_prototyped
+	.byte	19                              @ Abbrev [19] 0x632:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	0
-	.long	.Linfo_string118                @ DW_AT_name
+	.long	.Linfo_string9                  @ DW_AT_name
 	.byte	1                               @ DW_AT_decl_file
-	.byte	249                             @ DW_AT_decl_line
-	.long	426                             @ DW_AT_type
+	.byte	109                             @ DW_AT_decl_line
+	.long	1814                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	13                              @ Abbrev [13] 0x6e8:0x5 DW_TAG_pointer_type
-	.long	1773                            @ DW_AT_type
-	.byte	23                              @ Abbrev [23] 0x6ed:0x1 DW_TAG_const_type
-	.byte	4                               @ Abbrev [4] 0x6ee:0xb DW_TAG_typedef
-	.long	1785                            @ DW_AT_type
-	.long	.Linfo_string114                @ DW_AT_name
-	.byte	6                               @ DW_AT_decl_file
-	.byte	63                              @ DW_AT_decl_line
+	.byte	21                              @ Abbrev [21] 0x641:0x20 DW_TAG_subprogram
+	.long	.Lfunc_begin3                   @ DW_AT_low_pc
+	.long	.Lfunc_end3-.Lfunc_begin3       @ DW_AT_high_pc
+	.byte	1                               @ DW_AT_frame_base
+	.byte	93
+	.long	.Linfo_string109                @ DW_AT_name
+	.byte	1                               @ DW_AT_decl_file
+	.byte	147                             @ DW_AT_decl_line
+                                        @ DW_AT_prototyped
+	.byte	19                              @ Abbrev [19] 0x652:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	0
+	.long	.Linfo_string9                  @ DW_AT_name
+	.byte	1                               @ DW_AT_decl_file
+	.byte	147                             @ DW_AT_decl_line
+	.long	1814                            @ DW_AT_type
+	.byte	0                               @ End Of Children Mark
+	.byte	21                              @ Abbrev [21] 0x661:0x20 DW_TAG_subprogram
+	.long	.Lfunc_begin4                   @ DW_AT_low_pc
+	.long	.Lfunc_end4-.Lfunc_begin4       @ DW_AT_high_pc
+	.byte	1                               @ DW_AT_frame_base
+	.byte	93
+	.long	.Linfo_string110                @ DW_AT_name
+	.byte	1                               @ DW_AT_decl_file
+	.byte	176                             @ DW_AT_decl_line
+                                        @ DW_AT_prototyped
+	.byte	19                              @ Abbrev [19] 0x672:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	12
+	.long	.Linfo_string9                  @ DW_AT_name
+	.byte	1                               @ DW_AT_decl_file
+	.byte	176                             @ DW_AT_decl_line
+	.long	1814                            @ DW_AT_type
+	.byte	0                               @ End Of Children Mark
+	.byte	18                              @ Abbrev [18] 0x681:0x20 DW_TAG_subprogram
+	.long	.Lfunc_begin5                   @ DW_AT_low_pc
+	.long	.Lfunc_end5-.Lfunc_begin5       @ DW_AT_high_pc
+	.byte	1                               @ DW_AT_frame_base
+	.byte	93
+	.long	.Linfo_string111                @ DW_AT_name
+	.byte	1                               @ DW_AT_decl_file
+	.byte	213                             @ DW_AT_decl_line
+                                        @ DW_AT_prototyped
+                                        @ DW_AT_external
+	.byte	19                              @ Abbrev [19] 0x692:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	0
+	.long	.Linfo_string9                  @ DW_AT_name
+	.byte	1                               @ DW_AT_decl_file
+	.byte	213                             @ DW_AT_decl_line
+	.long	1814                            @ DW_AT_type
+	.byte	0                               @ End Of Children Mark
+	.byte	18                              @ Abbrev [18] 0x6a1:0x20 DW_TAG_subprogram
+	.long	.Lfunc_begin6                   @ DW_AT_low_pc
+	.long	.Lfunc_end6-.Lfunc_begin6       @ DW_AT_high_pc
+	.byte	1                               @ DW_AT_frame_base
+	.byte	93
+	.long	.Linfo_string112                @ DW_AT_name
+	.byte	1                               @ DW_AT_decl_file
+	.byte	231                             @ DW_AT_decl_line
+                                        @ DW_AT_prototyped
+                                        @ DW_AT_external
+	.byte	19                              @ Abbrev [19] 0x6b2:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	4
+	.long	.Linfo_string9                  @ DW_AT_name
+	.byte	1                               @ DW_AT_decl_file
+	.byte	231                             @ DW_AT_decl_line
+	.long	1814                            @ DW_AT_type
+	.byte	0                               @ End Of Children Mark
+	.byte	22                              @ Abbrev [22] 0x6c1:0x32 DW_TAG_subprogram
+	.long	.Lfunc_begin7                   @ DW_AT_low_pc
+	.long	.Lfunc_end7-.Lfunc_begin7       @ DW_AT_high_pc
+	.byte	1                               @ DW_AT_frame_base
+	.byte	93
+	.long	.Linfo_string113                @ DW_AT_name
+	.byte	1                               @ DW_AT_decl_file
+	.byte	243                             @ DW_AT_decl_line
+                                        @ DW_AT_prototyped
+	.long	479                             @ DW_AT_type
+                                        @ DW_AT_external
+	.byte	19                              @ Abbrev [19] 0x6d6:0xe DW_TAG_formal_parameter
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	6
+	.long	.Linfo_string11                 @ DW_AT_name
+	.byte	1                               @ DW_AT_decl_file
+	.byte	243                             @ DW_AT_decl_line
+	.long	79                              @ DW_AT_type
+	.byte	20                              @ Abbrev [20] 0x6e4:0xe DW_TAG_variable
+	.byte	2                               @ DW_AT_location
+	.byte	145
+	.byte	0
+	.long	.Linfo_string119                @ DW_AT_name
+	.byte	1                               @ DW_AT_decl_file
+	.byte	251                             @ DW_AT_decl_line
+	.long	479                             @ DW_AT_type
+	.byte	0                               @ End Of Children Mark
+	.byte	13                              @ Abbrev [13] 0x6f3:0x5 DW_TAG_pointer_type
+	.long	1784                            @ DW_AT_type
+	.byte	23                              @ Abbrev [23] 0x6f8:0x1 DW_TAG_const_type
 	.byte	4                               @ Abbrev [4] 0x6f9:0xb DW_TAG_typedef
 	.long	1796                            @ DW_AT_type
-	.long	.Linfo_string113                @ DW_AT_name
+	.long	.Linfo_string118                @ DW_AT_name
+	.byte	6                               @ DW_AT_decl_file
+	.byte	63                              @ DW_AT_decl_line
+	.byte	4                               @ Abbrev [4] 0x704:0xb DW_TAG_typedef
+	.long	1807                            @ DW_AT_type
+	.long	.Linfo_string117                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	64                              @ DW_AT_decl_line
-	.byte	3                               @ Abbrev [3] 0x704:0x7 DW_TAG_base_type
-	.long	.Linfo_string112                @ DW_AT_name
+	.byte	3                               @ Abbrev [3] 0x70f:0x7 DW_TAG_base_type
+	.long	.Linfo_string116                @ DW_AT_name
 	.byte	7                               @ DW_AT_encoding
 	.byte	4                               @ DW_AT_byte_size
-	.byte	13                              @ Abbrev [13] 0x70b:0x5 DW_TAG_pointer_type
+	.byte	13                              @ Abbrev [13] 0x716:0x5 DW_TAG_pointer_type
 	.long	131                             @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
 .Ldebug_info_end0:
@@ -2726,167 +2730,169 @@ Shoot_Velocity_PID_Param:
 .Linfo_string37:
 	.asciz	"exit_out"                      @ string offset=596
 .Linfo_string38:
-	.asciz	"Control_Magazine_Info_Typedef" @ string offset=605
+	.asciz	"Heart"                         @ string offset=605
 .Linfo_string39:
-	.asciz	"Magazine_Angle_PID"            @ string offset=635
+	.asciz	"fire_num"                      @ string offset=611
 .Linfo_string40:
-	.asciz	"PID_Type_None"                 @ string offset=654
+	.asciz	"recover_heat"                  @ string offset=620
 .Linfo_string41:
-	.asciz	"PID_POSITION"                  @ string offset=668
+	.asciz	"surplus_heat"                  @ string offset=633
 .Linfo_string42:
-	.asciz	"PID_VELOCITY"                  @ string offset=681
+	.asciz	"Control_Magazine_Info_Typedef" @ string offset=646
 .Linfo_string43:
-	.asciz	"PID_ANGLE"                     @ string offset=694
+	.asciz	"Magazine_Angle_PID"            @ string offset=676
 .Linfo_string44:
-	.asciz	"PID_ANTI_WINDUP"               @ string offset=704
+	.asciz	"PID_Type_None"                 @ string offset=695
 .Linfo_string45:
-	.asciz	"PID_FEEDFORWARD"               @ string offset=720
+	.asciz	"PID_POSITION"                  @ string offset=709
 .Linfo_string46:
-	.asciz	"PID_ANTI_WINDUP_DEGREE"        @ string offset=736
+	.asciz	"PID_VELOCITY"                  @ string offset=722
 .Linfo_string47:
-	.asciz	"PID_TYPE_NUM"                  @ string offset=759
+	.asciz	"PID_ANGLE"                     @ string offset=735
 .Linfo_string48:
-	.asciz	"PID_Type_e"                    @ string offset=772
+	.asciz	"PID_ANTI_WINDUP"               @ string offset=745
 .Linfo_string49:
-	.asciz	"Err"                           @ string offset=783
+	.asciz	"PID_FEEDFORWARD"               @ string offset=761
 .Linfo_string50:
-	.asciz	"Dbuf"                          @ string offset=787
+	.asciz	"PID_ANTI_WINDUP_DEGREE"        @ string offset=777
 .Linfo_string51:
-	.asciz	"Integral"                      @ string offset=792
+	.asciz	"PID_TYPE_NUM"                  @ string offset=800
 .Linfo_string52:
-	.asciz	"Pout"                          @ string offset=801
+	.asciz	"PID_Type_e"                    @ string offset=813
 .Linfo_string53:
-	.asciz	"Iout"                          @ string offset=806
+	.asciz	"Err"                           @ string offset=824
 .Linfo_string54:
-	.asciz	"Dout"                          @ string offset=811
+	.asciz	"Dbuf"                          @ string offset=828
 .Linfo_string55:
-	.asciz	"Output"                        @ string offset=816
+	.asciz	"Integral"                      @ string offset=833
 .Linfo_string56:
-	.asciz	"Target_Buffer"                 @ string offset=823
+	.asciz	"Pout"                          @ string offset=842
 .Linfo_string57:
-	.asciz	"Target_Index"                  @ string offset=837
+	.asciz	"Iout"                          @ string offset=847
 .Linfo_string58:
-	.asciz	"Fout"                          @ string offset=850
+	.asciz	"Dout"                          @ string offset=852
 .Linfo_string59:
-	.asciz	"Dout_LPF"                      @ string offset=855
+	.asciz	"Output"                        @ string offset=857
 .Linfo_string60:
-	.asciz	"Initialized"                   @ string offset=864
+	.asciz	"Target_Buffer"                 @ string offset=864
 .Linfo_string61:
-	.asciz	"_Bool"                         @ string offset=876
+	.asciz	"Target_Index"                  @ string offset=878
 .Linfo_string62:
-	.asciz	"Input"                         @ string offset=882
+	.asciz	"Fout"                          @ string offset=891
 .Linfo_string63:
-	.asciz	"Alpha"                         @ string offset=888
+	.asciz	"Dout_LPF"                      @ string offset=896
 .Linfo_string64:
-	.asciz	"LowPassFilter1p_Info_TypeDef"  @ string offset=894
+	.asciz	"Initialized"                   @ string offset=905
 .Linfo_string65:
-	.asciz	"Param"                         @ string offset=923
+	.asciz	"_Bool"                         @ string offset=917
 .Linfo_string66:
-	.asciz	"KP"                            @ string offset=929
+	.asciz	"Input"                         @ string offset=923
 .Linfo_string67:
-	.asciz	"KI"                            @ string offset=932
+	.asciz	"Alpha"                         @ string offset=929
 .Linfo_string68:
-	.asciz	"KD"                            @ string offset=935
+	.asciz	"LowPassFilter1p_Info_TypeDef"  @ string offset=935
 .Linfo_string69:
-	.asciz	"Deadband"                      @ string offset=938
+	.asciz	"Param"                         @ string offset=964
 .Linfo_string70:
-	.asciz	"LimitIntegral"                 @ string offset=947
+	.asciz	"KP"                            @ string offset=970
 .Linfo_string71:
-	.asciz	"LimitOutput"                   @ string offset=961
+	.asciz	"KI"                            @ string offset=973
 .Linfo_string72:
-	.asciz	"I_Variable_Speed_A"            @ string offset=973
+	.asciz	"KD"                            @ string offset=976
 .Linfo_string73:
-	.asciz	"I_Variable_Speed_B"            @ string offset=992
+	.asciz	"Deadband"                      @ string offset=979
 .Linfo_string74:
-	.asciz	"KF"                            @ string offset=1011
+	.asciz	"LimitIntegral"                 @ string offset=988
 .Linfo_string75:
-	.asciz	"PID_Parameter_Typedef"         @ string offset=1014
+	.asciz	"LimitOutput"                   @ string offset=1002
 .Linfo_string76:
-	.asciz	"ERRORHandler"                  @ string offset=1036
+	.asciz	"I_Variable_Speed_A"            @ string offset=1014
 .Linfo_string77:
-	.asciz	"ErrorCount"                    @ string offset=1049
+	.asciz	"I_Variable_Speed_B"            @ string offset=1033
 .Linfo_string78:
-	.asciz	"Status"                        @ string offset=1060
+	.asciz	"KF"                            @ string offset=1052
 .Linfo_string79:
-	.asciz	"PID_ERROR_NONE"                @ string offset=1067
+	.asciz	"PID_Parameter_Typedef"         @ string offset=1055
 .Linfo_string80:
-	.asciz	"PID_FAILED_INIT"               @ string offset=1082
+	.asciz	"ERRORHandler"                  @ string offset=1077
 .Linfo_string81:
-	.asciz	"PID_CALC_NANINF"               @ string offset=1098
+	.asciz	"ErrorCount"                    @ string offset=1090
 .Linfo_string82:
-	.asciz	"PID_Status_NUM"                @ string offset=1114
+	.asciz	"Status"                        @ string offset=1101
 .Linfo_string83:
-	.asciz	"PID_Status_e"                  @ string offset=1129
+	.asciz	"PID_ERROR_NONE"                @ string offset=1108
 .Linfo_string84:
-	.asciz	"PID_ErrorHandler_Typedef"      @ string offset=1142
+	.asciz	"PID_FAILED_INIT"               @ string offset=1123
 .Linfo_string85:
-	.asciz	"PID_Param_Init"                @ string offset=1167
+	.asciz	"PID_CALC_NANINF"               @ string offset=1139
 .Linfo_string86:
-	.asciz	"PID_Calc_Clear"                @ string offset=1182
+	.asciz	"PID_Status_NUM"                @ string offset=1155
 .Linfo_string87:
-	.asciz	"_PID_TypeDef"                  @ string offset=1197
+	.asciz	"PID_Status_e"                  @ string offset=1170
 .Linfo_string88:
-	.asciz	"PID_Info_TypeDef"              @ string offset=1210
+	.asciz	"PID_ErrorHandler_Typedef"      @ string offset=1183
 .Linfo_string89:
-	.asciz	"Magazine_Velocity_PID"         @ string offset=1227
+	.asciz	"PID_Param_Init"                @ string offset=1208
 .Linfo_string90:
-	.asciz	"Shoot0_Velocity_PID"           @ string offset=1249
+	.asciz	"PID_Calc_Clear"                @ string offset=1223
 .Linfo_string91:
-	.asciz	"Shoot1_Velocity_PID"           @ string offset=1269
+	.asciz	"_PID_TypeDef"                  @ string offset=1238
 .Linfo_string92:
-	.asciz	"Magazine_ZeroPoint_MotorAngle" @ string offset=1289
+	.asciz	"PID_Info_TypeDef"              @ string offset=1251
 .Linfo_string93:
-	.asciz	"time_flag_1"                   @ string offset=1319
+	.asciz	"Magazine_Velocity_PID"         @ string offset=1268
 .Linfo_string94:
-	.asciz	"frist_flag"                    @ string offset=1331
+	.asciz	"Shoot0_Velocity_PID"           @ string offset=1290
 .Linfo_string95:
-	.asciz	"pull"                          @ string offset=1342
+	.asciz	"Shoot1_Velocity_PID"           @ string offset=1310
 .Linfo_string96:
-	.asciz	"last_pull"                     @ string offset=1347
+	.asciz	"Magazine_ZeroPoint_MotorAngle" @ string offset=1330
 .Linfo_string97:
-	.asciz	"flag___1"                      @ string offset=1357
+	.asciz	"time_flag_1"                   @ string offset=1360
 .Linfo_string98:
-	.asciz	"recover_time"                  @ string offset=1366
+	.asciz	"frist_flag"                    @ string offset=1372
 .Linfo_string99:
-	.asciz	"Magazine_Velocity_PID_Param"   @ string offset=1379
+	.asciz	"pull"                          @ string offset=1383
 .Linfo_string100:
-	.asciz	"Magazine_Angle_PID_Param"      @ string offset=1407
+	.asciz	"last_pull"                     @ string offset=1388
 .Linfo_string101:
-	.asciz	"Shoot_Velocity_PID_Param"      @ string offset=1432
+	.asciz	"flag___1"                      @ string offset=1398
 .Linfo_string102:
-	.asciz	"Magazine_Task"                 @ string offset=1457
+	.asciz	"recover_time"                  @ string offset=1407
 .Linfo_string103:
-	.asciz	"Control_Init"                  @ string offset=1471
+	.asciz	"Magazine_Velocity_PID_Param"   @ string offset=1420
 .Linfo_string104:
-	.asciz	"Control_Measure_Update"        @ string offset=1484
+	.asciz	"Magazine_Angle_PID_Param"      @ string offset=1448
 .Linfo_string105:
-	.asciz	"Control_Target_Update"         @ string offset=1507
+	.asciz	"Shoot_Velocity_PID_Param"      @ string offset=1473
 .Linfo_string106:
-	.asciz	"Control_Magazine_Info_Update"  @ string offset=1529
+	.asciz	"Magazine_Task"                 @ string offset=1498
 .Linfo_string107:
-	.asciz	"block_check"                   @ string offset=1558
+	.asciz	"Control_Init"                  @ string offset=1512
 .Linfo_string108:
-	.asciz	"block_deal"                    @ string offset=1570
+	.asciz	"Control_Measure_Update"        @ string offset=1525
 .Linfo_string109:
-	.asciz	"Heat_control"                  @ string offset=1581
+	.asciz	"Control_Target_Update"         @ string offset=1548
 .Linfo_string110:
-	.asciz	"argument"                      @ string offset=1594
+	.asciz	"Control_Magazine_Info_Update"  @ string offset=1570
 .Linfo_string111:
-	.asciz	"Control_Task_SysTick"          @ string offset=1603
+	.asciz	"block_check"                   @ string offset=1599
 .Linfo_string112:
-	.asciz	"unsigned int"                  @ string offset=1624
+	.asciz	"block_deal"                    @ string offset=1611
 .Linfo_string113:
-	.asciz	"uint32_t"                      @ string offset=1637
+	.asciz	"Heat_control"                  @ string offset=1622
 .Linfo_string114:
-	.asciz	"TickType_t"                    @ string offset=1646
+	.asciz	"argument"                      @ string offset=1635
 .Linfo_string115:
-	.asciz	"fire_num"                      @ string offset=1657
+	.asciz	"Control_Task_SysTick"          @ string offset=1644
 .Linfo_string116:
-	.asciz	"recover_heat"                  @ string offset=1666
+	.asciz	"unsigned int"                  @ string offset=1665
 .Linfo_string117:
-	.asciz	"surplus_heat"                  @ string offset=1679
+	.asciz	"uint32_t"                      @ string offset=1678
 .Linfo_string118:
-	.asciz	"recover_v"                     @ string offset=1692
+	.asciz	"TickType_t"                    @ string offset=1687
+.Linfo_string119:
+	.asciz	"recover_v"                     @ string offset=1698
 	.ident	"Component: Arm Compiler for Embedded 6.24 Tool: armclang [5f371800]"
 	.section	".note.GNU-stack","",%progbits
 	.eabi_attribute	30, 6	@ Tag_ABI_optimization_goals

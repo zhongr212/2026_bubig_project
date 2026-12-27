@@ -6,7 +6,7 @@ SMC SMC_control_yaw;
 SMC SMC_control_pitch;
 SMC SMC_control_yaw_t;
 SMC SMC_control_yaw_alone;
-
+SMC SMC_control_pitch_alone;
 
 
 static float Sign(float value)
@@ -60,7 +60,7 @@ void SMC_task_all(SMC *SMC_control,
               float angle_now,
               float angle_vel,
               float target_vel,
-              float target_acc)
+              float target_acc)//lx的扩大输入代码
 {
     float error;
     float error_dot;
@@ -112,7 +112,7 @@ static const float SMC_YAW_TERMINAL_THRESHOLD_RAD = 0.017453292519943295f; /* 1 
 
 static void SMC_task_yaw_with_reference(SMC *control, float angle_now,
                                        float angle_vel, float target_vel,
-                                       float target_acc, int use_terminal)
+                                       float target_acc, int use_terminal)//扩大输入代码的代码
 {
     const float error_dot = angle_vel - target_vel;
     float surface_error;
@@ -169,7 +169,7 @@ float erro = a-b;
   while (erro < -PI) erro += 2*PI;
 	return erro;
 }
-void SMC_task(SMC* SMC_control,float angle_now,float angle_vel)
+void SMC_task(SMC* SMC_control,float angle_now,float angle_vel)//原开源文档代码
 {
 	
 	SMC_control->angle = angle_now;

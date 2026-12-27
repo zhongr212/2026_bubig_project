@@ -92,7 +92,7 @@ float* Power_getControlledOutput(struct PowerObj* objs)
     static float newTorqueCurrent[4];
     
     // 计算电机的转矩电流比率 (Nm/Output)
-    const float k0 = 0.01562*0.001220703125;
+    const float k0 = 0.3*0.001220703125f;
 
     float sumCmdPower = 0.0f;
     float cmdPower[4];
@@ -100,7 +100,7 @@ float* Power_getControlledOutput(struct PowerObj* objs)
     float error[4];
     
     // 获取最大允许功率
-    float maxPower = Utils_Math_clamp(manager.userConfiguredMaxPower,manager.fullMaxPower,manager.baseMaxPower);//更改顺序，记得测试是否正确
+    float maxPower = Utils_Math_clamp(manager.userConfiguredMaxPower,manager.fullMaxPower,manager.baseMaxPower);//
     float allocatablePower = maxPower;
     float sumPowerRequired = 0.0f;
 
@@ -248,7 +248,7 @@ void energy_control(struct Manager* manager,float Kp,float Kd)//实现能量环控制
 	manager->fullMaxPower = fmax(manager->refereeMaxPower - Kp*e_now_max -Kd*(e_now_max - e_last_max),35.0f);
 	e_last_max = e_now_max;
 	
-	e_now_min = sqrtf(manager->baseBuffSet) - sqrtf(manager->powerBuff);
+	e_now_min = (sqrtf(manager->baseBuffSet) - sqrtf(manager->powerBuff));
 	manager->baseMaxPower = fmax(manager->refereeMaxPower - Kp*e_now_min -Kd*(e_now_min - e_last_min),35.0f);
 	e_last_min = e_now_min;
 }

@@ -23,7 +23,9 @@
 #include "stdint.h"
 #include "stdbool.h"
 #include "PID.h"
-#define  Two_Yaw_Motor 1U 
+//#define  VTM_ON_Gam 0U 
+
+
 
 /**
  * @brief typedef enum that contains the type of Gimbal mode.
@@ -50,10 +52,7 @@ typedef struct{
 }Upper_data;
 
 
-#if Two_Yaw_Motor 
-/**
- * @brief typedef structure that contains the information of Gimbal control
-*/
+
 
 typedef struct 
 {
@@ -86,34 +85,7 @@ typedef struct
 	float SendValue_yaw;
 
 }Control_Gimbal_Info_Typedef;
-#else
-typedef struct 
-{
-	struct{
-		float Upper_Yaw_Velocity;
-		float Upper_Yaw_Angle;
 
-    float Pitch_Velocity;
-    float Pitch_Angle;
-	}Target;	
-	struct{
-    //陀螺仪角度获取地址
-    const float* Gimbal_IMU_Angle;
-    //陀螺仪角速度获取地址
-	  const float* Gimbal_IMU_Gyro;
-
-    //原电机角度相较于新设中点角度的偏移量
-    float Upper_Yaw_Angle_Offset;
-    float Pitch_Angle_Offset;
-    //云台角速度-机械角速度值
-    float Upper_Yaw_Motor_Gyro;	
-    float Pitch_Motor_Gyro;	
-	}Measure;
-	Control_Gimbal_Mode_Type_e Type;   /*!< Type of mode */
-	int16_t SendValue[4];//send current values
-	
-}Control_Gimbal_Info_Typedef;
-#endif
 
 extern Control_Gimbal_Info_Typedef Control_Gimbal_Info;
 extern PID_Info_TypeDef UpperYaw_IMU_Angle_PID;

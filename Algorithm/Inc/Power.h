@@ -101,7 +101,7 @@ struct Manager {
  */
  struct PowerObj{
 	  float pidout;
-    float pidOutput;     // 电机PID控制器的输出 (转矩电流命令)，范围[-maxOutput, maxOutput]
+    float dianliuOutput;     // 电机PID控制器的输出 (转矩电流命令)，范围[-maxOutput, maxOutput]
     float curAv;         // 电机当前测量角速度 (rad/s)
     float setAv;         // 电机目标角速度 (rad/s)
     float pidMaxOutput;  // PID控制器的最大输出限制

@@ -75,20 +75,20 @@ Power_init:
 	add.w	r2, r2, r2, lsl #2
 	.loc	1 14 23                         @ ../Task/Src/PowerContral.c:14:23
 	str.w	r0, [r1, r2, lsl #2]
-	.loc	1 15 39 is_stmt 1               @ ../Task/Src/PowerContral.c:15:39
+	.loc	1 15 43 is_stmt 1               @ ../Task/Src/PowerContral.c:15:43
 	ldr	r0, [sp, #8]
-	.loc	1 15 46 is_stmt 0               @ ../Task/Src/PowerContral.c:15:46
+	.loc	1 15 51 is_stmt 0               @ ../Task/Src/PowerContral.c:15:51
 	ldr	r1, [sp]
-	.loc	1 15 39                         @ ../Task/Src/PowerContral.c:15:39
+	.loc	1 15 43                         @ ../Task/Src/PowerContral.c:15:43
 	add.w	r0, r0, r1, lsl #2
 	vldr	s0, [r0]
-	.loc	1 15 29                         @ ../Task/Src/PowerContral.c:15:29
+	.loc	1 15 33                         @ ../Task/Src/PowerContral.c:15:33
 	vrintz.f32	s0, s0
 	.loc	1 15 4                          @ ../Task/Src/PowerContral.c:15:4
 	ldr	r0, [sp, #16]
 	add.w	r1, r1, r1, lsl #2
 	add.w	r0, r0, r1, lsl #2
-	.loc	1 15 27                         @ ../Task/Src/PowerContral.c:15:27
+	.loc	1 15 31                         @ ../Task/Src/PowerContral.c:15:31
 	vstr	s0, [r0, #4]
 	.loc	1 16 24 is_stmt 1               @ ../Task/Src/PowerContral.c:16:24
 	ldr	r0, [sp, #4]
@@ -97,12 +97,9 @@ Power_init:
 	.loc	1 16 24                         @ ../Task/Src/PowerContral.c:16:24
 	add.w	r0, r0, r1, lsl #2
 	vldr	s0, [r0]
-	vcvt.f64.f32	d0, s0
-	vldr	d1, .LCPI0_0
+	vldr	s2, .LCPI0_0
 	.loc	1 16 35                         @ ../Task/Src/PowerContral.c:16:35
-	vmul.f64	d0, d0, d1
-	.loc	1 16 24                         @ ../Task/Src/PowerContral.c:16:24
-	vcvt.f32.f64	s0, d0
+	vmul.f32	s0, s0, s2
 	.loc	1 16 3                          @ ../Task/Src/PowerContral.c:16:3
 	ldr	r0, [sp, #16]
 	add.w	r1, r1, r1, lsl #2
@@ -155,11 +152,10 @@ Power_init:
 .Ltmp6:
 	.loc	1 0 1 is_stmt 0                 @ :0:1
 .Ltmp7:
-	.p2align	3
+	.p2align	2
 @ %bb.5:
 .LCPI0_0:
-	.long	3690620730                      @ double 0.0055116000000000002
-	.long	1064735572
+	.long	0x3bb2b118                      @ float 0.00545324013
 .LCPI0_1:
 	.long	0x3d916873                      @ float 0.0710000023
 .Lfunc_end0:
@@ -259,8 +255,7 @@ x_param_init:
 .Ltmp13:
 .LBB2_2:
 	.loc	1 0 9 is_stmt 0                 @ ../Task/Src/PowerContral.c:0:9
-	movw	r0, #62180
-	movt	r0, #14239
+	mov.w	r0, #968884224
 	.loc	1 43 11 is_stmt 1               @ ../Task/Src/PowerContral.c:43:11
 	str	r0, [sp, #8]
 	.loc	1 44 31                         @ ../Task/Src/PowerContral.c:44:31
@@ -306,13 +301,13 @@ x_param_init:
 	ldr	r0, [sp, #12]
 	.loc	1 45 39 is_stmt 0               @ ../Task/Src/PowerContral.c:45:39
 	vldr	s0, [r0, #4]
-	.loc	1 45 49                         @ ../Task/Src/PowerContral.c:45:49
+	.loc	1 45 53                         @ ../Task/Src/PowerContral.c:45:53
 	vmul.f32	s0, s0, s0
-	.loc	1 45 75                         @ ../Task/Src/PowerContral.c:45:75
+	.loc	1 45 83                         @ ../Task/Src/PowerContral.c:45:83
 	vldr	s2, [sp, #8]
-	.loc	1 45 74                         @ ../Task/Src/PowerContral.c:45:74
+	.loc	1 45 82                         @ ../Task/Src/PowerContral.c:45:82
 	vmul.f32	s0, s0, s2
-	.loc	1 45 77                         @ ../Task/Src/PowerContral.c:45:77
+	.loc	1 45 85                         @ ../Task/Src/PowerContral.c:45:85
 	vmul.f32	s0, s0, s2
 	.loc	1 45 24                         @ ../Task/Src/PowerContral.c:45:24
 	vstr	s0, [r1, #4]
@@ -320,11 +315,11 @@ x_param_init:
 	ldr	r0, [sp, #12]
 	.loc	1 46 40 is_stmt 0               @ ../Task/Src/PowerContral.c:46:40
 	vldr	s0, [r0, #24]
-	.loc	1 46 50                         @ ../Task/Src/PowerContral.c:46:50
+	.loc	1 46 54                         @ ../Task/Src/PowerContral.c:46:54
 	vmul.f32	s0, s0, s0
-	.loc	1 46 76                         @ ../Task/Src/PowerContral.c:46:76
+	.loc	1 46 84                         @ ../Task/Src/PowerContral.c:46:84
 	vldr	s4, [sp, #8]
-	.loc	1 46 75                         @ ../Task/Src/PowerContral.c:46:75
+	.loc	1 46 83                         @ ../Task/Src/PowerContral.c:46:83
 	vmul.f32	s2, s0, s4
 	.loc	1 46 24                         @ ../Task/Src/PowerContral.c:46:24
 	vldr	s0, [r1, #4]
@@ -334,11 +329,11 @@ x_param_init:
 	ldr	r0, [sp, #12]
 	.loc	1 47 40 is_stmt 0               @ ../Task/Src/PowerContral.c:47:40
 	vldr	s0, [r0, #44]
-	.loc	1 47 50                         @ ../Task/Src/PowerContral.c:47:50
+	.loc	1 47 54                         @ ../Task/Src/PowerContral.c:47:54
 	vmul.f32	s0, s0, s0
-	.loc	1 47 76                         @ ../Task/Src/PowerContral.c:47:76
+	.loc	1 47 84                         @ ../Task/Src/PowerContral.c:47:84
 	vldr	s4, [sp, #8]
-	.loc	1 47 75                         @ ../Task/Src/PowerContral.c:47:75
+	.loc	1 47 83                         @ ../Task/Src/PowerContral.c:47:83
 	vmul.f32	s2, s0, s4
 	.loc	1 47 24                         @ ../Task/Src/PowerContral.c:47:24
 	vldr	s0, [r1, #4]
@@ -348,11 +343,11 @@ x_param_init:
 	ldr	r0, [sp, #12]
 	.loc	1 48 40 is_stmt 0               @ ../Task/Src/PowerContral.c:48:40
 	vldr	s0, [r0, #64]
-	.loc	1 48 50                         @ ../Task/Src/PowerContral.c:48:50
+	.loc	1 48 54                         @ ../Task/Src/PowerContral.c:48:54
 	vmul.f32	s0, s0, s0
-	.loc	1 48 76                         @ ../Task/Src/PowerContral.c:48:76
+	.loc	1 48 84                         @ ../Task/Src/PowerContral.c:48:84
 	vldr	s4, [sp, #8]
-	.loc	1 48 75                         @ ../Task/Src/PowerContral.c:48:75
+	.loc	1 48 83                         @ ../Task/Src/PowerContral.c:48:83
 	vmul.f32	s2, s0, s4
 	.loc	1 48 24                         @ ../Task/Src/PowerContral.c:48:24
 	vldr	s0, [r1, #4]
@@ -372,35 +367,35 @@ x_param_init:
 	vldr	s8, [r0, #4]
 	.loc	1 49 73                         @ ../Task/Src/PowerContral.c:49:73
 	vldr	s4, [r0, #8]
-	.loc	1 49 144                        @ ../Task/Src/PowerContral.c:49:144
+	.loc	1 49 148                        @ ../Task/Src/PowerContral.c:49:148
 	vldr	s6, [r0, #24]
-	.loc	1 49 123                        @ ../Task/Src/PowerContral.c:49:123
+	.loc	1 49 127                        @ ../Task/Src/PowerContral.c:49:127
 	vldr	s2, [r0, #28]
 	.loc	1 49 79                         @ ../Task/Src/PowerContral.c:49:79
 	vmul.f32	s8, s4, s8
-	.loc	1 49 105                        @ ../Task/Src/PowerContral.c:49:105
+	.loc	1 49 109                        @ ../Task/Src/PowerContral.c:49:109
 	vldr	s4, [sp, #8]
 	.loc	1 49 57                         @ ../Task/Src/PowerContral.c:49:57
 	vfma.f32	s0, s8, s4
-	.loc	1 49 129                        @ ../Task/Src/PowerContral.c:49:129
+	.loc	1 49 133                        @ ../Task/Src/PowerContral.c:49:133
 	vmul.f32	s2, s2, s6
-	.loc	1 49 107                        @ ../Task/Src/PowerContral.c:49:107
+	.loc	1 49 111                        @ ../Task/Src/PowerContral.c:49:111
 	vfma.f32	s0, s2, s4
-	.loc	1 49 173                        @ ../Task/Src/PowerContral.c:49:173
+	.loc	1 49 181                        @ ../Task/Src/PowerContral.c:49:181
 	vldr	s2, [r0, #48]
-	.loc	1 49 194                        @ ../Task/Src/PowerContral.c:49:194
+	.loc	1 49 202                        @ ../Task/Src/PowerContral.c:49:202
 	vldr	s6, [r0, #44]
-	.loc	1 49 179                        @ ../Task/Src/PowerContral.c:49:179
+	.loc	1 49 187                        @ ../Task/Src/PowerContral.c:49:187
 	vmul.f32	s2, s2, s6
-	.loc	1 49 157                        @ ../Task/Src/PowerContral.c:49:157
+	.loc	1 49 165                        @ ../Task/Src/PowerContral.c:49:165
 	vfma.f32	s0, s2, s4
-	.loc	1 49 223                        @ ../Task/Src/PowerContral.c:49:223
+	.loc	1 49 235                        @ ../Task/Src/PowerContral.c:49:235
 	vldr	s2, [r0, #68]
-	.loc	1 49 244                        @ ../Task/Src/PowerContral.c:49:244
+	.loc	1 49 256                        @ ../Task/Src/PowerContral.c:49:256
 	vldr	s6, [r0, #64]
-	.loc	1 49 229                        @ ../Task/Src/PowerContral.c:49:229
+	.loc	1 49 241                        @ ../Task/Src/PowerContral.c:49:241
 	vmul.f32	s2, s2, s6
-	.loc	1 49 207                        @ ../Task/Src/PowerContral.c:49:207
+	.loc	1 49 219                        @ ../Task/Src/PowerContral.c:49:219
 	vfnma.f32	s0, s2, s4
 	.loc	1 49 20                         @ ../Task/Src/PowerContral.c:49:20
 	movw	r0, :lower16:x_param_init.rls_sample_out
@@ -424,7 +419,7 @@ x_param_init:
 	.p2align	2
 @ %bb.4:
 .LCPI2_0:
-	.long	0x409bb646                      @ float 4.86600018
+	.long	0x408fd70a                      @ float 4.49499989
 .Lfunc_end2:
 	.size	x_param_init, .Lfunc_end2-x_param_init
 	.cfi_endproc
@@ -465,11 +460,11 @@ Power_task:
 	ldr	r1, [sp, #16]
 	.loc	1 56 28                         @ ../Task/Src/PowerContral.c:56:28
 	ldr	r2, [sp, #12]
-	.loc	1 56 35                         @ ../Task/Src/PowerContral.c:56:35
+	.loc	1 56 36                         @ ../Task/Src/PowerContral.c:56:36
 	ldr	r3, [sp, #8]
-	.loc	1 56 44                         @ ../Task/Src/PowerContral.c:56:44
+	.loc	1 56 45                         @ ../Task/Src/PowerContral.c:56:45
 	ldr.w	r12, [sp, #32]
-	.loc	1 56 52                         @ ../Task/Src/PowerContral.c:56:52
+	.loc	1 56 53                         @ ../Task/Src/PowerContral.c:56:53
 	ldr	r4, [sp, #36]
 	.loc	1 56 3                          @ ../Task/Src/PowerContral.c:56:3
 	mov	lr, sp
@@ -1578,131 +1573,131 @@ controlledOutputs:
 .Linfo_string23:
 	.asciz	"pidout"                        @ string offset=407
 .Linfo_string24:
-	.asciz	"pidOutput"                     @ string offset=414
+	.asciz	"dianliuOutput"                 @ string offset=414
 .Linfo_string25:
-	.asciz	"curAv"                         @ string offset=424
+	.asciz	"curAv"                         @ string offset=428
 .Linfo_string26:
-	.asciz	"setAv"                         @ string offset=430
+	.asciz	"setAv"                         @ string offset=434
 .Linfo_string27:
-	.asciz	"pidMaxOutput"                  @ string offset=436
+	.asciz	"pidMaxOutput"                  @ string offset=440
 .Linfo_string28:
-	.asciz	"PowerObj"                      @ string offset=449
+	.asciz	"PowerObj"                      @ string offset=453
 .Linfo_string29:
-	.asciz	"out"                           @ string offset=458
+	.asciz	"out"                           @ string offset=462
 .Linfo_string30:
-	.asciz	"Output"                        @ string offset=462
+	.asciz	"dianliu"                       @ string offset=466
 .Linfo_string31:
-	.asciz	"Velocity"                      @ string offset=469
+	.asciz	"Velocity"                      @ string offset=474
 .Linfo_string32:
-	.asciz	"set_vel"                       @ string offset=478
+	.asciz	"set_vel"                       @ string offset=483
 .Linfo_string33:
-	.asciz	"PidMax"                        @ string offset=486
+	.asciz	"PidMax"                        @ string offset=491
 .Linfo_string34:
-	.asciz	"int"                           @ string offset=493
+	.asciz	"int"                           @ string offset=498
 .Linfo_string35:
-	.asciz	"i"                             @ string offset=497
+	.asciz	"i"                             @ string offset=502
 .Linfo_string36:
-	.asciz	"manager"                       @ string offset=499
+	.asciz	"manager"                       @ string offset=504
 .Linfo_string37:
-	.asciz	"rlsEnabled"                    @ string offset=507
+	.asciz	"rlsEnabled"                    @ string offset=512
 .Linfo_string38:
-	.asciz	"error"                         @ string offset=518
+	.asciz	"error"                         @ string offset=523
 .Linfo_string39:
-	.asciz	"uint8_t"                       @ string offset=524
+	.asciz	"uint8_t"                       @ string offset=529
 .Linfo_string40:
-	.asciz	"division"                      @ string offset=532
+	.asciz	"division"                      @ string offset=537
 .Linfo_string41:
-	.asciz	"powerBuff"                     @ string offset=541
+	.asciz	"powerBuff"                     @ string offset=546
 .Linfo_string42:
-	.asciz	"fullBuffSet"                   @ string offset=551
+	.asciz	"fullBuffSet"                   @ string offset=556
 .Linfo_string43:
-	.asciz	"baseBuffSet"                   @ string offset=563
+	.asciz	"baseBuffSet"                   @ string offset=568
 .Linfo_string44:
-	.asciz	"fullMaxPower"                  @ string offset=575
+	.asciz	"fullMaxPower"                  @ string offset=580
 .Linfo_string45:
-	.asciz	"baseMaxPower"                  @ string offset=588
+	.asciz	"baseMaxPower"                  @ string offset=593
 .Linfo_string46:
-	.asciz	"powerUpperLimit"               @ string offset=601
+	.asciz	"powerUpperLimit"               @ string offset=606
 .Linfo_string47:
-	.asciz	"refereeMaxPower"               @ string offset=617
+	.asciz	"refereeMaxPower"               @ string offset=622
 .Linfo_string48:
-	.asciz	"userConfiguredMaxPower"        @ string offset=633
+	.asciz	"userConfiguredMaxPower"        @ string offset=638
 .Linfo_string49:
-	.asciz	"callback"                      @ string offset=656
+	.asciz	"callback"                      @ string offset=661
 .Linfo_string50:
-	.asciz	"measuredPower"                 @ string offset=665
+	.asciz	"measuredPower"                 @ string offset=670
 .Linfo_string51:
-	.asciz	"estimatedPower"                @ string offset=679
+	.asciz	"estimatedPower"                @ string offset=684
 .Linfo_string52:
-	.asciz	"estimatedCapEnergy"            @ string offset=694
+	.asciz	"estimatedCapEnergy"            @ string offset=699
 .Linfo_string53:
-	.asciz	"torqueConst"                   @ string offset=713
+	.asciz	"torqueConst"                   @ string offset=718
 .Linfo_string54:
-	.asciz	"k1"                            @ string offset=725
+	.asciz	"k1"                            @ string offset=730
 .Linfo_string55:
-	.asciz	"k2"                            @ string offset=728
+	.asciz	"k2"                            @ string offset=733
 .Linfo_string56:
-	.asciz	"k3"                            @ string offset=731
+	.asciz	"k3"                            @ string offset=736
 .Linfo_string57:
-	.asciz	"lastUpdateTick"                @ string offset=734
+	.asciz	"lastUpdateTick"                @ string offset=739
 .Linfo_string58:
-	.asciz	"unsigned int"                  @ string offset=749
+	.asciz	"unsigned int"                  @ string offset=754
 .Linfo_string59:
-	.asciz	"uint32_t"                      @ string offset=762
+	.asciz	"uint32_t"                      @ string offset=767
 .Linfo_string60:
-	.asciz	"TickType_t"                    @ string offset=771
+	.asciz	"TickType_t"                    @ string offset=776
 .Linfo_string61:
-	.asciz	"rls"                           @ string offset=782
+	.asciz	"rls"                           @ string offset=787
 .Linfo_string62:
-	.asciz	"dimension"                     @ string offset=786
+	.asciz	"dimension"                     @ string offset=791
 .Linfo_string63:
-	.asciz	"lambda"                        @ string offset=796
+	.asciz	"lambda"                        @ string offset=801
 .Linfo_string64:
-	.asciz	"delta"                         @ string offset=803
+	.asciz	"delta"                         @ string offset=808
 .Linfo_string65:
-	.asciz	"lastUpdate"                    @ string offset=809
+	.asciz	"lastUpdate"                    @ string offset=814
 .Linfo_string66:
-	.asciz	"updateCnt"                     @ string offset=820
+	.asciz	"updateCnt"                     @ string offset=825
 .Linfo_string67:
-	.asciz	"transMatrix"                   @ string offset=830
+	.asciz	"transMatrix"                   @ string offset=835
 .Linfo_string68:
-	.asciz	"rows"                          @ string offset=842
+	.asciz	"rows"                          @ string offset=847
 .Linfo_string69:
-	.asciz	"cols"                          @ string offset=847
+	.asciz	"cols"                          @ string offset=852
 .Linfo_string70:
-	.asciz	"data"                          @ string offset=852
+	.asciz	"data"                          @ string offset=857
 .Linfo_string71:
-	.asciz	"arm_mat"                       @ string offset=857
+	.asciz	"arm_mat"                       @ string offset=862
 .Linfo_string72:
-	.asciz	"numRows"                       @ string offset=865
+	.asciz	"numRows"                       @ string offset=870
 .Linfo_string73:
-	.asciz	"unsigned short"                @ string offset=873
+	.asciz	"unsigned short"                @ string offset=878
 .Linfo_string74:
-	.asciz	"uint16_t"                      @ string offset=888
+	.asciz	"uint16_t"                      @ string offset=893
 .Linfo_string75:
-	.asciz	"numCols"                       @ string offset=897
+	.asciz	"numCols"                       @ string offset=902
 .Linfo_string76:
-	.asciz	"pData"                         @ string offset=905
+	.asciz	"pData"                         @ string offset=910
 .Linfo_string77:
-	.asciz	"float32_t"                     @ string offset=911
+	.asciz	"float32_t"                     @ string offset=916
 .Linfo_string78:
-	.asciz	"arm_matrix_instance_f32"       @ string offset=921
+	.asciz	"arm_matrix_instance_f32"       @ string offset=926
 .Linfo_string79:
-	.asciz	"Matrixf"                       @ string offset=945
+	.asciz	"Matrixf"                       @ string offset=950
 .Linfo_string80:
-	.asciz	"gainVector"                    @ string offset=953
+	.asciz	"gainVector"                    @ string offset=958
 .Linfo_string81:
-	.asciz	"paramsVector"                  @ string offset=964
+	.asciz	"paramsVector"                  @ string offset=969
 .Linfo_string82:
-	.asciz	"defaultParamsVector"           @ string offset=977
+	.asciz	"defaultParamsVector"           @ string offset=982
 .Linfo_string83:
-	.asciz	"output"                        @ string offset=997
+	.asciz	"output"                        @ string offset=1002
 .Linfo_string84:
-	.asciz	"RLS"                           @ string offset=1004
+	.asciz	"RLS"                           @ string offset=1009
 .Linfo_string85:
-	.asciz	"Manager"                       @ string offset=1008
+	.asciz	"Manager"                       @ string offset=1013
 .Linfo_string86:
-	.asciz	"k0"                            @ string offset=1016
+	.asciz	"k0"                            @ string offset=1021
 	.ident	"Component: Arm Compiler for Embedded 6.24 Tool: armclang [5f371800]"
 	.section	".note.GNU-stack","",%progbits
 	.eabi_attribute	30, 6	@ Tag_ABI_optimization_goals

@@ -50,7 +50,7 @@ extern SMC SMC_control_yaw;
 extern SMC SMC_control_pitch;
 extern SMC SMC_control_yaw_t;										 
 extern SMC SMC_control_yaw_alone;
-
+extern SMC SMC_control_pitch_alone;
 
 
 

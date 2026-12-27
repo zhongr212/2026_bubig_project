@@ -38,7 +38,7 @@ Control_Magazine_Info_Typedef Control_Magazine_Info;
 //                                        KP   KI   KD  Alpha Deadband  I_MAX   Output_MAX
 static float Magazine_Angle_PID_Param[7] = {12.6f,0.9f,0.8f, 0.f,  0.f,      1.f,  100.f};
 //                                          KP    KI   KD Alpha Deadband  I_MAX   Output_MAX
-static float Magazine_Velocity_PID_Param[7] = {3000.0f, 0.25f, 5.f, 0.01f, 0.1f, 50.f, 8000.f};
+static float Magazine_Velocity_PID_Param[7] = {3000.0f, 0.25f, 4.f, 0.01f, 0.1f, 50.f, 8000.f};
 
 static float Shoot_Velocity_PID_Param[7] = {65.0f, 0.0f, 0.1f, 0.0f, 0.0f, 0.f, 20000.f};
 
@@ -108,7 +108,7 @@ static void Control_Init(Control_Magazine_Info_Typedef *Control_Magazine_Info){
 
 static void Control_Measure_Update(Control_Magazine_Info_Typedef *Control_Magazine_Info){
 
-    Control_Magazine_Info->Measure.Magazine_Angle = (Magazine_Motor.Data.Angle-Magazine_ZeroPoint_MotorAngle)/180.0f*PI;
+  Control_Magazine_Info->Measure.Magazine_Angle = (Magazine_Motor.Data.Angle-Magazine_ZeroPoint_MotorAngle)/180.0f*PI;
   Control_Magazine_Info->Measure.Magazine_Velocity = Magazine_Motor.Data.Velocity/270.0f;//*4.0f/36.0f;// /270��λ����/s
 	
 
@@ -146,7 +146,7 @@ static void Control_Mode(Control_Magazine_Info_Typedef *Control_Magazine_Info)
 }
 static void Control_Target_Update(Control_Magazine_Info_Typedef *Control_Magazine_Info){
 	
-Control_Magazine_Info->Target.Magazine_Angle += 0.044f*Control_Magazine_Info->fireRate;//��Ϊ��Ƶ3��0.044�ǹ̶�����ϵ��
+
 if(Control_Magazine_Info->Type == SHOOT_SINGLE)
 {
 	flag___1 = 1;
@@ -158,6 +158,7 @@ else if(Control_Magazine_Info->Type == SHOOT_FIRE)
 {
 Control_Magazine_Info->Target.Magazine_Velocity=12;
 Control_Magazine_Info->fireSpeed = 6000;
+
 }
 else if(Control_Magazine_Info->Type == SHOOT_BACK)
 {
@@ -167,6 +168,7 @@ Control_Magazine_Info->Target.Magazine_Angle-=90;
 Control_Magazine_Info->Target.Shoot0_Velocity =   1*Control_Magazine_Info->fireSpeed;
 Control_Magazine_Info->Target.Shoot1_Velocity =  -1*Control_Magazine_Info->fireSpeed;
 
+//Control_Magazine_Info->Target.Magazine_Velocity = Heat_control(Control_Magazine_Info->Target.Magazine_Velocity);
 }
 
 
@@ -211,10 +213,10 @@ static void Control_Magazine_Info_Update(Control_Magazine_Info_Typedef *Control_
 void block_check(Control_Magazine_Info_Typedef *Control_Magazine_Info)
 {
 	
-if((Control_Magazine_Info->Target.Magazine_Velocity>0)&&(Control_Magazine_Info->Measure.Magazine_Velocity<=2)&&(Control_Magazine_Info->block.fire_block_flag == 0))
+if((Control_Magazine_Info->Target.Magazine_Velocity>0)&&(Control_Magazine_Info->Measure.Magazine_Velocity<=0.5)&&(Control_Magazine_Info->block.fire_block_flag == 0))
 	{
 		Control_Magazine_Info->block.fire_b_time++;
-		if((Control_Magazine_Info->block.fire_b_time>=100)&&(Control_Magazine_Info->block.fire_block_flag == 0))
+		if((Control_Magazine_Info->block.fire_b_time>=200)&&(Control_Magazine_Info->block.fire_block_flag == 0))
 		{
 		Control_Magazine_Info->block.block_angle = Control_Magazine_Info->Measure.Magazine_Angle;
 		Control_Magazine_Info->block.fire_b_time = 0;
@@ -241,23 +243,23 @@ void block_deal(Control_Magazine_Info_Typedef *Control_Magazine_Info)
 float Heat_control(uint16_t Magazine_Velocity)
 {
 	
-	float fire_num = Control_Magazine_Info.Measure.Magazine_Angle*8/(2 *PI);
-	uint16_t recover_heat = Referee_System_Info.robot_status.shooter_barrel_cooling_value;
-	//ʣ������
-	uint16_t surplus_heat = Referee_System_Info.robot_status.shooter_barrel_heat_limit - fire_num*10 + recover_time/1000*recover_heat;
-	VAL_LIMIT(surplus_heat,0,Referee_System_Info.robot_status.shooter_barrel_heat_limit);
-	float recover_v = recover_heat/10;//�ָ�����(��)
+	Control_Magazine_Info.Heart.fire_num = Control_Magazine_Info.Measure.Magazine_Angle*8/(2 *PI);//发射子弹数
+	Control_Magazine_Info.Heart.recover_heat = Referee_System_Info.robot_status.shooter_barrel_cooling_value;//回复热量速度  热量/s
+	//Referee_System_Info.robot_status.shooter_barrel_heat_limit
+	Control_Magazine_Info.Heart.surplus_heat = Referee_System_Info.robot_status.shooter_barrel_heat_limit - Control_Magazine_Info.Heart.fire_num*10 + recover_time/1000*Control_Magazine_Info.Heart.recover_heat;//剩余热量
+	VAL_LIMIT(Control_Magazine_Info.Heart.surplus_heat,0,Referee_System_Info.robot_status.shooter_barrel_heat_limit);
+	float recover_v = Control_Magazine_Info.Heart.recover_heat/10;//恢复热量速度   发/s
 	
-	recover_time = 0;
-	if(surplus_heat <=200)
+	
+	if(Control_Magazine_Info.Heart.surplus_heat <=200)
 	{
-		Magazine_Velocity =(uint16_t)((Magazine_Velocity - recover_v)/150.0*surplus_heat+(4*recover_v-Magazine_Velocity)/3.0);
+		Magazine_Velocity =(uint16_t)((Magazine_Velocity - recover_v)/150.0*Control_Magazine_Info.Heart.surplus_heat+(4*recover_v-Magazine_Velocity)/3.0);
 	}
-	else if(surplus_heat<=50)
+	else if(Control_Magazine_Info.Heart.surplus_heat<=50)
 	{
 		Magazine_Velocity = recover_v;
 	}
-	else if(surplus_heat<=20)
+	else if(Control_Magazine_Info.Heart.surplus_heat<=20)
 	{
 		Magazine_Velocity = 0;
 	}

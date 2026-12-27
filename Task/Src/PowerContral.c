@@ -6,14 +6,14 @@ float* controlledOutputs;//接受传入的新的电流值
 
 
 
-void Power_init(struct PowerObj* powerObjs,float* out, float* Output,float* Velocity,float* set_vel,int PidMax)
+void Power_init(struct PowerObj* powerObjs,float* out, float* dianliu,float* Velocity,float* set_vel,int PidMax)
 {
 
 		for(int i=0;i<4;i++)
 	{
 		powerObjs[i].pidout = out[i];
-	  powerObjs[i].pidOutput = (int16_t)(Output[i]);
-		powerObjs[i].curAv = Velocity[i]*0.0055116 ;//rad/s(公式推的，readme没说)2π/60 / 19
+	  powerObjs[i].dianliuOutput = (int16_t)(dianliu[i]);
+		powerObjs[i].curAv = Velocity[i]* 0.00545324f ;//rad/s(公式推的，readme没说)2π/60 / 19
 		powerObjs[i].setAv = (set_vel[i])/Wheel_radius;//除轮半径得角速度
 		powerObjs[i].pidMaxOutput = PidMax;
 	}
@@ -42,18 +42,18 @@ void x_param_init(struct PowerObj* powerObjs)
     
     float k0 = torque*conversion;//扭矩电流比（转矩系数*减速比*数字模拟转换系数）
 		rls_sample_vector[0] =(fabs(powerObjs[0].curAv) + fabs(powerObjs[1].curAv) + fabs(powerObjs[2].curAv) + fabs(powerObjs[3].curAv));
-		rls_sample_vector[1] =(powerObjs[0].pidOutput)*(powerObjs[0].pidOutput)*k0*k0;
-		rls_sample_vector[1] +=(powerObjs[1].pidOutput)*(powerObjs[1].pidOutput)*k0*k0;
-		rls_sample_vector[1] +=(powerObjs[2].pidOutput)*(powerObjs[2].pidOutput)*k0*k0;
-		rls_sample_vector[1] +=(powerObjs[3].pidOutput)*(powerObjs[3].pidOutput)*k0*k0;
-    rls_sample_out = -Super_C_Msg.chassisPower - 4.866f - (powerObjs[0].curAv)*(powerObjs[0].pidOutput)*k0- (powerObjs[1].curAv)*(powerObjs[1].pidOutput)*k0- (powerObjs[2].curAv)*(powerObjs[2].pidOutput)*k0- (powerObjs[3].curAv)*(powerObjs[3].pidOutput)*k0;
+		rls_sample_vector[1] =(powerObjs[0].dianliuOutput)*(powerObjs[0].dianliuOutput)*k0*k0;
+		rls_sample_vector[1] +=(powerObjs[1].dianliuOutput)*(powerObjs[1].dianliuOutput)*k0*k0;
+		rls_sample_vector[1] +=(powerObjs[2].dianliuOutput)*(powerObjs[2].dianliuOutput)*k0*k0;
+		rls_sample_vector[1] +=(powerObjs[3].dianliuOutput)*(powerObjs[3].dianliuOutput)*k0*k0;
+    rls_sample_out = -Super_C_Msg.chassisPower - 4.495f - (powerObjs[0].curAv)*(powerObjs[0].dianliuOutput)*k0- (powerObjs[1].curAv)*(powerObjs[1].dianliuOutput)*k0- (powerObjs[2].curAv)*(powerObjs[2].dianliuOutput)*k0- (powerObjs[3].curAv)*(powerObjs[3].dianliuOutput)*k0;
     RLS_task(&manager, rls_sample_vector, rls_sample_out);
 
 }//RLS参数运算输入
 
-float* Power_task(struct PowerObj* powerObjs,float* out , float* Output,float* Velocity,float* set_vel,int PidMax)
+float* Power_task(struct PowerObj* powerObjs,float* out , float* dianliu,float* Velocity,float* set_vel,int PidMax)
 {
-		Power_init(powerObjs,out,Output,Velocity,set_vel,PidMax); 
+		Power_init(powerObjs,out,dianliu,Velocity,set_vel,PidMax); 
 		x_param_init(powerObjs);
 		controlledOutputs = Power_getControlledOutput(powerObjs);
 		return controlledOutputs;

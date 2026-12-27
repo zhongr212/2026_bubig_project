@@ -239,8 +239,7 @@ Power_getControlledOutput:
 	sub	sp, #112
 	.cfi_def_cfa_offset 120
 	str	r0, [sp, #108]
-	movw	r0, #62181
-	movt	r0, #14239
+	mov.w	r0, #968884224
 .Ltmp9:
 	.loc	1 95 17 prologue_end            @ ../Algorithm/Src/Power.c:95:17
 	str	r0, [sp, #104]
@@ -786,7 +785,7 @@ Power_getControlledOutput:
 	.p2align	2
 @ %bb.24:
 .LCPI1_3:
-	.long	0x379ff2e5                      @ float 1.90673836E-5
+	.long	0x39c00000                      @ float 3.66210938E-4
 	.p2align	2
 @ %bb.25:
 .LCPI1_4:
@@ -1017,9 +1016,9 @@ Power_getControlledOutput:
 .LCPI1_0:
 	.long	0x00000000                      @ float 0
 .LCPI1_1:
-	.long	0xb79ff2e5                      @ float -1.90673836E-5
+	.long	0xb9c00000                      @ float -3.66210938E-4
 .LCPI1_2:
-	.long	0x379ff2e5                      @ float 1.90673836E-5
+	.long	0x39c00000                      @ float 3.66210938E-4
 .Lfunc_end1:
 	.size	Power_getControlledOutput, .Lfunc_end1-Power_getControlledOutput
 	.cfi_endproc
@@ -1295,22 +1294,22 @@ energy_control:
 	ldr	r0, [r0]
 	.loc	1 249 13 is_stmt 0              @ ../Algorithm/Src/Power.c:249:13
 	str	r0, [r1]
-	.loc	1 251 20 is_stmt 1              @ ../Algorithm/Src/Power.c:251:20
+	.loc	1 251 21 is_stmt 1              @ ../Algorithm/Src/Power.c:251:21
 	ldr	r0, [sp, #28]
-	.loc	1 251 29 is_stmt 0              @ ../Algorithm/Src/Power.c:251:29
+	.loc	1 251 30 is_stmt 0              @ ../Algorithm/Src/Power.c:251:30
 	vldr	s0, [r0, #12]
-	.loc	1 251 14                        @ ../Algorithm/Src/Power.c:251:14
+	.loc	1 251 15                        @ ../Algorithm/Src/Power.c:251:15
 	bl	__hardfp_sqrtf
 	vstr	s0, [sp, #16]                   @ 4-byte Spill
-	.loc	1 251 50                        @ ../Algorithm/Src/Power.c:251:50
+	.loc	1 251 51                        @ ../Algorithm/Src/Power.c:251:51
 	ldr	r0, [sp, #28]
-	.loc	1 251 59                        @ ../Algorithm/Src/Power.c:251:59
+	.loc	1 251 60                        @ ../Algorithm/Src/Power.c:251:60
 	vldr	s0, [r0, #4]
-	.loc	1 251 44                        @ ../Algorithm/Src/Power.c:251:44
+	.loc	1 251 45                        @ ../Algorithm/Src/Power.c:251:45
 	bl	__hardfp_sqrtf
 	vldr	d1, [sp, #8]                    @ 8-byte Reload
 	vmov.f32	s4, s0
-	.loc	1 251 42                        @ ../Algorithm/Src/Power.c:251:42
+	.loc	1 251 43                        @ ../Algorithm/Src/Power.c:251:43
 	vldr	s0, [sp, #16]                   @ 4-byte Reload
 	vsub.f32	s0, s0, s4
 	.loc	1 251 12                        @ ../Algorithm/Src/Power.c:251:12
@@ -2952,93 +2951,93 @@ powerObjs:
 .Linfo_string76:
 	.asciz	"pidout"                        @ string offset=990
 .Linfo_string77:
-	.asciz	"pidOutput"                     @ string offset=997
+	.asciz	"dianliuOutput"                 @ string offset=997
 .Linfo_string78:
-	.asciz	"curAv"                         @ string offset=1007
+	.asciz	"curAv"                         @ string offset=1011
 .Linfo_string79:
-	.asciz	"setAv"                         @ string offset=1013
+	.asciz	"setAv"                         @ string offset=1017
 .Linfo_string80:
-	.asciz	"pidMaxOutput"                  @ string offset=1019
+	.asciz	"pidMaxOutput"                  @ string offset=1023
 .Linfo_string81:
-	.asciz	"PowerObj"                      @ string offset=1032
+	.asciz	"PowerObj"                      @ string offset=1036
 .Linfo_string82:
-	.asciz	"sumPowerCmd"                   @ string offset=1041
+	.asciz	"sumPowerCmd"                   @ string offset=1045
 .Linfo_string83:
-	.asciz	"e_now_max"                     @ string offset=1053
+	.asciz	"e_now_max"                     @ string offset=1057
 .Linfo_string84:
-	.asciz	"e_now_min"                     @ string offset=1063
+	.asciz	"e_now_min"                     @ string offset=1067
 .Linfo_string85:
-	.asciz	"flag"                          @ string offset=1073
+	.asciz	"flag"                          @ string offset=1077
 .Linfo_string86:
-	.asciz	"char"                          @ string offset=1078
+	.asciz	"char"                          @ string offset=1082
 .Linfo_string87:
-	.asciz	"e_last_max"                    @ string offset=1083
+	.asciz	"e_last_max"                    @ string offset=1087
 .Linfo_string88:
-	.asciz	"e_last_min"                    @ string offset=1094
+	.asciz	"e_last_min"                    @ string offset=1098
 .Linfo_string89:
-	.asciz	"Manager_init"                  @ string offset=1105
+	.asciz	"Manager_init"                  @ string offset=1109
 .Linfo_string90:
-	.asciz	"Power_getControlledOutput"     @ string offset=1118
+	.asciz	"Power_getControlledOutput"     @ string offset=1122
 .Linfo_string91:
-	.asciz	"Utils_Math_clamp"              @ string offset=1144
+	.asciz	"Utils_Math_clamp"              @ string offset=1148
 .Linfo_string92:
-	.asciz	"floatEqual"                    @ string offset=1161
+	.asciz	"floatEqual"                    @ string offset=1165
 .Linfo_string93:
-	.asciz	"int"                           @ string offset=1172
+	.asciz	"int"                           @ string offset=1176
 .Linfo_string94:
-	.asciz	"RLS_task"                      @ string offset=1176
+	.asciz	"RLS_task"                      @ string offset=1180
 .Linfo_string95:
-	.asciz	"energy_control"                @ string offset=1185
+	.asciz	"energy_control"                @ string offset=1189
 .Linfo_string96:
-	.asciz	"initParams"                    @ string offset=1200
+	.asciz	"initParams"                    @ string offset=1204
 .Linfo_string97:
-	.asciz	"params"                        @ string offset=1211
+	.asciz	"params"                        @ string offset=1215
 .Linfo_string98:
-	.asciz	"i"                             @ string offset=1218
+	.asciz	"i"                             @ string offset=1222
 .Linfo_string99:
-	.asciz	"objs"                          @ string offset=1220
+	.asciz	"objs"                          @ string offset=1224
 .Linfo_string100:
-	.asciz	"k0"                            @ string offset=1225
+	.asciz	"k0"                            @ string offset=1229
 .Linfo_string101:
-	.asciz	"sumCmdPower"                   @ string offset=1228
+	.asciz	"sumCmdPower"                   @ string offset=1232
 .Linfo_string102:
-	.asciz	"cmdPower"                      @ string offset=1240
+	.asciz	"cmdPower"                      @ string offset=1244
 .Linfo_string103:
-	.asciz	"sumError"                      @ string offset=1249
+	.asciz	"sumError"                      @ string offset=1253
 .Linfo_string104:
-	.asciz	"maxPower"                      @ string offset=1258
+	.asciz	"maxPower"                      @ string offset=1262
 .Linfo_string105:
-	.asciz	"allocatablePower"              @ string offset=1267
+	.asciz	"allocatablePower"              @ string offset=1271
 .Linfo_string106:
-	.asciz	"sumPowerRequired"              @ string offset=1284
+	.asciz	"sumPowerRequired"              @ string offset=1288
 .Linfo_string107:
-	.asciz	"errorConfidence"               @ string offset=1301
+	.asciz	"errorConfidence"               @ string offset=1305
 .Linfo_string108:
-	.asciz	"powerWeight_Error"             @ string offset=1317
+	.asciz	"powerWeight_Error"             @ string offset=1321
 .Linfo_string109:
-	.asciz	"powerWeight_Prop"              @ string offset=1335
+	.asciz	"powerWeight_Prop"              @ string offset=1339
 .Linfo_string110:
-	.asciz	"powerWeight"                   @ string offset=1352
+	.asciz	"powerWeight"                   @ string offset=1356
 .Linfo_string111:
-	.asciz	"value"                         @ string offset=1364
+	.asciz	"value"                         @ string offset=1368
 .Linfo_string112:
-	.asciz	"min"                           @ string offset=1370
+	.asciz	"min"                           @ string offset=1374
 .Linfo_string113:
-	.asciz	"max"                           @ string offset=1374
+	.asciz	"max"                           @ string offset=1378
 .Linfo_string114:
-	.asciz	"a"                             @ string offset=1378
+	.asciz	"a"                             @ string offset=1382
 .Linfo_string115:
-	.asciz	"b"                             @ string offset=1380
+	.asciz	"b"                             @ string offset=1384
 .Linfo_string116:
-	.asciz	"sampleVector"                  @ string offset=1382
+	.asciz	"sampleVector"                  @ string offset=1386
 .Linfo_string117:
-	.asciz	"actualOutput"                  @ string offset=1395
+	.asciz	"actualOutput"                  @ string offset=1399
 .Linfo_string118:
-	.asciz	"k"                             @ string offset=1408
+	.asciz	"k"                             @ string offset=1412
 .Linfo_string119:
-	.asciz	"Kp"                            @ string offset=1410
+	.asciz	"Kp"                            @ string offset=1414
 .Linfo_string120:
-	.asciz	"Kd"                            @ string offset=1413
+	.asciz	"Kd"                            @ string offset=1417
 	.ident	"Component: Arm Compiler for Embedded 6.24 Tool: armclang [5f371800]"
 	.section	".note.GNU-stack","",%progbits
 	.eabi_attribute	30, 6	@ Tag_ABI_optimization_goals

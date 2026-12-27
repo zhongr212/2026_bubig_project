@@ -42,6 +42,8 @@
 
 #define KEY_MAX_SPEED_MAX             (uint16_t)3
 #define KEY_SHIFT_SPEED_MAX_MAX       (uint16_t)6
+
+
 /**
  * @brief typedef structure that contains the information of chassis control
 */

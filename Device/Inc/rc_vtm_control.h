@@ -12,6 +12,8 @@
 
 #define RC_CH_VALUE_LENGTH		21u
 
+#define VTM_ON  0
+
 typedef struct 
 {
 	struct
