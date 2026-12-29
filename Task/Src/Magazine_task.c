@@ -186,9 +186,11 @@ static void Control_Magazine_Info_Update(Control_Magazine_Info_Typedef *Control_
 	}
   PID_Calculate(&Shoot0_Velocity_PID, Control_Magazine_Info->Target.Shoot0_Velocity,   Control_Magazine_Info->Measure.Shoot0_Velocity);	
   PID_Calculate(&Shoot1_Velocity_PID, Control_Magazine_Info->Target.Shoot1_Velocity,   Control_Magazine_Info->Measure.Shoot1_Velocity);	
+	
 	Control_Magazine_Info->SendValue[1] = (int16_t)(0);
 	Control_Magazine_Info->SendValue[2] = (int16_t)(Shoot0_Velocity_PID.Output);
 	Control_Magazine_Info->SendValue[3] = (int16_t)(Shoot1_Velocity_PID.Output);
+
 	if(Control_Magazine_Info->Measure.Shoot0_Velocity>=3000)
 	{
 	Control_Magazine_Info->SendValue[0] = (int16_t)(Magazine_Velocity_PID.Output);

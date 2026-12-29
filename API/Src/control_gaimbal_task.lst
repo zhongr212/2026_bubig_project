@@ -1284,7 +1284,7 @@ Control_Gimbal_Info_Update:
 	.loc	2 418 60 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:418:60
 	movw	r0, :lower16:Yaw_CompSYM_PID
 	movt	r0, :upper16:Yaw_CompSYM_PID
-	vldr	s2, [r0, #52]
+	vldr	s2, [r0, #56]
 	.loc	2 418 43                        @ ../Task/Src/Control_Gaimbal_Task.c:418:43
 	vadd.f32	s0, s0, s2
 	.loc	2 418 24                        @ ../Task/Src/Control_Gaimbal_Task.c:418:24
@@ -1461,7 +1461,7 @@ Yaw_Angle_Comp_Reset:
 	.loc	2 454 28                        @ ../Task/Src/Control_Gaimbal_Task.c:454:28
 	movw	r1, :lower16:Yaw_CompSYM_PID
 	movt	r1, :upper16:Yaw_CompSYM_PID
-	str	r0, [r1, #52]
+	str	r0, [r1, #56]
 	.loc	2 455 1 epilogue_begin          @ ../Task/Src/Control_Gaimbal_Task.c:455:1
 	add	sp, #4
 	bx	lr
@@ -1580,9 +1580,9 @@ Control_Gimbal_Remote:
 	movt	r1, :upper16:yaw_pi_blend
 	vldr	s2, [r1]
 	.loc	2 566 27 is_stmt 0              @ ../Task/Src/Control_Gaimbal_Task.c:566:27
-	vldr	s0, [r0, #52]
+	vldr	s0, [r0, #56]
 	vmul.f32	s0, s0, s2
-	vstr	s0, [r0, #52]
+	vstr	s0, [r0, #56]
 	.loc	2 567 4 is_stmt 1               @ ../Task/Src/Control_Gaimbal_Task.c:567:4
 	b	.LBB7_4
 .Ltmp79:
@@ -1591,7 +1591,7 @@ Control_Gimbal_Remote:
 	movw	r1, :lower16:Yaw_CompSYM_PID
 	movt	r1, :upper16:Yaw_CompSYM_PID
 	movs	r0, #0
-	str	r0, [r1, #52]
+	str	r0, [r1, #56]
 	b	.LBB7_4
 .Ltmp80:
 .LBB7_4:
@@ -2985,8 +2985,8 @@ yaw_comp_state:
 	.globl	Yaw_CompSYM_PID
 	.p2align	2, 0x0
 Yaw_CompSYM_PID:
-	.zero	144
-	.size	Yaw_CompSYM_PID, 144
+	.zero	148
+	.size	Yaw_CompSYM_PID, 148
 
 	.hidden	Pitch_Velocity_PID              @ @Pitch_Velocity_PID
 	.type	Pitch_Velocity_PID,%object
@@ -2994,8 +2994,8 @@ Yaw_CompSYM_PID:
 	.globl	Pitch_Velocity_PID
 	.p2align	2, 0x0
 Pitch_Velocity_PID:
-	.zero	144
-	.size	Pitch_Velocity_PID, 144
+	.zero	148
+	.size	Pitch_Velocity_PID, 148
 
 	.hidden	Yaw_SYM_Velocity_PID            @ @Yaw_SYM_Velocity_PID
 	.type	Yaw_SYM_Velocity_PID,%object
@@ -3003,8 +3003,8 @@ Pitch_Velocity_PID:
 	.globl	Yaw_SYM_Velocity_PID
 	.p2align	2, 0x0
 Yaw_SYM_Velocity_PID:
-	.zero	144
-	.size	Yaw_SYM_Velocity_PID, 144
+	.zero	148
+	.size	Yaw_SYM_Velocity_PID, 148
 
 	.hidden	Pitch_Angle_PID                 @ @Pitch_Angle_PID
 	.type	Pitch_Angle_PID,%object
@@ -3012,8 +3012,8 @@ Yaw_SYM_Velocity_PID:
 	.globl	Pitch_Angle_PID
 	.p2align	2, 0x0
 Pitch_Angle_PID:
-	.zero	144
-	.size	Pitch_Angle_PID, 144
+	.zero	148
+	.size	Pitch_Angle_PID, 148
 
 	.hidden	Yaw_Angle_PID                   @ @Yaw_Angle_PID
 	.type	Yaw_Angle_PID,%object
@@ -3021,8 +3021,8 @@ Pitch_Angle_PID:
 	.globl	Yaw_Angle_PID
 	.p2align	2, 0x0
 Yaw_Angle_PID:
-	.zero	144
-	.size	Yaw_Angle_PID, 144
+	.zero	148
+	.size	Yaw_Angle_PID, 148
 
 	.hidden	Yaw_Velocity_PID                @ @Yaw_Velocity_PID
 	.type	Yaw_Velocity_PID,%object
@@ -3030,8 +3030,8 @@ Yaw_Angle_PID:
 	.globl	Yaw_Velocity_PID
 	.p2align	2, 0x0
 Yaw_Velocity_PID:
-	.zero	144
-	.size	Yaw_Velocity_PID, 144
+	.zero	148
+	.size	Yaw_Velocity_PID, 148
 
 	.type	Pitch_Angle_PID_Param,%object   @ @Pitch_Angle_PID_Param
 	.section	.data.Pitch_Angle_PID_Param,"aw",%progbits
@@ -3583,7 +3583,7 @@ Control_Mode_Update.last_remote_value:
 	.short	4                               @ DWARF version number
 	.long	.debug_abbrev                   @ Offset Into Abbrev. Section
 	.byte	4                               @ Address Size (in bytes)
-	.byte	1                               @ Abbrev [1] 0xb:0xbee DW_TAG_compile_unit
+	.byte	1                               @ Abbrev [1] 0xb:0xc00 DW_TAG_compile_unit
 	.long	.Linfo_string0                  @ DW_AT_producer
 	.short	12                              @ DW_AT_language
 	.long	.Linfo_string1                  @ DW_AT_name
@@ -3973,354 +3973,363 @@ Control_Mode_Update.last_remote_value:
 	.long	Pitch_Angle_PID
 	.byte	3                               @ Abbrev [3] 0x2f8:0xb DW_TAG_typedef
 	.long	771                             @ DW_AT_type
-	.long	.Linfo_string108                @ DW_AT_name
+	.long	.Linfo_string110                @ DW_AT_name
 	.byte	5                               @ DW_AT_decl_file
-	.byte	131                             @ DW_AT_decl_line
-	.byte	13                              @ Abbrev [13] 0x303:0xe1 DW_TAG_structure_type
-	.long	.Linfo_string107                @ DW_AT_name
-	.byte	144                             @ DW_AT_byte_size
-	.byte	5                               @ DW_AT_decl_file
-	.byte	92                              @ DW_AT_decl_line
-	.byte	5                               @ Abbrev [5] 0x30b:0xc DW_TAG_member
-	.long	.Linfo_string43                 @ DW_AT_name
-	.long	996                             @ DW_AT_type
+	.byte	134                             @ DW_AT_decl_line
+	.byte	13                              @ Abbrev [13] 0x303:0xed DW_TAG_structure_type
+	.long	.Linfo_string109                @ DW_AT_name
+	.byte	148                             @ DW_AT_byte_size
 	.byte	5                               @ DW_AT_decl_file
 	.byte	94                              @ DW_AT_decl_line
+	.byte	5                               @ Abbrev [5] 0x30b:0xc DW_TAG_member
+	.long	.Linfo_string43                 @ DW_AT_name
+	.long	1008                            @ DW_AT_type
+	.byte	5                               @ DW_AT_decl_file
+	.byte	96                              @ DW_AT_decl_line
 	.byte	0                               @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x317:0xc DW_TAG_member
 	.long	.Linfo_string21                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	96                              @ DW_AT_decl_line
+	.byte	98                              @ DW_AT_decl_line
 	.byte	4                               @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x323:0xc DW_TAG_member
 	.long	.Linfo_string28                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	97                              @ DW_AT_decl_line
+	.byte	99                              @ DW_AT_decl_line
 	.byte	8                               @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x32f:0xc DW_TAG_member
-	.long	.Linfo_string67                 @ DW_AT_name
-	.long	1064                            @ DW_AT_type
-	.byte	5                               @ DW_AT_decl_file
-	.byte	99                              @ DW_AT_decl_line
-	.byte	12                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x33b:0xc DW_TAG_member
 	.long	.Linfo_string68                 @ DW_AT_name
-	.long	1064                            @ DW_AT_type
+	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
 	.byte	100                             @ DW_AT_decl_line
-	.byte	24                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x347:0xc DW_TAG_member
+	.byte	12                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x33b:0xc DW_TAG_member
 	.long	.Linfo_string69                 @ DW_AT_name
-	.long	131                             @ DW_AT_type
-	.byte	5                               @ DW_AT_decl_file
-	.byte	101                             @ DW_AT_decl_line
-	.byte	36                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x353:0xc DW_TAG_member
-	.long	.Linfo_string70                 @ DW_AT_name
-	.long	131                             @ DW_AT_type
+	.long	1082                            @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
 	.byte	102                             @ DW_AT_decl_line
-	.byte	40                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x35f:0xc DW_TAG_member
+	.byte	16                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x347:0xc DW_TAG_member
+	.long	.Linfo_string70                 @ DW_AT_name
+	.long	1082                            @ DW_AT_type
+	.byte	5                               @ DW_AT_decl_file
+	.byte	103                             @ DW_AT_decl_line
+	.byte	28                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x353:0xc DW_TAG_member
 	.long	.Linfo_string71                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	103                             @ DW_AT_decl_line
-	.byte	44                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x36b:0xc DW_TAG_member
+	.byte	104                             @ DW_AT_decl_line
+	.byte	40                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x35f:0xc DW_TAG_member
 	.long	.Linfo_string72                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	104                             @ DW_AT_decl_line
+	.byte	105                             @ DW_AT_decl_line
+	.byte	44                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x36b:0xc DW_TAG_member
+	.long	.Linfo_string73                 @ DW_AT_name
+	.long	131                             @ DW_AT_type
+	.byte	5                               @ DW_AT_decl_file
+	.byte	106                             @ DW_AT_decl_line
 	.byte	48                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x377:0xc DW_TAG_member
+	.long	.Linfo_string74                 @ DW_AT_name
+	.long	131                             @ DW_AT_type
+	.byte	5                               @ DW_AT_decl_file
+	.byte	107                             @ DW_AT_decl_line
+	.byte	52                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x383:0xc DW_TAG_member
 	.long	.Linfo_string9                  @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	105                             @ DW_AT_decl_line
-	.byte	52                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x383:0xc DW_TAG_member
-	.long	.Linfo_string73                 @ DW_AT_name
-	.long	1064                            @ DW_AT_type
-	.byte	5                               @ DW_AT_decl_file
-	.byte	107                             @ DW_AT_decl_line
+	.byte	108                             @ DW_AT_decl_line
 	.byte	56                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x38f:0xc DW_TAG_member
-	.long	.Linfo_string74                 @ DW_AT_name
-	.long	1076                            @ DW_AT_type
-	.byte	5                               @ DW_AT_decl_file
-	.byte	108                             @ DW_AT_decl_line
-	.byte	68                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x39b:0xc DW_TAG_member
-	.long	.Linfo_string76                 @ DW_AT_name
-	.long	131                             @ DW_AT_type
-	.byte	5                               @ DW_AT_decl_file
-	.byte	109                             @ DW_AT_decl_line
-	.byte	72                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x3a7:0xc DW_TAG_member
-	.long	.Linfo_string77                 @ DW_AT_name
-	.long	1087                            @ DW_AT_type
+	.long	.Linfo_string75                 @ DW_AT_name
+	.long	1082                            @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
 	.byte	110                             @ DW_AT_decl_line
+	.byte	60                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x39b:0xc DW_TAG_member
+	.long	.Linfo_string76                 @ DW_AT_name
+	.long	1094                            @ DW_AT_type
+	.byte	5                               @ DW_AT_decl_file
+	.byte	111                             @ DW_AT_decl_line
+	.byte	72                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x3a7:0xc DW_TAG_member
+	.long	.Linfo_string78                 @ DW_AT_name
+	.long	131                             @ DW_AT_type
+	.byte	5                               @ DW_AT_decl_file
+	.byte	112                             @ DW_AT_decl_line
 	.byte	76                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x3b3:0xc DW_TAG_member
-	.long	.Linfo_string83                 @ DW_AT_name
-	.long	1158                            @ DW_AT_type
+	.long	.Linfo_string79                 @ DW_AT_name
+	.long	1105                            @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
 	.byte	113                             @ DW_AT_decl_line
-	.byte	92                              @ DW_AT_data_member_location
+	.byte	80                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x3bf:0xc DW_TAG_member
-	.long	.Linfo_string94                 @ DW_AT_name
-	.long	1294                            @ DW_AT_type
+	.long	.Linfo_string85                 @ DW_AT_name
+	.long	1176                            @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	114                             @ DW_AT_decl_line
-	.byte	132                             @ DW_AT_data_member_location
+	.byte	116                             @ DW_AT_decl_line
+	.byte	96                              @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x3cb:0xc DW_TAG_member
-	.long	.Linfo_string105                @ DW_AT_name
-	.long	1396                            @ DW_AT_type
+	.long	.Linfo_string96                 @ DW_AT_name
+	.long	1312                            @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	122                             @ DW_AT_decl_line
+	.byte	117                             @ DW_AT_decl_line
 	.byte	136                             @ DW_AT_data_member_location
 	.byte	5                               @ Abbrev [5] 0x3d7:0xc DW_TAG_member
-	.long	.Linfo_string106                @ DW_AT_name
-	.long	1427                            @ DW_AT_type
+	.long	.Linfo_string107                @ DW_AT_name
+	.long	1414                            @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	129                             @ DW_AT_decl_line
+	.byte	125                             @ DW_AT_decl_line
 	.byte	140                             @ DW_AT_data_member_location
-	.byte	0                               @ End Of Children Mark
-	.byte	3                               @ Abbrev [3] 0x3e4:0xb DW_TAG_typedef
-	.long	1007                            @ DW_AT_type
-	.long	.Linfo_string66                 @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0x3e3:0xc DW_TAG_member
+	.long	.Linfo_string108                @ DW_AT_name
+	.long	1445                            @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	58                              @ DW_AT_decl_line
-	.byte	7                               @ Abbrev [7] 0x3ef:0x39 DW_TAG_enumeration_type
+	.byte	132                             @ DW_AT_decl_line
+	.byte	144                             @ DW_AT_data_member_location
+	.byte	0                               @ End Of Children Mark
+	.byte	3                               @ Abbrev [3] 0x3f0:0xb DW_TAG_typedef
+	.long	1019                            @ DW_AT_type
+	.long	.Linfo_string67                 @ DW_AT_name
+	.byte	5                               @ DW_AT_decl_file
+	.byte	60                              @ DW_AT_decl_line
+	.byte	7                               @ Abbrev [7] 0x3fb:0x3f DW_TAG_enumeration_type
 	.long	682                             @ DW_AT_type
 	.byte	1                               @ DW_AT_byte_size
 	.byte	5                               @ DW_AT_decl_file
 	.byte	48                              @ DW_AT_decl_line
-	.byte	8                               @ Abbrev [8] 0x3f7:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x403:0x6 DW_TAG_enumerator
 	.long	.Linfo_string58                 @ DW_AT_name
 	.byte	0                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x3fd:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x409:0x6 DW_TAG_enumerator
 	.long	.Linfo_string59                 @ DW_AT_name
 	.byte	1                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x403:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x40f:0x6 DW_TAG_enumerator
 	.long	.Linfo_string60                 @ DW_AT_name
 	.byte	2                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x409:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x415:0x6 DW_TAG_enumerator
 	.long	.Linfo_string61                 @ DW_AT_name
 	.byte	3                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x40f:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x41b:0x6 DW_TAG_enumerator
 	.long	.Linfo_string62                 @ DW_AT_name
 	.byte	4                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x415:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x421:0x6 DW_TAG_enumerator
 	.long	.Linfo_string63                 @ DW_AT_name
 	.byte	5                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x41b:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x427:0x6 DW_TAG_enumerator
 	.long	.Linfo_string64                 @ DW_AT_name
 	.byte	6                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x421:0x6 DW_TAG_enumerator
+	.byte	8                               @ Abbrev [8] 0x42d:0x6 DW_TAG_enumerator
 	.long	.Linfo_string65                 @ DW_AT_name
 	.byte	7                               @ DW_AT_const_value
+	.byte	8                               @ Abbrev [8] 0x433:0x6 DW_TAG_enumerator
+	.long	.Linfo_string66                 @ DW_AT_name
+	.byte	8                               @ DW_AT_const_value
 	.byte	0                               @ End Of Children Mark
-	.byte	10                              @ Abbrev [10] 0x428:0xc DW_TAG_array_type
+	.byte	10                              @ Abbrev [10] 0x43a:0xc DW_TAG_array_type
 	.long	131                             @ DW_AT_type
-	.byte	11                              @ Abbrev [11] 0x42d:0x6 DW_TAG_subrange_type
+	.byte	11                              @ Abbrev [11] 0x43f:0x6 DW_TAG_subrange_type
 	.long	736                             @ DW_AT_type
 	.byte	3                               @ DW_AT_count
 	.byte	0                               @ End Of Children Mark
-	.byte	3                               @ Abbrev [3] 0x434:0xb DW_TAG_typedef
+	.byte	3                               @ Abbrev [3] 0x446:0xb DW_TAG_typedef
 	.long	682                             @ DW_AT_type
-	.long	.Linfo_string75                 @ DW_AT_name
+	.long	.Linfo_string77                 @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	62                              @ DW_AT_decl_line
-	.byte	3                               @ Abbrev [3] 0x43f:0xb DW_TAG_typedef
-	.long	1098                            @ DW_AT_type
-	.long	.Linfo_string82                 @ DW_AT_name
+	.byte	3                               @ Abbrev [3] 0x451:0xb DW_TAG_typedef
+	.long	1116                            @ DW_AT_type
+	.long	.Linfo_string84                 @ DW_AT_name
 	.byte	6                               @ DW_AT_decl_file
 	.byte	36                              @ DW_AT_decl_line
-	.byte	4                               @ Abbrev [4] 0x44a:0x35 DW_TAG_structure_type
+	.byte	4                               @ Abbrev [4] 0x45c:0x35 DW_TAG_structure_type
 	.byte	16                              @ DW_AT_byte_size
 	.byte	6                               @ DW_AT_decl_file
 	.byte	30                              @ DW_AT_decl_line
-	.byte	5                               @ Abbrev [5] 0x44e:0xc DW_TAG_member
-	.long	.Linfo_string78                 @ DW_AT_name
-	.long	1151                            @ DW_AT_type
+	.byte	5                               @ Abbrev [5] 0x460:0xc DW_TAG_member
+	.long	.Linfo_string80                 @ DW_AT_name
+	.long	1169                            @ DW_AT_type
 	.byte	6                               @ DW_AT_decl_file
 	.byte	32                              @ DW_AT_decl_line
 	.byte	0                               @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x45a:0xc DW_TAG_member
-	.long	.Linfo_string80                 @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0x46c:0xc DW_TAG_member
+	.long	.Linfo_string82                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	6                               @ DW_AT_decl_file
 	.byte	33                              @ DW_AT_decl_line
 	.byte	4                               @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x466:0xc DW_TAG_member
+	.byte	5                               @ Abbrev [5] 0x478:0xc DW_TAG_member
 	.long	.Linfo_string9                  @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	6                               @ DW_AT_decl_file
 	.byte	34                              @ DW_AT_decl_line
 	.byte	8                               @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x472:0xc DW_TAG_member
-	.long	.Linfo_string81                 @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0x484:0xc DW_TAG_member
+	.long	.Linfo_string83                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	6                               @ DW_AT_decl_file
 	.byte	35                              @ DW_AT_decl_line
 	.byte	12                              @ DW_AT_data_member_location
 	.byte	0                               @ End Of Children Mark
-	.byte	6                               @ Abbrev [6] 0x47f:0x7 DW_TAG_base_type
-	.long	.Linfo_string79                 @ DW_AT_name
+	.byte	6                               @ Abbrev [6] 0x491:0x7 DW_TAG_base_type
+	.long	.Linfo_string81                 @ DW_AT_name
 	.byte	2                               @ DW_AT_encoding
 	.byte	1                               @ DW_AT_byte_size
-	.byte	3                               @ Abbrev [3] 0x486:0xb DW_TAG_typedef
-	.long	1169                            @ DW_AT_type
-	.long	.Linfo_string93                 @ DW_AT_name
+	.byte	3                               @ Abbrev [3] 0x498:0xb DW_TAG_typedef
+	.long	1187                            @ DW_AT_type
+	.long	.Linfo_string95                 @ DW_AT_name
 	.byte	5                               @ DW_AT_decl_file
-	.byte	87                              @ DW_AT_decl_line
-	.byte	4                               @ Abbrev [4] 0x491:0x7d DW_TAG_structure_type
+	.byte	89                              @ DW_AT_decl_line
+	.byte	4                               @ Abbrev [4] 0x4a3:0x7d DW_TAG_structure_type
 	.byte	40                              @ DW_AT_byte_size
 	.byte	5                               @ DW_AT_decl_file
-	.byte	72                              @ DW_AT_decl_line
-	.byte	5                               @ Abbrev [5] 0x495:0xc DW_TAG_member
-	.long	.Linfo_string84                 @ DW_AT_name
-	.long	131                             @ DW_AT_type
-	.byte	5                               @ DW_AT_decl_file
 	.byte	74                              @ DW_AT_decl_line
-	.byte	0                               @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x4a1:0xc DW_TAG_member
-	.long	.Linfo_string85                 @ DW_AT_name
-	.long	131                             @ DW_AT_type
-	.byte	5                               @ DW_AT_decl_file
-	.byte	75                              @ DW_AT_decl_line
-	.byte	4                               @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x4ad:0xc DW_TAG_member
+	.byte	5                               @ Abbrev [5] 0x4a7:0xc DW_TAG_member
 	.long	.Linfo_string86                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
 	.byte	76                              @ DW_AT_decl_line
-	.byte	8                               @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x4b9:0xc DW_TAG_member
-	.long	.Linfo_string81                 @ DW_AT_name
-	.long	131                             @ DW_AT_type
-	.byte	5                               @ DW_AT_decl_file
-	.byte	77                              @ DW_AT_decl_line
-	.byte	12                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x4c5:0xc DW_TAG_member
+	.byte	0                               @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x4b3:0xc DW_TAG_member
 	.long	.Linfo_string87                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	78                              @ DW_AT_decl_line
-	.byte	16                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x4d1:0xc DW_TAG_member
+	.byte	77                              @ DW_AT_decl_line
+	.byte	4                               @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x4bf:0xc DW_TAG_member
 	.long	.Linfo_string88                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
+	.byte	78                              @ DW_AT_decl_line
+	.byte	8                               @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x4cb:0xc DW_TAG_member
+	.long	.Linfo_string83                 @ DW_AT_name
+	.long	131                             @ DW_AT_type
+	.byte	5                               @ DW_AT_decl_file
 	.byte	79                              @ DW_AT_decl_line
-	.byte	20                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x4dd:0xc DW_TAG_member
+	.byte	12                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x4d7:0xc DW_TAG_member
 	.long	.Linfo_string89                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
 	.byte	80                              @ DW_AT_decl_line
-	.byte	24                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x4e9:0xc DW_TAG_member
+	.byte	16                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x4e3:0xc DW_TAG_member
 	.long	.Linfo_string90                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	82                              @ DW_AT_decl_line
-	.byte	28                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x4f5:0xc DW_TAG_member
+	.byte	81                              @ DW_AT_decl_line
+	.byte	20                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x4ef:0xc DW_TAG_member
 	.long	.Linfo_string91                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	83                              @ DW_AT_decl_line
-	.byte	32                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x501:0xc DW_TAG_member
+	.byte	82                              @ DW_AT_decl_line
+	.byte	24                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x4fb:0xc DW_TAG_member
 	.long	.Linfo_string92                 @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	86                              @ DW_AT_decl_line
+	.byte	84                              @ DW_AT_decl_line
+	.byte	28                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x507:0xc DW_TAG_member
+	.long	.Linfo_string93                 @ DW_AT_name
+	.long	131                             @ DW_AT_type
+	.byte	5                               @ DW_AT_decl_file
+	.byte	85                              @ DW_AT_decl_line
+	.byte	32                              @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x513:0xc DW_TAG_member
+	.long	.Linfo_string94                 @ DW_AT_name
+	.long	131                             @ DW_AT_type
+	.byte	5                               @ DW_AT_decl_file
+	.byte	88                              @ DW_AT_decl_line
 	.byte	36                              @ DW_AT_data_member_location
 	.byte	0                               @ End Of Children Mark
-	.byte	3                               @ Abbrev [3] 0x50e:0xb DW_TAG_typedef
-	.long	1305                            @ DW_AT_type
-	.long	.Linfo_string104                @ DW_AT_name
+	.byte	3                               @ Abbrev [3] 0x520:0xb DW_TAG_typedef
+	.long	1323                            @ DW_AT_type
+	.long	.Linfo_string106                @ DW_AT_name
 	.byte	5                               @ DW_AT_decl_file
-	.byte	67                              @ DW_AT_decl_line
-	.byte	4                               @ Abbrev [4] 0x519:0x1d DW_TAG_structure_type
+	.byte	69                              @ DW_AT_decl_line
+	.byte	4                               @ Abbrev [4] 0x52b:0x1d DW_TAG_structure_type
 	.byte	4                               @ DW_AT_byte_size
 	.byte	5                               @ DW_AT_decl_file
-	.byte	63                              @ DW_AT_decl_line
-	.byte	5                               @ Abbrev [5] 0x51d:0xc DW_TAG_member
-	.long	.Linfo_string95                 @ DW_AT_name
-	.long	1334                            @ DW_AT_type
-	.byte	5                               @ DW_AT_decl_file
 	.byte	65                              @ DW_AT_decl_line
-	.byte	0                               @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0x529:0xc DW_TAG_member
-	.long	.Linfo_string98                 @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0x52f:0xc DW_TAG_member
+	.long	.Linfo_string97                 @ DW_AT_name
 	.long	1352                            @ DW_AT_type
 	.byte	5                               @ DW_AT_decl_file
-	.byte	66                              @ DW_AT_decl_line
+	.byte	67                              @ DW_AT_decl_line
+	.byte	0                               @ DW_AT_data_member_location
+	.byte	5                               @ Abbrev [5] 0x53b:0xc DW_TAG_member
+	.long	.Linfo_string100                @ DW_AT_name
+	.long	1370                            @ DW_AT_type
+	.byte	5                               @ DW_AT_decl_file
+	.byte	68                              @ DW_AT_decl_line
 	.byte	2                               @ DW_AT_data_member_location
 	.byte	0                               @ End Of Children Mark
-	.byte	3                               @ Abbrev [3] 0x536:0xb DW_TAG_typedef
-	.long	1345                            @ DW_AT_type
-	.long	.Linfo_string97                 @ DW_AT_name
-	.byte	4                               @ DW_AT_decl_file
-	.byte	63                              @ DW_AT_decl_line
-	.byte	6                               @ Abbrev [6] 0x541:0x7 DW_TAG_base_type
-	.long	.Linfo_string96                 @ DW_AT_name
-	.byte	7                               @ DW_AT_encoding
-	.byte	2                               @ DW_AT_byte_size
 	.byte	3                               @ Abbrev [3] 0x548:0xb DW_TAG_typedef
 	.long	1363                            @ DW_AT_type
-	.long	.Linfo_string103                @ DW_AT_name
+	.long	.Linfo_string99                 @ DW_AT_name
+	.byte	4                               @ DW_AT_decl_file
+	.byte	63                              @ DW_AT_decl_line
+	.byte	6                               @ Abbrev [6] 0x553:0x7 DW_TAG_base_type
+	.long	.Linfo_string98                 @ DW_AT_name
+	.byte	7                               @ DW_AT_encoding
+	.byte	2                               @ DW_AT_byte_size
+	.byte	3                               @ Abbrev [3] 0x55a:0xb DW_TAG_typedef
+	.long	1381                            @ DW_AT_type
+	.long	.Linfo_string105                @ DW_AT_name
 	.byte	5                               @ DW_AT_decl_file
 	.byte	43                              @ DW_AT_decl_line
-	.byte	7                               @ Abbrev [7] 0x553:0x21 DW_TAG_enumeration_type
+	.byte	7                               @ Abbrev [7] 0x565:0x21 DW_TAG_enumeration_type
 	.long	682                             @ DW_AT_type
 	.byte	1                               @ DW_AT_byte_size
 	.byte	5                               @ DW_AT_decl_file
 	.byte	37                              @ DW_AT_decl_line
-	.byte	8                               @ Abbrev [8] 0x55b:0x6 DW_TAG_enumerator
-	.long	.Linfo_string99                 @ DW_AT_name
-	.byte	0                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x561:0x6 DW_TAG_enumerator
-	.long	.Linfo_string100                @ DW_AT_name
-	.byte	1                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x567:0x6 DW_TAG_enumerator
-	.long	.Linfo_string101                @ DW_AT_name
-	.byte	2                               @ DW_AT_const_value
 	.byte	8                               @ Abbrev [8] 0x56d:0x6 DW_TAG_enumerator
+	.long	.Linfo_string101                @ DW_AT_name
+	.byte	0                               @ DW_AT_const_value
+	.byte	8                               @ Abbrev [8] 0x573:0x6 DW_TAG_enumerator
 	.long	.Linfo_string102                @ DW_AT_name
+	.byte	1                               @ DW_AT_const_value
+	.byte	8                               @ Abbrev [8] 0x579:0x6 DW_TAG_enumerator
+	.long	.Linfo_string103                @ DW_AT_name
+	.byte	2                               @ DW_AT_const_value
+	.byte	8                               @ Abbrev [8] 0x57f:0x6 DW_TAG_enumerator
+	.long	.Linfo_string104                @ DW_AT_name
 	.byte	3                               @ DW_AT_const_value
 	.byte	0                               @ End Of Children Mark
-	.byte	14                              @ Abbrev [14] 0x574:0x5 DW_TAG_pointer_type
-	.long	1401                            @ DW_AT_type
-	.byte	15                              @ Abbrev [15] 0x579:0x10 DW_TAG_subroutine_type
-	.long	1352                            @ DW_AT_type
+	.byte	14                              @ Abbrev [14] 0x586:0x5 DW_TAG_pointer_type
+	.long	1419                            @ DW_AT_type
+	.byte	15                              @ Abbrev [15] 0x58b:0x10 DW_TAG_subroutine_type
+	.long	1370                            @ DW_AT_type
                                         @ DW_AT_prototyped
-	.byte	16                              @ Abbrev [16] 0x57e:0x5 DW_TAG_formal_parameter
-	.long	1417                            @ DW_AT_type
-	.byte	16                              @ Abbrev [16] 0x583:0x5 DW_TAG_formal_parameter
-	.long	1422                            @ DW_AT_type
+	.byte	16                              @ Abbrev [16] 0x590:0x5 DW_TAG_formal_parameter
+	.long	1435                            @ DW_AT_type
+	.byte	16                              @ Abbrev [16] 0x595:0x5 DW_TAG_formal_parameter
+	.long	1440                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	14                              @ Abbrev [14] 0x589:0x5 DW_TAG_pointer_type
+	.byte	14                              @ Abbrev [14] 0x59b:0x5 DW_TAG_pointer_type
 	.long	771                             @ DW_AT_type
-	.byte	14                              @ Abbrev [14] 0x58e:0x5 DW_TAG_pointer_type
+	.byte	14                              @ Abbrev [14] 0x5a0:0x5 DW_TAG_pointer_type
 	.long	131                             @ DW_AT_type
-	.byte	14                              @ Abbrev [14] 0x593:0x5 DW_TAG_pointer_type
-	.long	1432                            @ DW_AT_type
-	.byte	17                              @ Abbrev [17] 0x598:0x7 DW_TAG_subroutine_type
+	.byte	14                              @ Abbrev [14] 0x5a5:0x5 DW_TAG_pointer_type
+	.long	1450                            @ DW_AT_type
+	.byte	17                              @ Abbrev [17] 0x5aa:0x7 DW_TAG_subroutine_type
                                         @ DW_AT_prototyped
-	.byte	16                              @ Abbrev [16] 0x599:0x5 DW_TAG_formal_parameter
-	.long	1417                            @ DW_AT_type
+	.byte	16                              @ Abbrev [16] 0x5ab:0x5 DW_TAG_formal_parameter
+	.long	1435                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	2                               @ Abbrev [2] 0x59f:0x11 DW_TAG_variable
-	.long	.Linfo_string109                @ DW_AT_name
+	.byte	2                               @ Abbrev [2] 0x5b1:0x11 DW_TAG_variable
+	.long	.Linfo_string111                @ DW_AT_name
 	.long	760                             @ DW_AT_type
                                         @ DW_AT_external
 	.byte	2                               @ DW_AT_decl_file
@@ -4328,8 +4337,8 @@ Control_Mode_Update.last_remote_value:
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Pitch_Velocity_PID
-	.byte	2                               @ Abbrev [2] 0x5b0:0x11 DW_TAG_variable
-	.long	.Linfo_string110                @ DW_AT_name
+	.byte	2                               @ Abbrev [2] 0x5c2:0x11 DW_TAG_variable
+	.long	.Linfo_string112                @ DW_AT_name
 	.long	760                             @ DW_AT_type
                                         @ DW_AT_external
 	.byte	2                               @ DW_AT_decl_file
@@ -4337,8 +4346,8 @@ Control_Mode_Update.last_remote_value:
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Yaw_Angle_PID
-	.byte	2                               @ Abbrev [2] 0x5c1:0x11 DW_TAG_variable
-	.long	.Linfo_string111                @ DW_AT_name
+	.byte	2                               @ Abbrev [2] 0x5d3:0x11 DW_TAG_variable
+	.long	.Linfo_string113                @ DW_AT_name
 	.long	760                             @ DW_AT_type
                                         @ DW_AT_external
 	.byte	2                               @ DW_AT_decl_file
@@ -4346,8 +4355,8 @@ Control_Mode_Update.last_remote_value:
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Yaw_Velocity_PID
-	.byte	2                               @ Abbrev [2] 0x5d2:0x11 DW_TAG_variable
-	.long	.Linfo_string112                @ DW_AT_name
+	.byte	2                               @ Abbrev [2] 0x5e4:0x11 DW_TAG_variable
+	.long	.Linfo_string114                @ DW_AT_name
 	.long	760                             @ DW_AT_type
                                         @ DW_AT_external
 	.byte	2                               @ DW_AT_decl_file
@@ -4355,8 +4364,8 @@ Control_Mode_Update.last_remote_value:
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Yaw_SYM_Velocity_PID
-	.byte	2                               @ Abbrev [2] 0x5e3:0x11 DW_TAG_variable
-	.long	.Linfo_string113                @ DW_AT_name
+	.byte	2                               @ Abbrev [2] 0x5f5:0x11 DW_TAG_variable
+	.long	.Linfo_string115                @ DW_AT_name
 	.long	760                             @ DW_AT_type
                                         @ DW_AT_external
 	.byte	2                               @ DW_AT_decl_file
@@ -4364,489 +4373,489 @@ Control_Mode_Update.last_remote_value:
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Yaw_CompSYM_PID
-	.byte	9                               @ Abbrev [9] 0x5f4:0x11 DW_TAG_variable
-	.long	.Linfo_string114                @ DW_AT_name
-	.long	1541                            @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x606:0x11 DW_TAG_variable
+	.long	.Linfo_string116                @ DW_AT_name
+	.long	1559                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	40                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Pitch_Angle_PID_Param
-	.byte	10                              @ Abbrev [10] 0x605:0xc DW_TAG_array_type
+	.byte	10                              @ Abbrev [10] 0x617:0xc DW_TAG_array_type
 	.long	131                             @ DW_AT_type
-	.byte	11                              @ Abbrev [11] 0x60a:0x6 DW_TAG_subrange_type
+	.byte	11                              @ Abbrev [11] 0x61c:0x6 DW_TAG_subrange_type
 	.long	736                             @ DW_AT_type
 	.byte	10                              @ DW_AT_count
 	.byte	0                               @ End Of Children Mark
-	.byte	9                               @ Abbrev [9] 0x611:0x11 DW_TAG_variable
-	.long	.Linfo_string115                @ DW_AT_name
-	.long	1541                            @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x623:0x11 DW_TAG_variable
+	.long	.Linfo_string117                @ DW_AT_name
+	.long	1559                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	41                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Pitch_Velocity_Param
-	.byte	9                               @ Abbrev [9] 0x622:0x11 DW_TAG_variable
-	.long	.Linfo_string116                @ DW_AT_name
-	.long	1541                            @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x634:0x11 DW_TAG_variable
+	.long	.Linfo_string118                @ DW_AT_name
+	.long	1559                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	45                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Yaw_Angle_PID_Param
-	.byte	9                               @ Abbrev [9] 0x633:0x11 DW_TAG_variable
-	.long	.Linfo_string117                @ DW_AT_name
-	.long	1541                            @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x645:0x11 DW_TAG_variable
+	.long	.Linfo_string119                @ DW_AT_name
+	.long	1559                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	46                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Yaw_Velocity_PID_Param
-	.byte	9                               @ Abbrev [9] 0x644:0x11 DW_TAG_variable
-	.long	.Linfo_string118                @ DW_AT_name
-	.long	1541                            @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x656:0x11 DW_TAG_variable
+	.long	.Linfo_string120                @ DW_AT_name
+	.long	1559                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	47                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Yaw_SYM_Velocity_PID_Param
-	.byte	9                               @ Abbrev [9] 0x655:0x11 DW_TAG_variable
-	.long	.Linfo_string119                @ DW_AT_name
-	.long	1541                            @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x667:0x11 DW_TAG_variable
+	.long	.Linfo_string121                @ DW_AT_name
+	.long	1559                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	51                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Yaw_CompSYM_PID_Param
-	.byte	9                               @ Abbrev [9] 0x666:0x11 DW_TAG_variable
-	.long	.Linfo_string120                @ DW_AT_name
+	.byte	9                               @ Abbrev [9] 0x678:0x11 DW_TAG_variable
+	.long	.Linfo_string122                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	122                             @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Pitch_MidPoint_MotorAngle
-	.byte	9                               @ Abbrev [9] 0x677:0x11 DW_TAG_variable
-	.long	.Linfo_string121                @ DW_AT_name
+	.byte	9                               @ Abbrev [9] 0x689:0x11 DW_TAG_variable
+	.long	.Linfo_string123                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	121                             @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Yaw_MidPoint_MotorAngle
-	.byte	18                              @ Abbrev [18] 0x688:0x89 DW_TAG_subprogram
+	.byte	18                              @ Abbrev [18] 0x69a:0x89 DW_TAG_subprogram
 	.long	.Lfunc_begin4                   @ DW_AT_low_pc
 	.long	.Lfunc_end4-.Lfunc_begin4       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string147                @ DW_AT_name
+	.long	.Linfo_string149                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	295                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
-	.byte	19                              @ Abbrev [19] 0x69a:0x12 DW_TAG_variable
-	.long	.Linfo_string122                @ DW_AT_name
+	.byte	19                              @ Abbrev [19] 0x6ac:0x12 DW_TAG_variable
+	.long	.Linfo_string124                @ DW_AT_name
 	.long	638                             @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.short	297                             @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Control_Target_Update.last_type
-	.byte	20                              @ Abbrev [20] 0x6ac:0xf DW_TAG_formal_parameter
+	.byte	20                              @ Abbrev [20] 0x6be:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	36
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	295                             @ DW_AT_decl_line
-	.long	2767                            @ DW_AT_type
-	.byte	20                              @ Abbrev [20] 0x6bb:0xf DW_TAG_formal_parameter
+	.long	2785                            @ DW_AT_type
+	.byte	20                              @ Abbrev [20] 0x6cd:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	32
-	.long	.Linfo_string157                @ DW_AT_name
+	.long	.Linfo_string159                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	295                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	21                              @ Abbrev [21] 0x6ca:0x46 DW_TAG_lexical_block
+	.byte	21                              @ Abbrev [21] 0x6dc:0x46 DW_TAG_lexical_block
 	.long	.Ltmp26                         @ DW_AT_low_pc
 	.long	.Ltmp35-.Ltmp26                 @ DW_AT_high_pc
-	.byte	22                              @ Abbrev [22] 0x6d3:0xf DW_TAG_variable
+	.byte	22                              @ Abbrev [22] 0x6e5:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	28
-	.long	.Linfo_string158                @ DW_AT_name
+	.long	.Linfo_string160                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	317                             @ DW_AT_decl_line
-	.long	2772                            @ DW_AT_type
-	.byte	22                              @ Abbrev [22] 0x6e2:0xf DW_TAG_variable
+	.long	2790                            @ DW_AT_type
+	.byte	22                              @ Abbrev [22] 0x6f4:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	24
-	.long	.Linfo_string160                @ DW_AT_name
+	.long	.Linfo_string162                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	318                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	22                              @ Abbrev [22] 0x6f1:0xf DW_TAG_variable
+	.byte	22                              @ Abbrev [22] 0x703:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	20
-	.long	.Linfo_string161                @ DW_AT_name
+	.long	.Linfo_string163                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	323                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	22                              @ Abbrev [22] 0x700:0xf DW_TAG_variable
+	.byte	22                              @ Abbrev [22] 0x712:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	16
-	.long	.Linfo_string162                @ DW_AT_name
+	.long	.Linfo_string164                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	324                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
 	.byte	0                               @ End Of Children Mark
-	.byte	9                               @ Abbrev [9] 0x711:0x11 DW_TAG_variable
-	.long	.Linfo_string123                @ DW_AT_name
+	.byte	9                               @ Abbrev [9] 0x723:0x11 DW_TAG_variable
+	.long	.Linfo_string125                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	123                             @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Pitch_LimitMax_Angle
-	.byte	9                               @ Abbrev [9] 0x722:0x11 DW_TAG_variable
-	.long	.Linfo_string124                @ DW_AT_name
+	.byte	9                               @ Abbrev [9] 0x734:0x11 DW_TAG_variable
+	.long	.Linfo_string126                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	124                             @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Pitch_LimitMin_Angle
-	.byte	23                              @ Abbrev [23] 0x733:0xaf DW_TAG_subprogram
+	.byte	23                              @ Abbrev [23] 0x745:0xaf DW_TAG_subprogram
 	.long	.Lfunc_begin9                   @ DW_AT_low_pc
 	.long	.Lfunc_end9-.Lfunc_begin9       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string152                @ DW_AT_name
+	.long	.Linfo_string154                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	234                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
-	.byte	9                               @ Abbrev [9] 0x744:0x11 DW_TAG_variable
-	.long	.Linfo_string125                @ DW_AT_name
+	.byte	9                               @ Abbrev [9] 0x756:0x11 DW_TAG_variable
+	.long	.Linfo_string127                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	241                             @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Pitch_IMU_Input_Update.stick_target
-	.byte	9                               @ Abbrev [9] 0x755:0x11 DW_TAG_variable
-	.long	.Linfo_string126                @ DW_AT_name
+	.byte	9                               @ Abbrev [9] 0x767:0x11 DW_TAG_variable
+	.long	.Linfo_string128                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	242                             @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Pitch_IMU_Input_Update.ramp_left
-	.byte	24                              @ Abbrev [24] 0x766:0xe DW_TAG_formal_parameter
+	.byte	24                              @ Abbrev [24] 0x778:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	28
-	.long	.Linfo_string173                @ DW_AT_name
+	.long	.Linfo_string175                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	234                             @ DW_AT_decl_line
-	.long	2767                            @ DW_AT_type
-	.byte	24                              @ Abbrev [24] 0x774:0xe DW_TAG_formal_parameter
+	.long	2785                            @ DW_AT_type
+	.byte	24                              @ Abbrev [24] 0x786:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	24
-	.long	.Linfo_string157                @ DW_AT_name
+	.long	.Linfo_string159                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	234                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	24                              @ Abbrev [24] 0x782:0xe DW_TAG_formal_parameter
+	.byte	24                              @ Abbrev [24] 0x794:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	23
-	.long	.Linfo_string174                @ DW_AT_name
+	.long	.Linfo_string176                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	234                             @ DW_AT_decl_line
-	.long	1151                            @ DW_AT_type
-	.byte	25                              @ Abbrev [25] 0x790:0xe DW_TAG_variable
+	.long	1169                            @ DW_AT_type
+	.byte	25                              @ Abbrev [25] 0x7a2:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	16
-	.long	.Linfo_string175                @ DW_AT_name
+	.long	.Linfo_string177                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	236                             @ DW_AT_decl_line
-	.long	2779                            @ DW_AT_type
-	.byte	25                              @ Abbrev [25] 0x79e:0xe DW_TAG_variable
+	.long	2797                            @ DW_AT_type
+	.byte	25                              @ Abbrev [25] 0x7b0:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	12
-	.long	.Linfo_string184                @ DW_AT_name
+	.long	.Linfo_string186                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	237                             @ DW_AT_decl_line
-	.long	2762                            @ DW_AT_type
-	.byte	25                              @ Abbrev [25] 0x7ac:0xe DW_TAG_variable
+	.long	2780                            @ DW_AT_type
+	.byte	25                              @ Abbrev [25] 0x7be:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	8
-	.long	.Linfo_string197                @ DW_AT_name
+	.long	.Linfo_string199                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	238                             @ DW_AT_decl_line
-	.long	2762                            @ DW_AT_type
-	.byte	25                              @ Abbrev [25] 0x7ba:0xe DW_TAG_variable
+	.long	2780                            @ DW_AT_type
+	.byte	25                              @ Abbrev [25] 0x7cc:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	4
-	.long	.Linfo_string198                @ DW_AT_name
+	.long	.Linfo_string200                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	239                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	21                              @ Abbrev [21] 0x7c8:0x19 DW_TAG_lexical_block
+	.byte	21                              @ Abbrev [21] 0x7da:0x19 DW_TAG_lexical_block
 	.long	.Ltmp152                        @ DW_AT_low_pc
 	.long	.Ltmp176-.Ltmp152               @ DW_AT_high_pc
-	.byte	22                              @ Abbrev [22] 0x7d1:0xf DW_TAG_variable
+	.byte	22                              @ Abbrev [22] 0x7e3:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	0
-	.long	.Linfo_string199                @ DW_AT_name
+	.long	.Linfo_string201                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	274                             @ DW_AT_decl_line
-	.long	2762                            @ DW_AT_type
+	.long	2780                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
 	.byte	0                               @ End Of Children Mark
-	.byte	18                              @ Abbrev [18] 0x7e2:0x34 DW_TAG_subprogram
+	.byte	18                              @ Abbrev [18] 0x7f4:0x34 DW_TAG_subprogram
 	.long	.Lfunc_begin3                   @ DW_AT_low_pc
 	.long	.Lfunc_end3-.Lfunc_begin3       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string146                @ DW_AT_name
+	.long	.Linfo_string148                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	364                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
-	.byte	19                              @ Abbrev [19] 0x7f4:0x12 DW_TAG_variable
-	.long	.Linfo_string127                @ DW_AT_name
-	.long	1076                            @ DW_AT_type
+	.byte	19                              @ Abbrev [19] 0x806:0x12 DW_TAG_variable
+	.long	.Linfo_string129                @ DW_AT_name
+	.long	1094                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.short	366                             @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	Control_Mode_Update.last_remote_value
-	.byte	20                              @ Abbrev [20] 0x806:0xf DW_TAG_formal_parameter
+	.byte	20                              @ Abbrev [20] 0x818:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	0
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	364                             @ DW_AT_decl_line
-	.long	2767                            @ DW_AT_type
+	.long	2785                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	9                               @ Abbrev [9] 0x816:0x11 DW_TAG_variable
-	.long	.Linfo_string128                @ DW_AT_name
-	.long	1334                            @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x828:0x11 DW_TAG_variable
+	.long	.Linfo_string130                @ DW_AT_name
+	.long	1352                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	80                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	yaw_error_index
-	.byte	9                               @ Abbrev [9] 0x827:0x11 DW_TAG_variable
-	.long	.Linfo_string129                @ DW_AT_name
-	.long	1334                            @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x839:0x11 DW_TAG_variable
+	.long	.Linfo_string131                @ DW_AT_name
+	.long	1352                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	81                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	yaw_error_count
-	.byte	9                               @ Abbrev [9] 0x838:0x11 DW_TAG_variable
-	.long	.Linfo_string130                @ DW_AT_name
+	.byte	9                               @ Abbrev [9] 0x84a:0x11 DW_TAG_variable
+	.long	.Linfo_string132                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	82                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	yaw_error_sum
-	.byte	9                               @ Abbrev [9] 0x849:0x11 DW_TAG_variable
-	.long	.Linfo_string131                @ DW_AT_name
+	.byte	9                               @ Abbrev [9] 0x85b:0x11 DW_TAG_variable
+	.long	.Linfo_string133                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	83                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	yaw_error_sum_sq
-	.byte	9                               @ Abbrev [9] 0x85a:0x11 DW_TAG_variable
-	.long	.Linfo_string132                @ DW_AT_name
-	.long	1334                            @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x86c:0x11 DW_TAG_variable
+	.long	.Linfo_string134                @ DW_AT_name
+	.long	1352                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	84                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	yaw_pi_enter_count
-	.byte	9                               @ Abbrev [9] 0x86b:0x11 DW_TAG_variable
-	.long	.Linfo_string133                @ DW_AT_name
-	.long	1334                            @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x87d:0x11 DW_TAG_variable
+	.long	.Linfo_string135                @ DW_AT_name
+	.long	1352                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	85                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	yaw_pi_exit_count
-	.byte	9                               @ Abbrev [9] 0x87c:0x11 DW_TAG_variable
-	.long	.Linfo_string134                @ DW_AT_name
+	.byte	9                               @ Abbrev [9] 0x88e:0x11 DW_TAG_variable
+	.long	.Linfo_string136                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	86                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	yaw_pi_blend
-	.byte	9                               @ Abbrev [9] 0x88d:0x11 DW_TAG_variable
-	.long	.Linfo_string135                @ DW_AT_name
-	.long	1076                            @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x89f:0x11 DW_TAG_variable
+	.long	.Linfo_string137                @ DW_AT_name
+	.long	1094                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	87                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	yaw_pi_reset_pending
-	.byte	9                               @ Abbrev [9] 0x89e:0x11 DW_TAG_variable
-	.long	.Linfo_string136                @ DW_AT_name
-	.long	2223                            @ DW_AT_type
+	.byte	9                               @ Abbrev [9] 0x8b0:0x11 DW_TAG_variable
+	.long	.Linfo_string138                @ DW_AT_name
+	.long	2241                            @ DW_AT_type
 	.byte	2                               @ DW_AT_decl_file
 	.byte	88                              @ DW_AT_decl_line
 	.byte	5                               @ DW_AT_location
 	.byte	3
 	.long	yaw_comp_state
-	.byte	3                               @ Abbrev [3] 0x8af:0xb DW_TAG_typedef
-	.long	2234                            @ DW_AT_type
-	.long	.Linfo_string139                @ DW_AT_name
+	.byte	3                               @ Abbrev [3] 0x8c1:0xb DW_TAG_typedef
+	.long	2252                            @ DW_AT_type
+	.long	.Linfo_string141                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	77                              @ DW_AT_decl_line
-	.byte	7                               @ Abbrev [7] 0x8ba:0x15 DW_TAG_enumeration_type
+	.byte	7                               @ Abbrev [7] 0x8cc:0x15 DW_TAG_enumeration_type
 	.long	682                             @ DW_AT_type
 	.byte	1                               @ DW_AT_byte_size
 	.byte	2                               @ DW_AT_decl_file
 	.byte	74                              @ DW_AT_decl_line
-	.byte	8                               @ Abbrev [8] 0x8c2:0x6 DW_TAG_enumerator
-	.long	.Linfo_string137                @ DW_AT_name
+	.byte	8                               @ Abbrev [8] 0x8d4:0x6 DW_TAG_enumerator
+	.long	.Linfo_string139                @ DW_AT_name
 	.byte	0                               @ DW_AT_const_value
-	.byte	8                               @ Abbrev [8] 0x8c8:0x6 DW_TAG_enumerator
-	.long	.Linfo_string138                @ DW_AT_name
+	.byte	8                               @ Abbrev [8] 0x8da:0x6 DW_TAG_enumerator
+	.long	.Linfo_string140                @ DW_AT_name
 	.byte	1                               @ DW_AT_const_value
 	.byte	0                               @ End Of Children Mark
-	.byte	3                               @ Abbrev [3] 0x8cf:0xb DW_TAG_typedef
-	.long	2266                            @ DW_AT_type
-	.long	.Linfo_string142                @ DW_AT_name
+	.byte	3                               @ Abbrev [3] 0x8e1:0xb DW_TAG_typedef
+	.long	2284                            @ DW_AT_type
+	.long	.Linfo_string144                @ DW_AT_name
 	.byte	7                               @ DW_AT_decl_file
 	.byte	63                              @ DW_AT_decl_line
-	.byte	3                               @ Abbrev [3] 0x8da:0xb DW_TAG_typedef
-	.long	2277                            @ DW_AT_type
-	.long	.Linfo_string141                @ DW_AT_name
+	.byte	3                               @ Abbrev [3] 0x8ec:0xb DW_TAG_typedef
+	.long	2295                            @ DW_AT_type
+	.long	.Linfo_string143                @ DW_AT_name
 	.byte	4                               @ DW_AT_decl_file
 	.byte	64                              @ DW_AT_decl_line
-	.byte	6                               @ Abbrev [6] 0x8e5:0x7 DW_TAG_base_type
-	.long	.Linfo_string140                @ DW_AT_name
+	.byte	6                               @ Abbrev [6] 0x8f7:0x7 DW_TAG_base_type
+	.long	.Linfo_string142                @ DW_AT_name
 	.byte	7                               @ DW_AT_encoding
 	.byte	4                               @ DW_AT_byte_size
-	.byte	26                              @ Abbrev [26] 0x8ec:0x54 DW_TAG_subprogram
+	.byte	26                              @ Abbrev [26] 0x8fe:0x54 DW_TAG_subprogram
 	.long	.Lfunc_begin0                   @ DW_AT_low_pc
 	.long	.Lfunc_end0-.Lfunc_begin0       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string143                @ DW_AT_name
+	.long	.Linfo_string145                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	130                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
                                         @ DW_AT_external
-	.byte	24                              @ Abbrev [24] 0x8fd:0xe DW_TAG_formal_parameter
+	.byte	24                              @ Abbrev [24] 0x90f:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	44
-	.long	.Linfo_string154                @ DW_AT_name
+	.long	.Linfo_string156                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	130                             @ DW_AT_decl_line
-	.long	2751                            @ DW_AT_type
-	.byte	25                              @ Abbrev [25] 0x90b:0xe DW_TAG_variable
+	.long	2769                            @ DW_AT_type
+	.byte	25                              @ Abbrev [25] 0x91d:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	40
-	.long	.Linfo_string155                @ DW_AT_name
+	.long	.Linfo_string157                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	134                             @ DW_AT_decl_line
-	.long	2255                            @ DW_AT_type
-	.byte	21                              @ Abbrev [21] 0x919:0x26 DW_TAG_lexical_block
+	.long	2273                            @ DW_AT_type
+	.byte	21                              @ Abbrev [21] 0x92b:0x26 DW_TAG_lexical_block
 	.long	.Ltmp1                          @ DW_AT_low_pc
 	.long	.Ltmp2-.Ltmp1                   @ DW_AT_high_pc
-	.byte	25                              @ Abbrev [25] 0x922:0xe DW_TAG_variable
+	.byte	25                              @ Abbrev [25] 0x934:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	36
-	.long	.Linfo_string156                @ DW_AT_name
+	.long	.Linfo_string158                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	150                             @ DW_AT_decl_line
-	.long	2757                            @ DW_AT_type
-	.byte	25                              @ Abbrev [25] 0x930:0xe DW_TAG_variable
+	.long	2775                            @ DW_AT_type
+	.byte	25                              @ Abbrev [25] 0x942:0xe DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	32
-	.long	.Linfo_string157                @ DW_AT_name
+	.long	.Linfo_string159                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	151                             @ DW_AT_decl_line
-	.long	2762                            @ DW_AT_type
+	.long	2780                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
 	.byte	0                               @ End Of Children Mark
-	.byte	23                              @ Abbrev [23] 0x940:0x20 DW_TAG_subprogram
+	.byte	23                              @ Abbrev [23] 0x952:0x20 DW_TAG_subprogram
 	.long	.Lfunc_begin1                   @ DW_AT_low_pc
 	.long	.Lfunc_end1-.Lfunc_begin1       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string144                @ DW_AT_name
+	.long	.Linfo_string146                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	172                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
-	.byte	24                              @ Abbrev [24] 0x951:0xe DW_TAG_formal_parameter
+	.byte	24                              @ Abbrev [24] 0x963:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	4
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	172                             @ DW_AT_decl_line
-	.long	2767                            @ DW_AT_type
+	.long	2785                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	23                              @ Abbrev [23] 0x960:0x20 DW_TAG_subprogram
+	.byte	23                              @ Abbrev [23] 0x972:0x20 DW_TAG_subprogram
 	.long	.Lfunc_begin2                   @ DW_AT_low_pc
 	.long	.Lfunc_end2-.Lfunc_begin2       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string145                @ DW_AT_name
+	.long	.Linfo_string147                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	205                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
-	.byte	24                              @ Abbrev [24] 0x971:0xe DW_TAG_formal_parameter
+	.byte	24                              @ Abbrev [24] 0x983:0xe DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	12
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.byte	205                             @ DW_AT_decl_line
-	.long	2767                            @ DW_AT_type
+	.long	2785                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	18                              @ Abbrev [18] 0x980:0x3b DW_TAG_subprogram
+	.byte	18                              @ Abbrev [18] 0x992:0x3b DW_TAG_subprogram
 	.long	.Lfunc_begin5                   @ DW_AT_low_pc
 	.long	.Lfunc_end5-.Lfunc_begin5       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string148                @ DW_AT_name
+	.long	.Linfo_string150                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	394                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
-	.byte	20                              @ Abbrev [20] 0x992:0xf DW_TAG_formal_parameter
+	.byte	20                              @ Abbrev [20] 0x9a4:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	12
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	394                             @ DW_AT_decl_line
-	.long	2767                            @ DW_AT_type
-	.byte	21                              @ Abbrev [21] 0x9a1:0x19 DW_TAG_lexical_block
+	.long	2785                            @ DW_AT_type
+	.byte	21                              @ Abbrev [21] 0x9b3:0x19 DW_TAG_lexical_block
 	.long	.Ltmp58                         @ DW_AT_low_pc
 	.long	.Ltmp59-.Ltmp58                 @ DW_AT_high_pc
-	.byte	22                              @ Abbrev [22] 0x9aa:0xf DW_TAG_variable
+	.byte	22                              @ Abbrev [22] 0x9bc:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	8
@@ -4856,297 +4865,297 @@ Control_Mode_Update.last_remote_value:
 	.long	131                             @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
 	.byte	0                               @ End Of Children Mark
-	.byte	27                              @ Abbrev [27] 0x9bb:0x22 DW_TAG_subprogram
+	.byte	27                              @ Abbrev [27] 0x9cd:0x22 DW_TAG_subprogram
 	.long	.Lfunc_begin6                   @ DW_AT_low_pc
 	.long	.Lfunc_end6-.Lfunc_begin6       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string149                @ DW_AT_name
+	.long	.Linfo_string151                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	438                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
                                         @ DW_AT_external
-	.byte	22                              @ Abbrev [22] 0x9cd:0xf DW_TAG_variable
+	.byte	22                              @ Abbrev [22] 0x9df:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	2
-	.long	.Linfo_string163                @ DW_AT_name
+	.long	.Linfo_string165                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	440                             @ DW_AT_decl_line
-	.long	1334                            @ DW_AT_type
+	.long	1352                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	27                              @ Abbrev [27] 0x9dd:0x22 DW_TAG_subprogram
+	.byte	27                              @ Abbrev [27] 0x9ef:0x22 DW_TAG_subprogram
 	.long	.Lfunc_begin7                   @ DW_AT_low_pc
 	.long	.Lfunc_end7-.Lfunc_begin7       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string150                @ DW_AT_name
+	.long	.Linfo_string152                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	546                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
                                         @ DW_AT_external
-	.byte	20                              @ Abbrev [20] 0x9ef:0xf DW_TAG_formal_parameter
+	.byte	20                              @ Abbrev [20] 0xa01:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	12
 	.long	.Linfo_string20                 @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	546                             @ DW_AT_decl_line
-	.long	2767                            @ DW_AT_type
+	.long	2785                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	18                              @ Abbrev [18] 0x9ff:0x9a DW_TAG_subprogram
+	.byte	18                              @ Abbrev [18] 0xa11:0x9a DW_TAG_subprogram
 	.long	.Lfunc_begin8                   @ DW_AT_low_pc
 	.long	.Lfunc_end8-.Lfunc_begin8       @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string151                @ DW_AT_name
+	.long	.Linfo_string153                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	457                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
-	.byte	20                              @ Abbrev [20] 0xa11:0xf DW_TAG_formal_parameter
+	.byte	20                              @ Abbrev [20] 0xa23:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	36
-	.long	.Linfo_string164                @ DW_AT_name
+	.long	.Linfo_string166                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	457                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	20                              @ Abbrev [20] 0xa20:0xf DW_TAG_formal_parameter
+	.byte	20                              @ Abbrev [20] 0xa32:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	32
-	.long	.Linfo_string165                @ DW_AT_name
+	.long	.Linfo_string167                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	457                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	22                              @ Abbrev [22] 0xa2f:0xf DW_TAG_variable
+	.byte	22                              @ Abbrev [22] 0xa41:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	28
-	.long	.Linfo_string166                @ DW_AT_name
+	.long	.Linfo_string168                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	459                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	22                              @ Abbrev [22] 0xa3e:0xf DW_TAG_variable
+	.byte	22                              @ Abbrev [22] 0xa50:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	24
-	.long	.Linfo_string167                @ DW_AT_name
+	.long	.Linfo_string169                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	460                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	22                              @ Abbrev [22] 0xa4d:0xf DW_TAG_variable
+	.byte	22                              @ Abbrev [22] 0xa5f:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	20
-	.long	.Linfo_string168                @ DW_AT_name
+	.long	.Linfo_string170                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	461                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	22                              @ Abbrev [22] 0xa5c:0xf DW_TAG_variable
+	.byte	22                              @ Abbrev [22] 0xa6e:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	16
-	.long	.Linfo_string169                @ DW_AT_name
+	.long	.Linfo_string171                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	462                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
-	.byte	22                              @ Abbrev [22] 0xa6b:0xf DW_TAG_variable
+	.byte	22                              @ Abbrev [22] 0xa7d:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	15
-	.long	.Linfo_string170                @ DW_AT_name
+	.long	.Linfo_string172                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	463                             @ DW_AT_decl_line
-	.long	1076                            @ DW_AT_type
-	.byte	22                              @ Abbrev [22] 0xa7a:0xf DW_TAG_variable
+	.long	1094                            @ DW_AT_type
+	.byte	22                              @ Abbrev [22] 0xa8c:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	14
-	.long	.Linfo_string171                @ DW_AT_name
+	.long	.Linfo_string173                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	464                             @ DW_AT_decl_line
-	.long	1076                            @ DW_AT_type
-	.byte	22                              @ Abbrev [22] 0xa89:0xf DW_TAG_variable
+	.long	1094                            @ DW_AT_type
+	.byte	22                              @ Abbrev [22] 0xa9b:0xf DW_TAG_variable
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	13
-	.long	.Linfo_string172                @ DW_AT_name
+	.long	.Linfo_string174                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	465                             @ DW_AT_decl_line
-	.long	1076                            @ DW_AT_type
+	.long	1094                            @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	28                              @ Abbrev [28] 0xa99:0x26 DW_TAG_subprogram
+	.byte	28                              @ Abbrev [28] 0xaab:0x26 DW_TAG_subprogram
 	.long	.Lfunc_begin10                  @ DW_AT_low_pc
 	.long	.Lfunc_end10-.Lfunc_begin10     @ DW_AT_high_pc
 	.byte	1                               @ DW_AT_frame_base
 	.byte	93
-	.long	.Linfo_string153                @ DW_AT_name
+	.long	.Linfo_string155                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	431                             @ DW_AT_decl_line
                                         @ DW_AT_prototyped
 	.long	131                             @ DW_AT_type
-	.byte	20                              @ Abbrev [20] 0xaaf:0xf DW_TAG_formal_parameter
+	.byte	20                              @ Abbrev [20] 0xac1:0xf DW_TAG_formal_parameter
 	.byte	2                               @ DW_AT_location
 	.byte	145
 	.byte	0
-	.long	.Linfo_string166                @ DW_AT_name
+	.long	.Linfo_string168                @ DW_AT_name
 	.byte	2                               @ DW_AT_decl_file
 	.short	431                             @ DW_AT_decl_line
 	.long	131                             @ DW_AT_type
 	.byte	0                               @ End Of Children Mark
-	.byte	14                              @ Abbrev [14] 0xabf:0x5 DW_TAG_pointer_type
-	.long	2756                            @ DW_AT_type
-	.byte	29                              @ Abbrev [29] 0xac4:0x1 DW_TAG_const_type
-	.byte	30                              @ Abbrev [30] 0xac5:0x5 DW_TAG_const_type
-	.long	2255                            @ DW_AT_type
-	.byte	30                              @ Abbrev [30] 0xaca:0x5 DW_TAG_const_type
+	.byte	14                              @ Abbrev [14] 0xad1:0x5 DW_TAG_pointer_type
+	.long	2774                            @ DW_AT_type
+	.byte	29                              @ Abbrev [29] 0xad6:0x1 DW_TAG_const_type
+	.byte	30                              @ Abbrev [30] 0xad7:0x5 DW_TAG_const_type
+	.long	2273                            @ DW_AT_type
+	.byte	30                              @ Abbrev [30] 0xadc:0x5 DW_TAG_const_type
 	.long	131                             @ DW_AT_type
-	.byte	14                              @ Abbrev [14] 0xacf:0x5 DW_TAG_pointer_type
+	.byte	14                              @ Abbrev [14] 0xae1:0x5 DW_TAG_pointer_type
 	.long	308                             @ DW_AT_type
-	.byte	6                               @ Abbrev [6] 0xad4:0x7 DW_TAG_base_type
-	.long	.Linfo_string159                @ DW_AT_name
+	.byte	6                               @ Abbrev [6] 0xae6:0x7 DW_TAG_base_type
+	.long	.Linfo_string161                @ DW_AT_name
 	.byte	5                               @ DW_AT_encoding
 	.byte	4                               @ DW_AT_byte_size
-	.byte	14                              @ Abbrev [14] 0xadb:0x5 DW_TAG_pointer_type
-	.long	2784                            @ DW_AT_type
-	.byte	3                               @ Abbrev [3] 0xae0:0xb DW_TAG_typedef
-	.long	2795                            @ DW_AT_type
-	.long	.Linfo_string196                @ DW_AT_name
+	.byte	14                              @ Abbrev [14] 0xaed:0x5 DW_TAG_pointer_type
+	.long	2802                            @ DW_AT_type
+	.byte	3                               @ Abbrev [3] 0xaf2:0xb DW_TAG_typedef
+	.long	2813                            @ DW_AT_type
+	.long	.Linfo_string198                @ DW_AT_name
 	.byte	8                               @ DW_AT_decl_file
 	.byte	36                              @ DW_AT_decl_line
-	.byte	4                               @ Abbrev [4] 0xaeb:0x10d DW_TAG_structure_type
+	.byte	4                               @ Abbrev [4] 0xafd:0x10d DW_TAG_structure_type
 	.byte	88                              @ DW_AT_byte_size
 	.byte	8                               @ DW_AT_decl_file
 	.byte	5                               @ DW_AT_decl_line
-	.byte	5                               @ Abbrev [5] 0xaef:0xc DW_TAG_member
-	.long	.Linfo_string176                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb01:0xc DW_TAG_member
+	.long	.Linfo_string178                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	7                               @ DW_AT_decl_line
 	.byte	0                               @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xafb:0xc DW_TAG_member
-	.long	.Linfo_string177                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb0d:0xc DW_TAG_member
+	.long	.Linfo_string179                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	8                               @ DW_AT_decl_line
 	.byte	4                               @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb07:0xc DW_TAG_member
-	.long	.Linfo_string178                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb19:0xc DW_TAG_member
+	.long	.Linfo_string180                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	9                               @ DW_AT_decl_line
 	.byte	8                               @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb13:0xc DW_TAG_member
-	.long	.Linfo_string164                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb25:0xc DW_TAG_member
+	.long	.Linfo_string166                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	10                              @ DW_AT_decl_line
 	.byte	12                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb1f:0xc DW_TAG_member
-	.long	.Linfo_string179                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb31:0xc DW_TAG_member
+	.long	.Linfo_string181                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	11                              @ DW_AT_decl_line
 	.byte	16                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb2b:0xc DW_TAG_member
-	.long	.Linfo_string180                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb3d:0xc DW_TAG_member
+	.long	.Linfo_string182                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	12                              @ DW_AT_decl_line
 	.byte	20                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb37:0xc DW_TAG_member
-	.long	.Linfo_string181                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb49:0xc DW_TAG_member
+	.long	.Linfo_string183                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	13                              @ DW_AT_decl_line
 	.byte	24                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb43:0xc DW_TAG_member
-	.long	.Linfo_string182                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb55:0xc DW_TAG_member
+	.long	.Linfo_string184                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	14                              @ DW_AT_decl_line
 	.byte	28                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb4f:0xc DW_TAG_member
-	.long	.Linfo_string183                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb61:0xc DW_TAG_member
+	.long	.Linfo_string185                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	15                              @ DW_AT_decl_line
 	.byte	32                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb5b:0xc DW_TAG_member
-	.long	.Linfo_string184                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb6d:0xc DW_TAG_member
+	.long	.Linfo_string186                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	16                              @ DW_AT_decl_line
 	.byte	36                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb67:0xc DW_TAG_member
-	.long	.Linfo_string185                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb79:0xc DW_TAG_member
+	.long	.Linfo_string187                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	17                              @ DW_AT_decl_line
 	.byte	40                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb73:0xc DW_TAG_member
-	.long	.Linfo_string186                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb85:0xc DW_TAG_member
+	.long	.Linfo_string188                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	18                              @ DW_AT_decl_line
 	.byte	44                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb7f:0xc DW_TAG_member
-	.long	.Linfo_string187                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb91:0xc DW_TAG_member
+	.long	.Linfo_string189                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	21                              @ DW_AT_decl_line
 	.byte	48                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb8b:0xc DW_TAG_member
-	.long	.Linfo_string188                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xb9d:0xc DW_TAG_member
+	.long	.Linfo_string190                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	22                              @ DW_AT_decl_line
 	.byte	52                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xb97:0xc DW_TAG_member
-	.long	.Linfo_string166                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xba9:0xc DW_TAG_member
+	.long	.Linfo_string168                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	24                              @ DW_AT_decl_line
 	.byte	56                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xba3:0xc DW_TAG_member
-	.long	.Linfo_string189                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xbb5:0xc DW_TAG_member
+	.long	.Linfo_string191                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	25                              @ DW_AT_decl_line
 	.byte	60                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xbaf:0xc DW_TAG_member
-	.long	.Linfo_string190                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xbc1:0xc DW_TAG_member
+	.long	.Linfo_string192                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	26                              @ DW_AT_decl_line
 	.byte	64                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xbbb:0xc DW_TAG_member
-	.long	.Linfo_string191                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xbcd:0xc DW_TAG_member
+	.long	.Linfo_string193                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	27                              @ DW_AT_decl_line
 	.byte	68                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xbc7:0xc DW_TAG_member
-	.long	.Linfo_string192                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xbd9:0xc DW_TAG_member
+	.long	.Linfo_string194                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	28                              @ DW_AT_decl_line
 	.byte	72                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xbd3:0xc DW_TAG_member
-	.long	.Linfo_string193                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xbe5:0xc DW_TAG_member
+	.long	.Linfo_string195                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	29                              @ DW_AT_decl_line
 	.byte	76                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xbdf:0xc DW_TAG_member
-	.long	.Linfo_string194                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xbf1:0xc DW_TAG_member
+	.long	.Linfo_string196                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	32                              @ DW_AT_decl_line
 	.byte	80                              @ DW_AT_data_member_location
-	.byte	5                               @ Abbrev [5] 0xbeb:0xc DW_TAG_member
-	.long	.Linfo_string195                @ DW_AT_name
+	.byte	5                               @ Abbrev [5] 0xbfd:0xc DW_TAG_member
+	.long	.Linfo_string197                @ DW_AT_name
 	.long	131                             @ DW_AT_type
 	.byte	8                               @ DW_AT_decl_file
 	.byte	33                              @ DW_AT_decl_line
@@ -5314,273 +5323,277 @@ Control_Mode_Update.last_remote_value:
 .Linfo_string65:
 	.asciz	"PID_TYPE_NUM"                  @ string offset=1017
 .Linfo_string66:
-	.asciz	"PID_Type_e"                    @ string offset=1030
+	.asciz	"PID_POINT_FRIST"               @ string offset=1030
 .Linfo_string67:
-	.asciz	"Err"                           @ string offset=1041
+	.asciz	"PID_Type_e"                    @ string offset=1046
 .Linfo_string68:
-	.asciz	"Dbuf"                          @ string offset=1045
+	.asciz	"last_Measure"                  @ string offset=1057
 .Linfo_string69:
-	.asciz	"Integral"                      @ string offset=1050
+	.asciz	"Err"                           @ string offset=1070
 .Linfo_string70:
-	.asciz	"Pout"                          @ string offset=1059
+	.asciz	"Dbuf"                          @ string offset=1074
 .Linfo_string71:
-	.asciz	"Iout"                          @ string offset=1064
+	.asciz	"Integral"                      @ string offset=1079
 .Linfo_string72:
-	.asciz	"Dout"                          @ string offset=1069
+	.asciz	"Pout"                          @ string offset=1088
 .Linfo_string73:
-	.asciz	"Target_Buffer"                 @ string offset=1074
+	.asciz	"Iout"                          @ string offset=1093
 .Linfo_string74:
-	.asciz	"Target_Index"                  @ string offset=1088
+	.asciz	"Dout"                          @ string offset=1098
 .Linfo_string75:
-	.asciz	"uint8_t"                       @ string offset=1101
+	.asciz	"Target_Buffer"                 @ string offset=1103
 .Linfo_string76:
-	.asciz	"Fout"                          @ string offset=1109
+	.asciz	"Target_Index"                  @ string offset=1117
 .Linfo_string77:
-	.asciz	"Dout_LPF"                      @ string offset=1114
+	.asciz	"uint8_t"                       @ string offset=1130
 .Linfo_string78:
-	.asciz	"Initialized"                   @ string offset=1123
+	.asciz	"Fout"                          @ string offset=1138
 .Linfo_string79:
-	.asciz	"_Bool"                         @ string offset=1135
+	.asciz	"Dout_LPF"                      @ string offset=1143
 .Linfo_string80:
-	.asciz	"Input"                         @ string offset=1141
+	.asciz	"Initialized"                   @ string offset=1152
 .Linfo_string81:
-	.asciz	"Alpha"                         @ string offset=1147
+	.asciz	"_Bool"                         @ string offset=1164
 .Linfo_string82:
-	.asciz	"LowPassFilter1p_Info_TypeDef"  @ string offset=1153
+	.asciz	"Input"                         @ string offset=1170
 .Linfo_string83:
-	.asciz	"Param"                         @ string offset=1182
+	.asciz	"Alpha"                         @ string offset=1176
 .Linfo_string84:
-	.asciz	"KP"                            @ string offset=1188
+	.asciz	"LowPassFilter1p_Info_TypeDef"  @ string offset=1182
 .Linfo_string85:
-	.asciz	"KI"                            @ string offset=1191
+	.asciz	"Param"                         @ string offset=1211
 .Linfo_string86:
-	.asciz	"KD"                            @ string offset=1194
+	.asciz	"KP"                            @ string offset=1217
 .Linfo_string87:
-	.asciz	"Deadband"                      @ string offset=1197
+	.asciz	"KI"                            @ string offset=1220
 .Linfo_string88:
-	.asciz	"LimitIntegral"                 @ string offset=1206
+	.asciz	"KD"                            @ string offset=1223
 .Linfo_string89:
-	.asciz	"LimitOutput"                   @ string offset=1220
+	.asciz	"Deadband"                      @ string offset=1226
 .Linfo_string90:
-	.asciz	"I_Variable_Speed_A"            @ string offset=1232
+	.asciz	"LimitIntegral"                 @ string offset=1235
 .Linfo_string91:
-	.asciz	"I_Variable_Speed_B"            @ string offset=1251
+	.asciz	"LimitOutput"                   @ string offset=1249
 .Linfo_string92:
-	.asciz	"KF"                            @ string offset=1270
+	.asciz	"I_Variable_Speed_A"            @ string offset=1261
 .Linfo_string93:
-	.asciz	"PID_Parameter_Typedef"         @ string offset=1273
+	.asciz	"I_Variable_Speed_B"            @ string offset=1280
 .Linfo_string94:
-	.asciz	"ERRORHandler"                  @ string offset=1295
+	.asciz	"KF"                            @ string offset=1299
 .Linfo_string95:
-	.asciz	"ErrorCount"                    @ string offset=1308
+	.asciz	"PID_Parameter_Typedef"         @ string offset=1302
 .Linfo_string96:
-	.asciz	"unsigned short"                @ string offset=1319
+	.asciz	"ERRORHandler"                  @ string offset=1324
 .Linfo_string97:
-	.asciz	"uint16_t"                      @ string offset=1334
+	.asciz	"ErrorCount"                    @ string offset=1337
 .Linfo_string98:
-	.asciz	"Status"                        @ string offset=1343
+	.asciz	"unsigned short"                @ string offset=1348
 .Linfo_string99:
-	.asciz	"PID_ERROR_NONE"                @ string offset=1350
+	.asciz	"uint16_t"                      @ string offset=1363
 .Linfo_string100:
-	.asciz	"PID_FAILED_INIT"               @ string offset=1365
+	.asciz	"Status"                        @ string offset=1372
 .Linfo_string101:
-	.asciz	"PID_CALC_NANINF"               @ string offset=1381
+	.asciz	"PID_ERROR_NONE"                @ string offset=1379
 .Linfo_string102:
-	.asciz	"PID_Status_NUM"                @ string offset=1397
+	.asciz	"PID_FAILED_INIT"               @ string offset=1394
 .Linfo_string103:
-	.asciz	"PID_Status_e"                  @ string offset=1412
+	.asciz	"PID_CALC_NANINF"               @ string offset=1410
 .Linfo_string104:
-	.asciz	"PID_ErrorHandler_Typedef"      @ string offset=1425
+	.asciz	"PID_Status_NUM"                @ string offset=1426
 .Linfo_string105:
-	.asciz	"PID_Param_Init"                @ string offset=1450
+	.asciz	"PID_Status_e"                  @ string offset=1441
 .Linfo_string106:
-	.asciz	"PID_Calc_Clear"                @ string offset=1465
+	.asciz	"PID_ErrorHandler_Typedef"      @ string offset=1454
 .Linfo_string107:
-	.asciz	"_PID_TypeDef"                  @ string offset=1480
+	.asciz	"PID_Param_Init"                @ string offset=1479
 .Linfo_string108:
-	.asciz	"PID_Info_TypeDef"              @ string offset=1493
+	.asciz	"PID_Calc_Clear"                @ string offset=1494
 .Linfo_string109:
-	.asciz	"Pitch_Velocity_PID"            @ string offset=1510
+	.asciz	"_PID_TypeDef"                  @ string offset=1509
 .Linfo_string110:
-	.asciz	"Yaw_Angle_PID"                 @ string offset=1529
+	.asciz	"PID_Info_TypeDef"              @ string offset=1522
 .Linfo_string111:
-	.asciz	"Yaw_Velocity_PID"              @ string offset=1543
+	.asciz	"Pitch_Velocity_PID"            @ string offset=1539
 .Linfo_string112:
-	.asciz	"Yaw_SYM_Velocity_PID"          @ string offset=1560
+	.asciz	"Yaw_Angle_PID"                 @ string offset=1558
 .Linfo_string113:
-	.asciz	"Yaw_CompSYM_PID"               @ string offset=1581
+	.asciz	"Yaw_Velocity_PID"              @ string offset=1572
 .Linfo_string114:
-	.asciz	"Pitch_Angle_PID_Param"         @ string offset=1597
+	.asciz	"Yaw_SYM_Velocity_PID"          @ string offset=1589
 .Linfo_string115:
-	.asciz	"Pitch_Velocity_Param"          @ string offset=1619
+	.asciz	"Yaw_CompSYM_PID"               @ string offset=1610
 .Linfo_string116:
-	.asciz	"Yaw_Angle_PID_Param"           @ string offset=1640
+	.asciz	"Pitch_Angle_PID_Param"         @ string offset=1626
 .Linfo_string117:
-	.asciz	"Yaw_Velocity_PID_Param"        @ string offset=1660
+	.asciz	"Pitch_Velocity_Param"          @ string offset=1648
 .Linfo_string118:
-	.asciz	"Yaw_SYM_Velocity_PID_Param"    @ string offset=1683
+	.asciz	"Yaw_Angle_PID_Param"           @ string offset=1669
 .Linfo_string119:
-	.asciz	"Yaw_CompSYM_PID_Param"         @ string offset=1710
+	.asciz	"Yaw_Velocity_PID_Param"        @ string offset=1689
 .Linfo_string120:
-	.asciz	"Pitch_MidPoint_MotorAngle"     @ string offset=1732
+	.asciz	"Yaw_SYM_Velocity_PID_Param"    @ string offset=1712
 .Linfo_string121:
-	.asciz	"Yaw_MidPoint_MotorAngle"       @ string offset=1758
+	.asciz	"Yaw_CompSYM_PID_Param"         @ string offset=1739
 .Linfo_string122:
-	.asciz	"last_type"                     @ string offset=1782
+	.asciz	"Pitch_MidPoint_MotorAngle"     @ string offset=1761
 .Linfo_string123:
-	.asciz	"Pitch_LimitMax_Angle"          @ string offset=1792
+	.asciz	"Yaw_MidPoint_MotorAngle"       @ string offset=1787
 .Linfo_string124:
-	.asciz	"Pitch_LimitMin_Angle"          @ string offset=1813
+	.asciz	"last_type"                     @ string offset=1811
 .Linfo_string125:
-	.asciz	"stick_target"                  @ string offset=1834
+	.asciz	"Pitch_LimitMax_Angle"          @ string offset=1821
 .Linfo_string126:
-	.asciz	"ramp_left"                     @ string offset=1847
+	.asciz	"Pitch_LimitMin_Angle"          @ string offset=1842
 .Linfo_string127:
-	.asciz	"last_remote_value"             @ string offset=1857
+	.asciz	"stick_target"                  @ string offset=1863
 .Linfo_string128:
-	.asciz	"yaw_error_index"               @ string offset=1875
+	.asciz	"ramp_left"                     @ string offset=1876
 .Linfo_string129:
-	.asciz	"yaw_error_count"               @ string offset=1891
+	.asciz	"last_remote_value"             @ string offset=1886
 .Linfo_string130:
-	.asciz	"yaw_error_sum"                 @ string offset=1907
+	.asciz	"yaw_error_index"               @ string offset=1904
 .Linfo_string131:
-	.asciz	"yaw_error_sum_sq"              @ string offset=1921
+	.asciz	"yaw_error_count"               @ string offset=1920
 .Linfo_string132:
-	.asciz	"yaw_pi_enter_count"            @ string offset=1938
+	.asciz	"yaw_error_sum"                 @ string offset=1936
 .Linfo_string133:
-	.asciz	"yaw_pi_exit_count"             @ string offset=1957
+	.asciz	"yaw_error_sum_sq"              @ string offset=1950
 .Linfo_string134:
-	.asciz	"yaw_pi_blend"                  @ string offset=1975
+	.asciz	"yaw_pi_enter_count"            @ string offset=1967
 .Linfo_string135:
-	.asciz	"yaw_pi_reset_pending"          @ string offset=1988
+	.asciz	"yaw_pi_exit_count"             @ string offset=1986
 .Linfo_string136:
-	.asciz	"yaw_comp_state"                @ string offset=2009
+	.asciz	"yaw_pi_blend"                  @ string offset=2004
 .Linfo_string137:
-	.asciz	"YAW_COMP_SMC_ONLY"             @ string offset=2024
+	.asciz	"yaw_pi_reset_pending"          @ string offset=2017
 .Linfo_string138:
-	.asciz	"YAW_COMP_SMC_PI"               @ string offset=2042
+	.asciz	"yaw_comp_state"                @ string offset=2038
 .Linfo_string139:
-	.asciz	"Yaw_Comp_State_e"              @ string offset=2058
+	.asciz	"YAW_COMP_SMC_ONLY"             @ string offset=2053
 .Linfo_string140:
-	.asciz	"unsigned int"                  @ string offset=2075
+	.asciz	"YAW_COMP_SMC_PI"               @ string offset=2071
 .Linfo_string141:
-	.asciz	"uint32_t"                      @ string offset=2088
+	.asciz	"Yaw_Comp_State_e"              @ string offset=2087
 .Linfo_string142:
-	.asciz	"TickType_t"                    @ string offset=2097
+	.asciz	"unsigned int"                  @ string offset=2104
 .Linfo_string143:
-	.asciz	"Control_GIMBAL_Task"           @ string offset=2108
+	.asciz	"uint32_t"                      @ string offset=2117
 .Linfo_string144:
-	.asciz	"Control_Init"                  @ string offset=2128
+	.asciz	"TickType_t"                    @ string offset=2126
 .Linfo_string145:
-	.asciz	"Control_Measure_Update"        @ string offset=2141
+	.asciz	"Control_GIMBAL_Task"           @ string offset=2137
 .Linfo_string146:
-	.asciz	"Control_Mode_Update"           @ string offset=2164
+	.asciz	"Control_Init"                  @ string offset=2157
 .Linfo_string147:
-	.asciz	"Control_Target_Update"         @ string offset=2184
+	.asciz	"Control_Measure_Update"        @ string offset=2170
 .Linfo_string148:
-	.asciz	"Control_Gimbal_Info_Update"    @ string offset=2206
+	.asciz	"Control_Mode_Update"           @ string offset=2193
 .Linfo_string149:
-	.asciz	"Yaw_Angle_Comp_Reset"          @ string offset=2233
+	.asciz	"Control_Target_Update"         @ string offset=2213
 .Linfo_string150:
-	.asciz	"Control_Gimbal_Remote"         @ string offset=2254
+	.asciz	"Control_Gimbal_Info_Update"    @ string offset=2235
 .Linfo_string151:
-	.asciz	"Yaw_Comp_State_Update"         @ string offset=2276
+	.asciz	"Yaw_Angle_Comp_Reset"          @ string offset=2262
 .Linfo_string152:
-	.asciz	"Pitch_IMU_Input_Update"        @ string offset=2298
+	.asciz	"Control_Gimbal_Remote"         @ string offset=2283
 .Linfo_string153:
-	.asciz	"Yaw_Wrap_Error"                @ string offset=2321
+	.asciz	"Yaw_Comp_State_Update"         @ string offset=2305
 .Linfo_string154:
-	.asciz	"argument"                      @ string offset=2336
+	.asciz	"Pitch_IMU_Input_Update"        @ string offset=2327
 .Linfo_string155:
-	.asciz	"last_tick"                     @ string offset=2345
+	.asciz	"Yaw_Wrap_Error"                @ string offset=2350
 .Linfo_string156:
-	.asciz	"now"                           @ string offset=2355
+	.asciz	"argument"                      @ string offset=2365
 .Linfo_string157:
-	.asciz	"dt"                            @ string offset=2359
+	.asciz	"last_tick"                     @ string offset=2374
 .Linfo_string158:
-	.asciz	"yaw_rc"                        @ string offset=2362
+	.asciz	"now"                           @ string offset=2384
 .Linfo_string159:
-	.asciz	"int"                           @ string offset=2369
+	.asciz	"dt"                            @ string offset=2388
 .Linfo_string160:
-	.asciz	"yaw_step"                      @ string offset=2373
+	.asciz	"yaw_rc"                        @ string offset=2391
 .Linfo_string161:
-	.asciz	"yaw_rate_command"              @ string offset=2382
+	.asciz	"int"                           @ string offset=2398
 .Linfo_string162:
-	.asciz	"yaw_rate"                      @ string offset=2399
+	.asciz	"yaw_step"                      @ string offset=2402
 .Linfo_string163:
-	.asciz	"i"                             @ string offset=2408
+	.asciz	"yaw_rate_command"              @ string offset=2411
 .Linfo_string164:
-	.asciz	"target"                        @ string offset=2410
+	.asciz	"yaw_rate"                      @ string offset=2428
 .Linfo_string165:
-	.asciz	"measure"                       @ string offset=2417
+	.asciz	"i"                             @ string offset=2437
 .Linfo_string166:
-	.asciz	"error"                         @ string offset=2425
+	.asciz	"target"                        @ string offset=2439
 .Linfo_string167:
-	.asciz	"variance"                      @ string offset=2431
+	.asciz	"measure"                       @ string offset=2446
 .Linfo_string168:
-	.asciz	"mean"                          @ string offset=2440
+	.asciz	"error"                         @ string offset=2454
 .Linfo_string169:
-	.asciz	"old_error"                     @ string offset=2445
+	.asciz	"variance"                      @ string offset=2460
 .Linfo_string170:
-	.asciz	"sine_candidate"                @ string offset=2455
+	.asciz	"mean"                          @ string offset=2469
 .Linfo_string171:
-	.asciz	"step_event"                    @ string offset=2470
+	.asciz	"old_error"                     @ string offset=2474
 .Linfo_string172:
-	.asciz	"steady"                        @ string offset=2481
+	.asciz	"sine_candidate"                @ string offset=2484
 .Linfo_string173:
-	.asciz	"info"                          @ string offset=2488
+	.asciz	"step_event"                    @ string offset=2499
 .Linfo_string174:
-	.asciz	"entering"                      @ string offset=2493
+	.asciz	"steady"                        @ string offset=2510
 .Linfo_string175:
-	.asciz	"pitch"                         @ string offset=2502
+	.asciz	"info"                          @ string offset=2517
 .Linfo_string176:
-	.asciz	"C1"                            @ string offset=2508
+	.asciz	"entering"                      @ string offset=2522
 .Linfo_string177:
-	.asciz	"C2"                            @ string offset=2511
+	.asciz	"pitch"                         @ string offset=2531
 .Linfo_string178:
-	.asciz	"K"                             @ string offset=2514
+	.asciz	"C1"                            @ string offset=2537
 .Linfo_string179:
-	.asciz	"error_eps"                     @ string offset=2516
+	.asciz	"C2"                            @ string offset=2540
 .Linfo_string180:
-	.asciz	"q"                             @ string offset=2526
+	.asciz	"K"                             @ string offset=2543
 .Linfo_string181:
-	.asciz	"p"                             @ string offset=2528
+	.asciz	"error_eps"                     @ string offset=2545
 .Linfo_string182:
-	.asciz	"u_max"                         @ string offset=2530
+	.asciz	"q"                             @ string offset=2555
 .Linfo_string183:
-	.asciz	"J"                             @ string offset=2536
+	.asciz	"p"                             @ string offset=2557
 .Linfo_string184:
-	.asciz	"angle"                         @ string offset=2538
+	.asciz	"u_max"                         @ string offset=2559
 .Linfo_string185:
-	.asciz	"ang_vel"                       @ string offset=2544
+	.asciz	"J"                             @ string offset=2565
 .Linfo_string186:
-	.asciz	"epsilon"                       @ string offset=2552
+	.asciz	"angle"                         @ string offset=2567
 .Linfo_string187:
-	.asciz	"err"                           @ string offset=2560
+	.asciz	"ang_vel"                       @ string offset=2573
 .Linfo_string188:
-	.asciz	"u"                             @ string offset=2564
+	.asciz	"epsilon"                       @ string offset=2581
 .Linfo_string189:
-	.asciz	"error_last"                    @ string offset=2566
+	.asciz	"err"                           @ string offset=2589
 .Linfo_string190:
-	.asciz	"target_dot"                    @ string offset=2577
+	.asciz	"u"                             @ string offset=2593
 .Linfo_string191:
-	.asciz	"target_ddot"                   @ string offset=2588
+	.asciz	"error_last"                    @ string offset=2595
 .Linfo_string192:
-	.asciz	"target_last"                   @ string offset=2600
+	.asciz	"target_dot"                    @ string offset=2606
 .Linfo_string193:
-	.asciz	"error_all"                     @ string offset=2612
+	.asciz	"target_ddot"                   @ string offset=2617
 .Linfo_string194:
-	.asciz	"s"                             @ string offset=2622
+	.asciz	"target_last"                   @ string offset=2629
 .Linfo_string195:
-	.asciz	"ds"                            @ string offset=2624
+	.asciz	"error_all"                     @ string offset=2641
 .Linfo_string196:
-	.asciz	"SMC"                           @ string offset=2627
+	.asciz	"s"                             @ string offset=2651
 .Linfo_string197:
-	.asciz	"speed"                         @ string offset=2631
+	.asciz	"ds"                            @ string offset=2653
 .Linfo_string198:
-	.asciz	"rate"                          @ string offset=2637
+	.asciz	"SMC"                           @ string offset=2656
 .Linfo_string199:
-	.asciz	"step"                          @ string offset=2642
+	.asciz	"speed"                         @ string offset=2660
+.Linfo_string200:
+	.asciz	"rate"                          @ string offset=2666
+.Linfo_string201:
+	.asciz	"step"                          @ string offset=2671
 	.ident	"Component: Arm Compiler for Embedded 6.24 Tool: armclang [5f371800]"
 	.section	".note.GNU-stack","",%progbits
 	.eabi_attribute	30, 6	@ Tag_ABI_optimization_goals

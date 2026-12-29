@@ -20,19 +20,19 @@ DJI_Motor_Info_Typedef Motor_chassis[4] =
 {
  [0] = {.CANFrame.RxStdId=0x201,
 	      .CANFrame.TxStdId=0x200,
-	      .Type=DJI_AGV3508,
+	      .Type=DJI_M3508,
 },
  [1] = {.CANFrame.RxStdId=0x202,
 	      .CANFrame.TxStdId=0x200,
-	      .Type=DJI_AGV3508,
+	      .Type=DJI_M3508,
 },
  [2] = {.CANFrame.RxStdId=0x203,
 	      .CANFrame.TxStdId=0x200,
-	      .Type=DJI_AGV3508,
+	      .Type=DJI_M3508,
 },
  [3] = {.CANFrame.RxStdId=0x204,
 	      .CANFrame.TxStdId=0x200,
-	      .Type=DJI_AGV3508,
+	      .Type=DJI_M3508,
 },
  
 };

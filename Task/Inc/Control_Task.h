@@ -44,6 +44,15 @@
 #define KEY_SHIFT_SPEED_MAX_MAX       (uint16_t)6
 
 
+#define CHASSIS_DIR_KP             0.25f
+#define CHASSIS_DIR_KI             1.2f    // 1/s
+#define CHASSIS_DIR_TAU_S          0.060f
+#define CHASSIS_DIR_DEADBAND_RAD   (0.2f * DegreesToRadians)
+#define CHASSIS_DIR_LIMIT_RAD      (3.0f * DegreesToRadians)
+
+#define CHASSIS_ROTATION_DEADBAND  0.1f    // 旋转对应的轮缘速度分量 (m/s)
+#define CHASSIS_LEAD_LIMIT_RAD     (8.0f * DegreesToRadians)
+
 /**
  * @brief typedef structure that contains the information of chassis control
 */
@@ -86,7 +95,17 @@ typedef struct
   float* Chassis_Follow_Gimbal_Angle_TM;
 	int16_t SendValue[4];//send current values
 	
+	struct {
+    float angle;
+    float sin_angle;
+    float cos_angle;
+    float rate;            // 相对角的变化率 (rad/s)，与 angle 同号约定
+} ChassisYaw;
+	
 }Chassis_Info_Typedef;
+
+
+
 
 extern Chassis_Info_Typedef Chassis_Info;
 

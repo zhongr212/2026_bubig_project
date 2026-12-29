@@ -136,11 +136,11 @@ float PID_Calculate(PID_Info_TypeDef *PID, float Target,float Measure)
   }
   
 	UpdateTargetBuffer(PID, Target);
-	
+	PID->last_Measure = PID->Measure;
   /* update the target/measure */
   PID->Target =  Target;
   PID->Measure = Measure;
-
+	
   /* update the error */
 	PID->Err[2] = PID->Err[1];
 	PID->Err[1] = PID->Err[0];
@@ -306,7 +306,27 @@ float PID_Calculate(PID_Info_TypeDef *PID, float Target,float Measure)
             PID->Fout = PID->Param.KF * GetSmoothedTargetDelta(PID);
             PID->Output = PID->Pout + PID->Iout + PID->Dout + PID->Fout;
             break;
-          }        
+          }
+				case PID_POINT_FRIST:{
+				    PID->Pout = PID->Param.KP * PID->Err[0];
+            if (PID->Param.KI != 0) {
+                PID->Integral += PID->Err[0];
+                VAL_LIMIT(PID->Integral, -PID->Param.LimitIntegral, PID->Param.LimitIntegral);
+                PID->Iout = PID->Param.KI * PID->Integral;
+            } else {
+                PID->Iout = 0;
+            }
+            PID->Dout = PID->Param.KD * (PID->last_Measure - PID->Measure);
+            if (PID->Param.Alpha > 0.f && PID->Param.Alpha < 1.f) {
+                PID->Dout_LPF.Alpha = PID->Param.Alpha;
+                PID->Dout = LowPassFilter1p_Update(&PID->Dout_LPF, PID->Dout);//¼òµ¥Ò»½×µÍÍ¨ÂË²¨
+            }
+            PID->Output = PID->Pout + PID->Iout + PID->Dout;
+            VAL_LIMIT(PID->Output, -PID->Param.LimitOutput, PID->Param.LimitOutput);
+            break;
+				
+				
+				}
         default:
            
             PID->Output = 0;

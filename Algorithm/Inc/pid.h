@@ -54,7 +54,9 @@ typedef enum
     PID_ANTI_WINDUP = 0x04U,       // 位置式+变速积分
     PID_FEEDFORWARD = 0x05U,       // 前馈
 		PID_ANTI_WINDUP_DEGREE = 0x06U,//radians +-pi 变速积分+角度转换
-    PID_TYPE_NUM,                  // 
+    PID_TYPE_NUM, 
+		PID_POINT_FRIST
+	// 
 }PID_Type_e;
 
 /**
@@ -95,6 +97,7 @@ typedef struct _PID_TypeDef
 	
 		float Target;       //目标值
 		float Measure;      //实际值
+		float last_Measure;      
 	
     float Err[3];       //误差 目标值-期望值 = 误差 当前以及过去两次的误差 
 	  float Dbuf[3]; 
